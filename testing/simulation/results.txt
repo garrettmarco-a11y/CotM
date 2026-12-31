@@ -1,0 +1,12 @@
+focused canto      win   72% expelled   0% mean win turn 7.0 | rivals done/game 1.07 backlash 1.53 tribunal 0.00 censure 0.85 schemed 2.59 contests 0.7
+focused forbidden  win   73% expelled   0% mean win turn 6.7 | rivals done/game 1.34 backlash 1.48 tribunal 0.02 censure 0.03 schemed 3.00 contests 2.9
+focused imperium   win   43% expelled   0% mean win turn 7.1 | rivals done/game 1.88 backlash 0.05 tribunal 0.00 censure 0.00 schemed 3.10 contests 0.0
+focused councilor  win   64% expelled   0% mean win turn 6.4 | rivals done/game 1.34 backlash 0.10 tribunal 0.00 censure 0.01 schemed 0.55 contests 1.9
+recklesscanto      win   66% expelled   9% mean win turn 7.0 | rivals done/game 1.03 backlash 1.47 tribunal 0.43 censure 0.91 schemed 2.53 contests 0.7
+recklessforbidden  win   35% expelled  46% mean win turn 6.6 | rivals done/game 1.15 backlash 1.14 tribunal 2.65 censure 0.12 schemed 2.77 contests 2.5
+recklessimperium   win   49% expelled   0% mean win turn 7.1 | rivals done/game 1.80 backlash 0.06 tribunal 0.21 censure 0.00 schemed 3.08 contests 0.0
+recklesscouncilor  win   65% expelled   0% mean win turn 6.4 | rivals done/game 1.32 backlash 0.11 tribunal 0.01 censure 0.01 schemed 0.53 contests 1.9
+random  canto      win    0% expelled   2% mean win turn 0.0 | rivals done/game 2.34 backlash 0.17 tribunal 0.02 censure 0.00 schemed 2.22 contests 1.5
+random  forbidden  win    0% expelled   2% mean win turn 0.0 | rivals done/game 2.31 backlash 0.15 tribunal 0.03 censure 0.00 schemed 2.26 contests 1.6
+random  imperium   win    0% expelled   2% mean win turn 0.0 | rivals done/game 2.33 backlash 0.14 tribunal 0.02 censure 0.00 schemed 2.21 contests 1.4
+random  councilor  win    0% expelled   1% mean win turn 0.0 | rivals done/game 2.34 backlash 0.15 tribunal 0.01 censure 0.00 schemed 1.98 contests 1.4
