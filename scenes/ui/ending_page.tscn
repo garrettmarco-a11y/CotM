@@ -1,0 +1,145 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ending_page.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/order_badge.tscn" id="2"]
+
+[node name="EndingPage" type="PanelContainer"]
+offset_right = 660.0
+offset_bottom = 492.0
+script = ExtResource("1")
+
+[node name="Parts" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Parts"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+autowrap_mode = 3
+
+[node name="Body" type="ScrollContainer" parent="Parts"]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Lines" type="VBoxContainer" parent="Parts/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Completed" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Region" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Text" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Line1" type="HSeparator" parent="Parts/Body/Lines"]
+layout_mode = 2
+
+[node name="You" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="TurnedDown" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Line2" type="HSeparator" parent="Parts/Body/Lines"]
+layout_mode = 2
+
+[node name="Colleagues" type="VBoxContainer" parent="Parts/Body/Lines"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="First" type="VBoxContainer" parent="Parts/Body/Lines/Colleagues"]
+layout_mode = 2
+
+[node name="Head" type="HBoxContainer" parent="Parts/Body/Lines/Colleagues/First"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Badge" parent="Parts/Body/Lines/Colleagues/First/Head" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Parts/Body/Lines/Colleagues/First/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Work" type="Label" parent="Parts/Body/Lines/Colleagues/First"]
+layout_mode = 2
+theme_type_variation = &"QuietLabel"
+autowrap_mode = 3
+
+[node name="Text" type="Label" parent="Parts/Body/Lines/Colleagues/First"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Second" type="VBoxContainer" parent="Parts/Body/Lines/Colleagues"]
+layout_mode = 2
+
+[node name="Head" type="HBoxContainer" parent="Parts/Body/Lines/Colleagues/Second"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Badge" parent="Parts/Body/Lines/Colleagues/Second/Head" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Parts/Body/Lines/Colleagues/Second/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Work" type="Label" parent="Parts/Body/Lines/Colleagues/Second"]
+layout_mode = 2
+theme_type_variation = &"QuietLabel"
+autowrap_mode = 3
+
+[node name="Text" type="Label" parent="Parts/Body/Lines/Colleagues/Second"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Third" type="VBoxContainer" parent="Parts/Body/Lines/Colleagues"]
+layout_mode = 2
+
+[node name="Head" type="HBoxContainer" parent="Parts/Body/Lines/Colleagues/Third"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Badge" parent="Parts/Body/Lines/Colleagues/Third/Head" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Parts/Body/Lines/Colleagues/Third/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Work" type="Label" parent="Parts/Body/Lines/Colleagues/Third"]
+layout_mode = 2
+theme_type_variation = &"QuietLabel"
+autowrap_mode = 3
+
+[node name="Text" type="Label" parent="Parts/Body/Lines/Colleagues/Third"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Foot" type="HBoxContainer" parent="Parts"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="StartOver" type="Button" parent="Parts/Foot" groups=["forward"]]
+layout_mode = 2
+
+[node name="Quit" type="Button" parent="Parts/Foot"]
+layout_mode = 2
