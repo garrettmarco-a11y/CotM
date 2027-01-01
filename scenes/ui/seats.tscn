@@ -1,0 +1,275 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/seats.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/order_badge.tscn" id="2"]
+
+[sub_resource type="StyleBoxEmpty" id="seat"]
+
+[sub_resource type="StyleBoxFlat" id="plate"]
+bg_color = Color(0.137255, 0.145098, 0.168627, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="Seats" type="HBoxContainer"]
+custom_minimum_size = Vector2(0, 52)
+offset_right = 660.0
+offset_bottom = 52.0
+theme_override_constants/separation = 3
+script = ExtResource("1")
+
+[node name="indago" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("seat")
+
+[node name="Plate" type="Panel" parent="indago"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("plate")
+
+[node name="Lines" type="MarginContainer" parent="indago"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 1
+
+[node name="Parts" type="VBoxContainer" parent="indago/Lines"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="First" type="HBoxContainer" parent="indago/Lines/Parts"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Badge" parent="indago/Lines/Parts/First" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="indago/Lines/Parts/First"]
+layout_mode = 2
+
+[node name="Second" type="HBoxContainer" parent="indago/Lines/Parts"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Note" type="Label" parent="indago/Lines/Parts/Second"]
+layout_mode = 2
+
+[node name="Votes" type="Label" parent="indago/Lines/Parts/Second"]
+layout_mode = 2
+
+[node name="verum" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("seat")
+
+[node name="Plate" type="Button" parent="verum"]
+layout_mode = 2
+
+[node name="Lines" type="MarginContainer" parent="verum"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 1
+
+[node name="Parts" type="VBoxContainer" parent="verum/Lines"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="First" type="HBoxContainer" parent="verum/Lines/Parts"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Badge" parent="verum/Lines/Parts/First" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="verum/Lines/Parts/First"]
+layout_mode = 2
+
+[node name="Second" type="HBoxContainer" parent="verum/Lines/Parts"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Note" type="Label" parent="verum/Lines/Parts/Second"]
+layout_mode = 2
+
+[node name="Votes" type="Label" parent="verum/Lines/Parts/Second"]
+layout_mode = 2
+
+[node name="ars" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("seat")
+
+[node name="Plate" type="Panel" parent="ars"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("plate")
+
+[node name="Lines" type="MarginContainer" parent="ars"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 1
+
+[node name="Parts" type="VBoxContainer" parent="ars/Lines"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="First" type="HBoxContainer" parent="ars/Lines/Parts"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Badge" parent="ars/Lines/Parts/First" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="ars/Lines/Parts/First"]
+layout_mode = 2
+
+[node name="Second" type="HBoxContainer" parent="ars/Lines/Parts"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Note" type="Label" parent="ars/Lines/Parts/Second"]
+layout_mode = 2
+
+[node name="Votes" type="Label" parent="ars/Lines/Parts/Second"]
+layout_mode = 2
+
+[node name="vendex" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("seat")
+
+[node name="Plate" type="Button" parent="vendex"]
+layout_mode = 2
+
+[node name="Lines" type="MarginContainer" parent="vendex"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 1
+
+[node name="Parts" type="VBoxContainer" parent="vendex/Lines"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="First" type="HBoxContainer" parent="vendex/Lines/Parts"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Badge" parent="vendex/Lines/Parts/First" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="vendex/Lines/Parts/First"]
+layout_mode = 2
+
+[node name="Second" type="HBoxContainer" parent="vendex/Lines/Parts"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Note" type="Label" parent="vendex/Lines/Parts/Second"]
+layout_mode = 2
+
+[node name="Votes" type="Label" parent="vendex/Lines/Parts/Second"]
+layout_mode = 2
+
+[node name="aedilis" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("seat")
+
+[node name="Plate" type="Panel" parent="aedilis"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("plate")
+
+[node name="Lines" type="MarginContainer" parent="aedilis"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 1
+
+[node name="Parts" type="VBoxContainer" parent="aedilis/Lines"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="First" type="HBoxContainer" parent="aedilis/Lines/Parts"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Badge" parent="aedilis/Lines/Parts/First" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="aedilis/Lines/Parts/First"]
+layout_mode = 2
+
+[node name="Second" type="HBoxContainer" parent="aedilis/Lines/Parts"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Note" type="Label" parent="aedilis/Lines/Parts/Second"]
+layout_mode = 2
+
+[node name="Votes" type="Label" parent="aedilis/Lines/Parts/Second"]
+layout_mode = 2
+
+[node name="rutilis" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("seat")
+
+[node name="Plate" type="Button" parent="rutilis"]
+layout_mode = 2
+
+[node name="Lines" type="MarginContainer" parent="rutilis"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 1
+
+[node name="Parts" type="VBoxContainer" parent="rutilis/Lines"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="First" type="HBoxContainer" parent="rutilis/Lines/Parts"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Badge" parent="rutilis/Lines/Parts/First" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="rutilis/Lines/Parts/First"]
+layout_mode = 2
+
+[node name="Second" type="HBoxContainer" parent="rutilis/Lines/Parts"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Note" type="Label" parent="rutilis/Lines/Parts/Second"]
+layout_mode = 2
+
+[node name="Votes" type="Label" parent="rutilis/Lines/Parts/Second"]
+layout_mode = 2
