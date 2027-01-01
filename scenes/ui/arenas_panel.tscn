@@ -1,0 +1,62 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/arenas_panel.gd" id="1"]
+
+[sub_resource type="Theme" id="side"]
+default_font_size = 14
+HBoxContainer/constants/separation = 3
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.137255, 0.145098, 0.168627, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="leader"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.92549, 0.909804, 0.870588, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_left = 2.0
+expand_margin_right = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="note"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[node name="ArenasPanel" type="PanelContainer"]
+offset_right = 350.0
+offset_bottom = 544.0
+theme = SubResource("side")
+theme_override_styles/panel = SubResource("panel")
+script = ExtResource("1")
+leader_style = SubResource("leader")
+note_style = SubResource("note")
+
+[node name="Parts" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Heading" type="HBoxContainer" parent="Parts"]
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Parts"]
+layout_mode = 2
+theme_override_constants/separation = 0
