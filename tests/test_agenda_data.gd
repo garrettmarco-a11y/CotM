@@ -6,7 +6,7 @@ const AgendaDataScript := preload("res://scripts/sim/agenda_data.gd")
 const PATH := "res://assets/data/agendas.json"
 const SIM_DIR := "res://scripts/sim"
 const LIMITS := {
-	"agenda_steps": {"canto_magica": 4, "forbidden_arts": 4, "imperium": 4, "grand_councilor": 2},
+	"agenda_steps": {"canto_magica": 4, "forbidden_arts": 4, "imperium": 4, "grand_councilor": 4},
 	"rivals": ["verum", "vendex", "rutilis"],
 }
 
@@ -247,8 +247,8 @@ func test_d3d_no_text_in_the_rules() -> String:
 		agenda.erase("rival_arenas")
 		_collect_strings(agenda, texts)
 	# 4 titles, texts, rival_texts and foundations; 14 steps of 3; 4 culminations and 4 endings of 2.
-	if texts.size() != 74:
-		return "expected 74 texts, got %d" % texts.size()
+	if texts.size() != 80:
+		return "expected 80 texts, got %d" % texts.size()
 	return find_in_literals(SIM_DIR, texts)
 
 
@@ -507,9 +507,19 @@ const SPEC_D2 := r"""{
           "failure": "Your friend suggests it beautifully, and is asked whether they would like the post."
         },
         {
+          "text": "Find out what each of them is afraid of.",
+          "success": "It is mostly each other. You promise each of them to be somebody else.",
+          "failure": "They compare what you asked. It makes a short list, and you are at the top of it."
+        },
+        {
           "text": "Find the old rule that permits it.",
           "success": "It was never repealed. It was only put where nobody would be unhappy about it.",
           "failure": "There is an old rule. It permits it on a date that has passed."
+        },
+        {
+          "text": "Have the old chair mended.",
+          "success": "The carpenter asks who it is for. You say that it is for the table.",
+          "failure": "The carpenter is proud of the work, and tells everyone."
         }
       ],
       "culmination": {

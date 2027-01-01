@@ -37,7 +37,7 @@ const SCRUTINY_MAX := 6
 const REGARD_MAX := 3
 const ARENA_MAX := 10
 const PLAN_MAX := 5
-const STEPS := {"canto_magica": 4, "forbidden_arts": 4, "imperium": 4, "grand_councilor": 2}
+const STEPS := {"canto_magica": 4, "forbidden_arts": 4, "imperium": 4, "grand_councilor": 4}
 const ADVANCE := "further_agenda"
 
 ## For tests of the run itself. Given the player's name, the Agenda and the seed, it makes

@@ -26,12 +26,12 @@ const INDAGO_STUDIOUS := {
 ## The worked votes of G7: Influence in indago and aedilis, Regard, who is finished, the
 ## sides and votes in the order of ORDERS, votes for and against, and whether it passes.
 const VOTES := {
-	"G7a": [2, 2, [2, -1, 0], [], "F1 F1 F1 A1 F1 -1", 4, 1, true],
+	"G7a": [2, 2, [2, -1, 2], [], "F1 F1 F1 A1 F1 F1", 5, 1, true],
 	"G7b": [2, 0, [2, 0, 0], [], "F1 F1 F1 -1 -1 -1", 3, 0, false],
-	"G7c": [2, 0, [2, -1, 0], ["verum"], "F1 F2 F1 A1 -1 -1", 4, 1, true],
+	"G7c": [2, 2, [2, -1, 0], ["verum"], "F1 F2 F1 A1 F1 -1", 5, 1, true],
 	"G7d": [2, 2, [2, -1, -2], ["vendex", "rutilis"], "F1 F1 F1 A2 F1 A2", 4, 4, false],
-	"G7e": [2, 2, [2, -1, 0], [], "F1 F1 F1 A1 -1 -1", 3, 1, false],
-	"G7f": [0, 0, [2, 3, 2], [], "-1 F1 F1 F1 -1 F1", 4, 0, true],
+	"G7e": [2, 2, [2, -1, 2], [], "F1 F1 F1 A1 -1 F1", 4, 1, false],
+	"G7f": [2, 0, [2, 3, 2], [], "F1 F1 F1 F1 -1 F1", 5, 0, true],
 	"G7g": [2, 2, [1, 0, 1], ["verum"], "F1 -2 F1 -1 F1 -1", 3, 0, false],
 }
 
@@ -400,7 +400,7 @@ func test_g7a_to_g7g_the_vote() -> String:
 					func(ballot: Dictionary) -> String: return ballot["who"]), ORDERS],
 			[id + " sides", _sides(shown["ballots"]), row[4]],
 			[id + " count", [shown["votes_for"], shown["votes_against"], shown["needed_for"],
-					shown["passes"]], [row[5], row[6], 4, row[7]]],
+					shown["passes"]], [row[5], row[6], 5, row[7]]],
 			[id + " answer", answer, OK],
 			[id + " held", held, {
 				"kind": "vote", "season": 4, "step": "actions", "who": "",
@@ -412,7 +412,7 @@ func test_g7a_to_g7g_the_vote() -> String:
 					["agenda_completed", true] if row[7] else ["", false]],
 			[id + " Prestige", state.wizard.prestige, 4 if row[7] else 3],
 			[id + " the rest", [state.influence, state.rng.state, state.agenda.steps,
-					state.actions_left, state.scrutiny.value], [3, generator, 2, 2, 1]],
+					state.actions_left, state.scrutiny.value], [3, generator, 4, 2, 1]],
 			[id + " the Council forgets", state.council.snapshot(), _voting(id).council.snapshot()],
 		])
 	return _compare(rows)
@@ -426,8 +426,8 @@ func test_g7h_the_foundation_is_lost_by_failing() -> String:
 	var steps := state.agenda.steps
 	state.change_background("prestige", 1, "test")
 	return _compare([
-		["at 3", [lost["reason"], steps], ["no_foundation", 2]],
-		["at 4", [_entry(state)["available"], state.agenda.steps], [true, 2]],
+		["at 3", [lost["reason"], steps], ["no_foundation", 4]],
+		["at 4", [_entry(state)["available"], state.agenda.steps], [true, 4]],
 	])
 
 
@@ -437,12 +437,12 @@ func test_g7i_a_second_vote() -> String:
 	var after_first := state.wizard.prestige
 	_next_season(state)
 	for i in RIVALS.size():
-		state.rivals.of(RIVALS[i])["regard"] = [2, 2, 0][i]
+		state.rivals.of(RIVALS[i])["regard"] = [2, 2, 2][i]
 	Agenda.act(state, ACTION, "", 0)
 	var held := _last_of_kind(state, "vote")
 	return _compare([
 		["the first", after_first, 5],
-		["the second", [held["votes_for"], held["votes_against"], held["passes"]], [4, 0, true]],
+		["the second", [held["votes_for"], held["votes_against"], held["passes"]], [5, 0, true]],
 		["ending", state.ending, "agenda_completed"],
 	])
 
@@ -499,16 +499,16 @@ func test_outcomes_of_each_advance() -> String:
 		["canto_magica", {"steps": 4}, 4, done, [_change("scrutiny", 1, 2, 1)]],
 		["forbidden_arts", {"steps": 4, "scrutiny": 5}, 4, done, [_change("scrutiny", 5, 6, 1)]],
 		["forbidden_arts", {"steps": 4, "scrutiny": 6}, 4, done, [_change("scrutiny", 6, 6, 1)]],
-		["grand_councilor", {"steps": 2}, 1, done, [_change("prestige", 4, 3, -1)]],
+		["grand_councilor", {"steps": 4}, 1, done, [_change("prestige", 4, 3, -1)]],
 		# Without its foundation the vote cannot be held, but it can be read.
-		["grand_councilor", {"steps": 2, "prestige": 0}, 1, done, [_change("prestige", 0, 0, -1)]],
+		["grand_councilor", {"steps": 4, "prestige": 0}, 1, done, [_change("prestige", 0, 0, -1)]],
 	]:
 		var outcomes: Array = _entry(_ready(row[0], row[1]))["outcomes"]
 		rows.append([str(row) + " items", outcomes.size(), row[2]])
 		for outcome: Dictionary in outcomes:
 			rows.append([str(row), outcome, {"success": row[3], "failure": row[4]}])
 	rows.append(["the vote with 0 Prestige",
-			_entry(_ready("grand_councilor", {"steps": 2, "prestige": 0}))["reason"], "no_foundation"])
+			_entry(_ready("grand_councilor", {"steps": 4, "prestige": 0}))["reason"], "no_foundation"])
 	return _compare(rows)
 
 
@@ -586,6 +586,8 @@ func test_g8d_grand_councilor_to_the_end() -> String:
 	var problem := _played(state, [
 		["", 0, [4, 5, 1], {"agenda_steps": 1, "allies": 4}],
 		["", 0, [6, 6, 2], {"agenda_steps": 2, "allies": 3}],
+		["", 0, [1, 4, 4], {"agenda_steps": 3, "allies": 2}],
+		["", 0, [5, 3, 6], {"agenda_steps": 4, "allies": 1}],
 	])
 	var answer := Agenda.act(state, ACTION, "", 0)
 	var held := _last_of_kind(state, "vote")
@@ -593,7 +595,7 @@ func test_g8d_grand_councilor_to_the_end() -> String:
 		problem,
 		_compare([
 			["answer", answer, OK],
-			["vote", [held["votes_for"], held["votes_against"]], [4, 1]],
+			["vote", [held["votes_for"], held["votes_against"]], [5, 1]],
 			["Prestige", state.wizard.prestige, 4],
 		]),
 		_completed(state, "grand_councilor", ""),
@@ -639,7 +641,7 @@ func test_g8h_the_vote_fails() -> String:
 	Agenda.act(state, ACTION, "", 0)
 	return _compare([
 		["numbers", _numbers(state, ["prestige", "scrutiny", "agenda_steps", "actions"]),
-				{"prestige": 3, "scrutiny": 1, "agenda_steps": 2, "actions": 2}],
+				{"prestige": 3, "scrutiny": 1, "agenda_steps": 4, "actions": 2}],
 		["ending", state.ending, ""],
 	])
 
@@ -693,8 +695,8 @@ func test_g9a_to_g9i_unavailable() -> String:
 	]:
 		# 9 boosts are never available, so every one of these comes before bad_boosts.
 		problems.append(_refused(_ready(row[0], row[1]), row[2], 9, row[3]))
-	problems.append(_compare([["G9d with 2 steps done",
-			_entry(_ready("grand_councilor", {"allies": 0, "steps": 2}))["available"], true]]))
+	problems.append(_compare([["G9d with 4 steps done",
+			_entry(_ready("grand_councilor", {"allies": 0, "steps": 4}))["available"], true]]))
 	return _first(problems)
 
 
@@ -791,7 +793,7 @@ func test_g10_the_next_advance() -> String:
 	for row: Array in [
 		["canto_magica", 3, 4, "step"], ["canto_magica", 4, 4, "roll"],
 		["forbidden_arts", 4, 4, "roll"], ["imperium", 4, 4, "roll"],
-		["grand_councilor", 1, 2, "step"], ["grand_councilor", 2, 2, "vote"],
+		["grand_councilor", 3, 4, "step"], ["grand_councilor", 4, 4, "vote"],
 	]:
 		var part := Agenda.public_part(_ready(row[0], {"steps": row[1]}))
 		rows.append([str(row), [part["steps_needed"], part["next"]], [row[2], row[3]]])
@@ -850,7 +852,7 @@ func test_g10_before_an_agenda_is_chosen() -> String:
 
 ## Nothing that can be read depends on what the rivals hold or how far they are.
 func test_the_secrets_of_the_rivals_do_not_show() -> String:
-	for steps in [0, 2]:
+	for steps in [0, 4]:
 		var changes := {"steps": steps}
 		var one := _ready("grand_councilor", changes)
 		var other := _ready("grand_councilor", changes.merged({
@@ -923,11 +925,11 @@ func _ready(agenda: String, changes: Dictionary = {}) -> GameState:
 	return _without(agenda, {"foundation": true}.merged(changes))
 
 
-## N in the position of one of VOTES, both steps done.
+## N in the position of one of VOTES, all steps done.
 func _voting(id: String, changes: Dictionary = {}) -> GameState:
 	var row: Array = VOTES[id]
 	return _without("grand_councilor", {
-		"steps": 2,
+		"steps": 4,
 		"indago": [row[0], 0, 0, 0],
 		"aedilis": [row[1], 0, 2 if id == "G7e" else 0, 0],
 		"regard": row[2],

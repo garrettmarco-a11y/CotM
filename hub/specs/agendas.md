@@ -43,7 +43,7 @@ Everything about the player's own Agenda is always shown: the foundation and how
 | `canto_magica` | `scholarly` | 2 Influence in each of two Orders that are not the player's | Magery 2 | 1 Æther | 4 | Magery 4 | `indago`, `ars` |
 | `forbidden_arts` | `scholarly` | 3 Influence in `vendex` | Magery 2 | 1 Æther, and +2 Scrutiny | 4 | Magery 4 | `vendex`, `ocelots` |
 | `imperium` | `actuative` | 4 Influence in one region | Charisma 2 or Potence 2 | 1 Resource | 4 | Charisma 4 or Potence 4 | `roth`, `kem`, `ithgar` |
-| `grand_councilor` | `actuative` | 4 Prestige | Charisma 2 | 1 Ally | 2 | A vote (G7) | `aedilis`, `koinon` |
+| `grand_councilor` | `actuative` | 4 Prestige | Charisma 2 | 1 Ally | 4 | A vote (G7) | `aedilis`, `koinon` |
 
 They are always listed in this order. A rival's arenas are in the order given, which is the order `rivals.md` picks from. Rivals have no foundation, steps, prices or culmination: how their plans advance is in `rivals.md`.
 
@@ -235,7 +235,7 @@ Backlash and the Scrutiny for failing are separate, so a failed Magery culminati
 
 ### G7. Grand Councilor's vote
 
-The culmination of `grand_councilor`, once both steps are done. It is held at once, in step 5, as the season's advance, and costs 1 action and nothing else. It is not a meeting of the Council in step 2: no motion is drawn or replaced, no one is remembered as having voted with the player, and it can be held in a season that had a tribunal.
+The culmination of `grand_councilor`, once all four steps are done. It is held at once, in step 5, as the season's advance, and costs 1 action and nothing else. It is not a meeting of the Council in step 2: no motion is drawn or replaced, no one is remembered as having voted with the player, and it can be held in a season that had a tribunal.
 
 **Who votes, and how:**
 
@@ -248,31 +248,32 @@ The culmination of `grand_councilor`, once both steps are done. It is held at on
 | An Order without a rival that follows the player (`follows_player`) | `for` | 1 |
 | An Order without a rival that does not | `abstain` | 1, not used |
 
-- It passes with **at least 4 votes for, and more for than against**: `count(ballots, 4)` from `council-and-motions.md` C7.
+- It passes with **at least 5 votes for, and more for than against**: `count(ballots, 5)` from `council-and-motions.md` C7.
 - **There is no swaying.** Unused Influence has no use here. Leans on motions play no part, nor does what the rival's own Agenda is.
 - Votes follow from public numbers as they are now, so there is no chance and nothing is drawn. The player sees every Order's side and the result before committing. If it would fail it can still be held.
-- Without a rival's vote the player has at most 3. So at least one rival must be at Regard 2 or more.
+- Without a rival's vote the player has at most 3. So two rivals must be at Regard 2 or more, or one who has finished.
+- With 5 for, at most 4 can be against, so a tie is no danger any more. The rule stays, in case the numbers change.
 
 **If it passes,** the Agenda is completed and the game ends (G8). **If it fails,** the player loses 1 Prestige and nothing else: no Scrutiny, no Regard, and the steps stay done. They may try again next season, if they then have 4 Prestige. A player who had exactly 4 has lost the foundation and must earn 1 back first.
 
-**Worked votes.** N with `grand_councilor`, 2 steps done. "Inf." is the player's Influence in `indago` and in `aedilis`, where no rival has any unless stated. F is for, A is against, a dash abstains. Regard is in the order `verum`, `vendex`, `rutilis`.
+**Worked votes.** N with `grand_councilor`, 4 steps done. "Inf." is the player's Influence in `indago` and in `aedilis`, where no rival has any unless stated. F is for, A is against, a dash abstains. Regard is in the order `verum`, `vendex`, `rutilis`.
 
 | | Inf. | Regard, and who is finished | Ars (player) | Indago | Aedilis | Verum | Vendex | Rutilis | Count | Result |
 |---|---|---|---|---|---|---|---|---|---|---|
-| G7a. **Exactly 4 for** | 2, 2 | 2, -1, 0 | F 1 | F 1 | F 1 | F 1 | A 1 | - | 4 to 1 | passes |
-| G7b. **A majority, but fewer than 4** | 2, 0 | 2, 0, 0 | F 1 | F 1 | - | F 1 | - | - | 3 to 0 | fails: Prestige 3 |
-| G7c. A second vote helps | 2, 0 | 2, -1, 0; `verum` finished | F 1 | F 1 | - | F 2 | A 1 | - | 4 to 1 | passes |
-| G7d. **4 for, and a tie** | 2, 2 | 2, -1, -2; `vendex` and `rutilis` finished | F 1 | F 1 | F 1 | F 1 | A 2 | A 2 | 4 to 4 | fails: Prestige 3 |
-| G7e. Tied Influence does not follow | 2, 2, and `vendex` 2 in `aedilis` | 2, -1, 0 | F 1 | F 1 | - | F 1 | A 1 | - | 3 to 1 | fails: Prestige 3 |
-| G7f. Three friends and no Influence | 0, 0 | 2, 3, 2 | F 1 | - | - | F 1 | F 1 | F 1 | 4 to 0 | passes |
+| G7a. **Exactly 5 for** | 2, 2 | 2, -1, 2 | F 1 | F 1 | F 1 | F 1 | A 1 | F 1 | 5 to 1 | passes |
+| G7b. **A majority, but fewer than 5** | 2, 0 | 2, 0, 0 | F 1 | F 1 | - | F 1 | - | - | 3 to 0 | fails: Prestige 3 |
+| G7c. A second vote helps | 2, 2 | 2, -1, 0; `verum` finished | F 1 | F 1 | F 1 | F 2 | A 1 | - | 5 to 1 | passes |
+| G7d. 4 for, and a tie | 2, 2 | 2, -1, -2; `vendex` and `rutilis` finished | F 1 | F 1 | F 1 | F 1 | A 2 | A 2 | 4 to 4 | fails: Prestige 3 |
+| G7e. Tied Influence does not follow | 2, 2, and `vendex` 2 in `aedilis` | 2, -1, 2 | F 1 | F 1 | - | F 1 | A 1 | F 1 | **4 to 1** | fails: Prestige 3 |
+| G7f. Three friends and one Order | 2, 0 | 2, 3, 2 | F 1 | F 1 | - | F 1 | F 1 | F 1 | 5 to 0 | passes |
 | G7g. Regard 1 is not enough | 2, 2 | 1, 0, 1; `verum` finished | F 1 | F 1 | F 1 | - | - | - | 3 to 0 | fails: Prestige 3 |
 
 **Tests:** each row, set up from N: read the entry, then hold the vote. The entry shows the same sides, count and result as the vote then has. Unused Influence stays 3 and the generator's `state` is unchanged every time. And:
 
 | | Do | Expect |
 |---|---|---|
-| G7h | G7b, then next season read the action; gain 1 Prestige; read it again | `no_foundation` at 3 Prestige; then available. 2 steps done throughout |
-| G7i | G7b with 6 Prestige; next season `verum`, `vendex`, `rutilis` at 2, 2, 0: hold it again | 5 Prestige after the first. The second: 4 to 0, passes |
+| G7h | G7b, then next season read the action; gain 1 Prestige; read it again | `no_foundation` at 3 Prestige; then available. 4 steps done throughout |
+| G7i | G7b with 6 Prestige; next season `verum`, `vendex`, `rutilis` at 2, 2, 2: hold it again | 5 Prestige after the first. The second: 5 to 0, passes |
 | G7j | G7b: try `sway(vendex, for)` | Refused with `wrong_step` |
 | G7k | G7b, then play on to the next Council with every Regard 1 or more | No lean has the addition for voting together |
 
@@ -291,7 +292,7 @@ A rival completing an Agenda is in `rivals.md`. It does not stop the player from
 | G8a | `canto_magica`, 10 Æther | 0 `[4, 5, 1]`; 0 `[6, 2, 1]` (fails); 0 `[4, 4, 4]`; 0 `[5, 6, 2]`; 0 `[3, 4, 5]`; culmination 3 `[4, 5, 6, 4, 1, 2]` | Steps 1, 1, 2, 3, 4. Æther 9, 8, 7, 6, 5, then 2. Scrutiny 1. `agenda_completed` |
 | G8b | `forbidden_arts`, 8 Æther, Scrutiny 0 | four times 0 `[4, 5, 2]`; culmination 3 `[4, 4, 5, 6, 2, 3]` | Steps 1 to 4. Scrutiny 2, 4, 6, 6. Æther 7, 6, 5, 4, then 1. `agenda_completed`, Scrutiny 6. (No Council is held here; in a game there would have been tribunals) |
 | G8c | `imperium` | `charisma` 0 `[4, 5, 1]`; `potence` 1 `[4, 2, 3, 6]`; then set `kem` 3 and `roth` 4; `charisma` 0 `[5, 5, 5]`; `potence` 0 `[6, 4, 1]`; culmination `charisma` 3 `[4, 5, 6, 4, 1, 1]` | Steps 1 to 4. Resources 4, 2, 1, 0. Allies 5, then 2. Scrutiny 1. `agenda_completed`, region `roth` |
-| G8d | `grand_councilor`, the player has 2 in `indago` and in `aedilis`, `verum` at Regard 2 | 0 `[4, 5, 1]`; 0 `[6, 6, 2]`; the vote | Steps 1, 2. Allies 4, 3. The vote is G7a: 4 to 1. `agenda_completed`, 4 Prestige |
+| G8d | `grand_councilor`, the player has 2 in `indago` and in `aedilis`, `verum` and `rutilis` at Regard 2 | 0 `[4, 5, 1]`; 0 `[6, 6, 2]`; 0 `[1, 4, 4]`; 0 `[5, 3, 6]`; the vote | Steps 1 to 4. Allies 4, 3, 2, 1. The vote is G7a: 5 to 1. `agenda_completed`, 4 Prestige |
 
 **Tests, the culmination fails.** N with a foundation and all steps done:
 
@@ -300,14 +301,14 @@ A rival completing an Agenda is in `rivals.md`. It does not stop the player from
 | G8e | `canto_magica` | 3 boosts, `[4, 5, 6, 2, 3, 1]` | 3 successes, fails. Æther 2, Scrutiny 2, 4 steps done, 2 actions left. Again this season: `already_done`. Next season: available |
 | G8f | `forbidden_arts` | 3 boosts, `[4, 5, 6, 1, 1, 2]` | Fails with Backlash. Æther 2, Scrutiny 3, in two entries of 1. 4 steps done |
 | G8g | `imperium` | `potence`, 3 boosts, `[4, 4, 4, 1, 1, 2]` | Fails. Resources 2, Scrutiny 2, 4 steps done. `charisma` is refused this season with `already_done` |
-| G8h | `grand_councilor` | G7b | Fails. 3 Prestige, Scrutiny 1, 2 steps done, 2 actions left |
+| G8h | `grand_councilor` | G7b | Fails. 3 Prestige, Scrutiny 1, 4 steps done, 2 actions left |
 | G8i | `canto_magica`, season 8, plans at 0 | G8e, then end the actions | The ending is `time_up_seated` |
 
 **In a whole game,** through the game's commands, with seeds found as in `dice-and-boosts.md` R9 in place of given dice. Each starts from N with a foundation and one step left to do. Every Regard is 0 or more, so that nobody schemes. For `grand_councilor` the player also has 2 in `indago` and in `aedilis`. In between, the player abstains at the Council, declines an event, skips delegating, ends the actions and chooses `wary`:
 
 | | Agenda | Do | Expect |
 |---|---|---|---|
-| G8j | each of the four; `verum` at Regard 2 | In season 4 the last step, a success. In season 5 the culmination, a success (3 boosts for a roll) | `agenda_completed`, season 5, step `actions` |
+| G8j | each of the four; `verum` and `rutilis` at Regard 2 | In season 4 the last step, a success. In season 5 the culmination, a success (3 boosts for a roll) | `agenda_completed`, season 5, step `actions` |
 | G8k | each of the four; `verum` at Regard 1, and with the motion `honour` already drawn | The same, with a culmination that fails | No ending. All steps still done. 1 Scrutiny more for a roll, and 1 more again if there was Backlash; 1 Prestige less for the vote |
 
 ### G9. When the action is unavailable
@@ -346,7 +347,7 @@ Suggested wording, for `play-screen.md` to settle. Numbers come from the rules:
 | G9a | `canto_magica`, `verum` 1, 0 Æther | `no_foundation` |
 | G9b | `canto_magica`, 0 Æther | `no_aether` |
 | G9c | `imperium`, 0 Resources | `no_resources` for both choices |
-| G9d | `grand_councilor`, 0 Allies; then the same with 2 steps done | `no_allies`; then available |
+| G9d | `grand_councilor`, 0 Allies; then the same with 4 steps done | `no_allies`; then available |
 | G9e | `canto_magica`, 0 Æther, 0 actions left | `no_actions` |
 | G9f | `canto_magica` already advanced, then `verum` set to 1 | `already_done` |
 | G9g | `canto_magica`, choice `charisma`; `imperium`, choice `""` | `unknown` |
@@ -370,7 +371,7 @@ That it was advanced this season is in `done_this_season`. The rivals' Agendas a
 
 | Field | Contents |
 |---|---|
-| `steps_needed` | 4, or 2 for `grand_councilor` |
+| `steps_needed` | 4 |
 | `next` | `step`, `roll` or `vote` |
 | `foundation` | `{met, have, need, where}` |
 
@@ -573,9 +574,19 @@ Each entry is a complete example of the format. The text is new.
           "failure": "Your friend suggests it beautifully, and is asked whether they would like the post."
         },
         {
+          "text": "Find out what each of them is afraid of.",
+          "success": "It is mostly each other. You promise each of them to be somebody else.",
+          "failure": "They compare what you asked. It makes a short list, and you are at the top of it."
+        },
+        {
           "text": "Find the old rule that permits it.",
           "success": "It was never repealed. It was only put where nobody would be unhappy about it.",
           "failure": "There is an old rule. It permits it on a date that has passed."
+        },
+        {
+          "text": "Have the old chair mended.",
+          "success": "The carpenter asks who it is for. You say that it is for the table.",
+          "failure": "The carpenter is proud of the work, and tells everyone."
         }
       ],
       "culmination": {
@@ -871,9 +882,9 @@ The names are suggestions; the values are not.
 | `AGENDA_STEP_DIFFICULTY`, `AGENDA_CULMINATION_DIFFICULTY` | 2, 4 |
 | `AGENDA_STEP_PRICE` | 1 |
 | `FORBIDDEN_STEP_SCRUTINY` | 2 |
-| `AGENDA_STEPS`, `COUNCILOR_STEPS` | 4, 2 |
+| `AGENDA_STEPS`, `COUNCILOR_STEPS` | 4, 4 |
 | `CULMINATION_FAIL_SCRUTINY` | 1 |
-| `COUNCILOR_VOTES_NEEDED` | 4 |
+| `COUNCILOR_VOTES_NEEDED` | 5 |
 | `COUNCILOR_REGARD_FOR` (this or higher), `COUNCILOR_REGARD_AGAINST` (below this) | 2, 0 |
 | `COUNCILOR_FAIL_PRESTIGE` | -1 |
 
@@ -907,7 +918,7 @@ The interface shows the offer, `view()` and the action's entries, and works out 
 | Grand Councilor: the same | table; G3j; G5g, G5p; G8d; G7; D2 |
 | What each Agenda is | D2 |
 | 3 boosts for a culmination; 1 Scrutiny and again next season if it fails | G6 |
-| The vote: 4 for, more for than against; Regard 2 and below 0; no swaying; 1 Prestige if it fails | G7 |
+| The vote: 5 for, more for than against; Regard 2 and below 0; no swaying; 1 Prestige if it fails | G7 |
 | From Actions: Further your Agenda, once a season | G4, G9 |
 | From Rivals: a second vote for a finished rival | G7c, G7d |
 | From Working decisions: data in JSON, numbers in `balance.gd`, secrets | D1; Numbers; G2, G10 |
@@ -932,4 +943,4 @@ Each has a default, used above. None stops the work.
 14. **May the headless players use the Agenda being measured to skip seeds?** Default: yes. A game where it is not offered is not played.
 15. **The worths in H2** are estimates, most of them from the simulation. They decide only how well the sensible player plays.
 16. **The texts in D2** are new, and the owner may rewrite any of them.
-17. **Grand Councilor may be too easy.** It needs 3 seasons of advances where the others need 5, all its votes can be seen beforehand, and Ilvaren begins at Regard 1, one success from a vote. The numbers are the owner's and are kept. The results of H5 will show it. A third step would be the first thing to try.
+17. **Grand Councilor was too easy.** With 2 steps and 4 votes the sensible player completed it in 98.8% of 500 games. Settled by the owner on 2027-01-01 after playing: 4 steps, and 5 votes needed.

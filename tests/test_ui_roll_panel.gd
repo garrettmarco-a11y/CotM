@@ -190,7 +190,7 @@ func test_every_action_cut_short_by_a_limit() -> String:
 ## The page has a table for the vote (6.7). The words for its two ways come from here.
 func test_the_rows_of_the_vote() -> String:
 	for row: Array in [[4, "-1 Prestige"], [0, "-1 Prestige (it can go no lower)"]]:
-		var state := Fixtures.state("N", {"agenda": "grand_councilor", "steps": 2, "prestige": row[0]})
+		var state := Fixtures.state("N", {"agenda": "grand_councilor", "steps": 4, "prestige": row[0]})
 		var got := RollPanel.outcome_rows(
 				_library, _action("vote", Agenda.entries(state)[0], {}), 0)
 		var want := [["If it works", "Your Agenda is completed, and the game ends"],

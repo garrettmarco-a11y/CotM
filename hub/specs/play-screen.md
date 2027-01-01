@@ -78,7 +78,7 @@ With these settings the layout always has at least 1280 by 720 units. A smaller 
 | Wizard panel, left | 270 by 544 | down, if its text is longer. Without a Scrutiny warning it fits |
 | Centre: the table, and the page under it | 660 by 544. The table is 52 high and the page has the rest | The page's **body** scrolls down if needed. Its **foot**, which holds the way forward, never does |
 | Arenas panel, right | 350 by 544 | no. All twelve arenas always fit |
-| Log, bottom | 1280 by 140 | down. It jumps to the newest line when one is added |
+| Log, bottom | 1280 by 140 | down, by whole lines: no line is ever shown cut. It jumps to the newest line when one is added |
 
 - Nothing ever scrolls sideways. Long text wraps.
 - Body text is 16 units high. Side panels and the log may use 14. Nothing is smaller.
@@ -317,7 +317,7 @@ At the end  Magery, 4 successes, with up to 3 boosts
 Once a season, for 1 action
 ```
 
-For Forbidden Arts the steps also say `and +2 Scrutiny`. For Grand Councilor the end is `A vote: at least 4 for, and more for than against`.
+For Forbidden Arts the steps also say `and +2 Scrutiny`. For Grand Councilor the end is `A vote: at least 5 for, and more for than against`.
 
 **`fault`.** If a data file fails its checks, no game can begin. This page takes the place of `title`, lists every message of the loaders, and has Quit.
 
@@ -451,7 +451,7 @@ If you lose    1 goes in, 1 becomes 2. 2 are wasted
 Either way     Casimir's Regard falls from 0 to -1
 ```
 
-- **The Grand Councilor vote** shows the table of six seats with each side and why, the count, `It needs at least 4 for`, and whether it would pass. Then: "If it passes, your Agenda is completed and the game ends. If it fails: -1 Prestige." The button is **Put it to the table: 4 to 1, passes**. A vote that would fail can still be held.
+- **The Grand Councilor vote** shows the table of six seats with each side and why, the count, `It needs at least 5 for`, and whether it would pass. Then: "If it passes, your Agenda is completed and the game ends. If it fails: -1 Prestige." The button is **Put it to the table: 5 to 1, passes**. A vote that would fail can still be held.
 - **After committing,** the result (6.9) takes the right column, and the left column is read again. Choosing any action replaces it. No Continue is needed, unless the game has ended.
 
 ### 6.8 `stance` and `rivals`
@@ -527,7 +527,7 @@ The dice appear at once. Nothing has to be waited for.
 | E9 | H | From `season-and-stances.md` S4c, S4d, S4e at `delegate` | The reasons for `all_busy`, `none_held`, `at_limit`. Skip is enabled each time |
 | E10 | H | On fixture F there, at `actions`: read the rows | Nine, in the order of A1. With 0 actions left all have the reason for `no_actions`, and End your actions is enabled |
 | E11 | H | From `arenas-and-influence.md` W4: open Roth, 3 | The lines of 6.7. 50%, 64% and 75% for 0, 1 and 2 boosts. Nothing changed by looking |
-| E12 | H | From `agendas.md` G7a and G7b: open the action | 4 to 1, passes; 3 to 0, fails, and the button is enabled |
+| E12 | H | From `agendas.md` G7a and G7b: open the action | 5 to 1, passes; 3 to 0, fails, and the button is enabled |
 | E13 | H | For each kind of roll in 6.9: open the panel, choose each number of boosts | Chance, dice and Backlash are those of that entry in the preview's `options`. The dice parts add up. The generator's `state` is unchanged until Roll |
 | E14 | H | A Magery roll with Scrutiny 2; with 6; a step of Forbidden Arts with Scrutiny 1 | `from 2 to 3`; `can go no higher`; `from 3 to 4` |
 | E15 | H | `dice-and-boosts.md` R10, each row with a player's roll, as a result | Every face in order, the successes and the needed number, 1s underlined only for Magery |

@@ -149,6 +149,33 @@ func test_larger_and_smaller_move_the_upper_edge() -> String:
 	return problem if problem != "" else _differs("it sent", _sent, [])
 
 
+## At the newest line, at the first, anywhere between and in both sizes, each line in
+## sight is there from top to bottom, also when a line wraps.
+func test_no_line_is_cut() -> String:
+	var data := Shared.shipped_data()
+	data["names"] = data["names"].duplicate(true)
+	data["names"]["aether"]["name"] = "A very long name for it ".repeat(20)
+	var library := Library.make(data)
+	var problem := ""
+	for picked: Library in [_library, library]:
+		var panel := await _open(_entries([0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3]))
+		var picture := _picture(_entries([0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3]))
+		picture["library"] = picked
+		panel.present(picture)
+		await _settle()
+		var body: ScrollContainer = panel.get_node("Parts/Body")
+		for size: String in ["small", "large"]:
+			for at: int in [100000, 0, 33, 67, 105]:
+				body.scroll_vertical = at
+				await _settle()
+				if problem == "":
+					problem = _cut(body, "%s log at %d" % [size, at])
+			await Alone.click(Alone.buttons(panel)[0])
+			await _settle()
+		panel.free()
+	return problem
+
+
 func test_long_lines_wrap() -> String:
 	var data := Shared.shipped_data()
 	data["names"] = data["names"].duplicate(true)
@@ -192,6 +219,25 @@ func test_tab_and_keys() -> String:
 
 
 # --- helpers ---
+
+## The rows of text are counted from the top of each label.
+func _cut(body: ScrollContainer, where: String) -> String:
+	var top := body.global_position.y
+	var bottom := top + body.size.y
+	var seen := 0
+	for label: Label in body.get_node("Lines").get_children():
+		if not is_equal_approx(label.size.y, label.get_line_count() * LogPanel.ROW):
+			return "%s: '%s' has %d lines and is %s high" % [
+					where, label.text.left(20), label.get_line_count(), label.size.y]
+		for row in label.get_line_count():
+			var from := label.global_position.y + row * LogPanel.ROW
+			if from + LogPanel.ROW <= top + 0.01 or from >= bottom - 0.01:
+				continue
+			seen += 1
+			if from < top - 0.01 or from + LogPanel.ROW > bottom + 0.01:
+				return "%s: '%s' is cut" % [where, label.text.left(20)]
+	return "" if seen >= 6 else "%s: only %d lines in sight" % [where, seen]
+
 
 ## One changed number for each season given, all of them different.
 func _entries(seasons: Array, from: int = 0) -> Array:

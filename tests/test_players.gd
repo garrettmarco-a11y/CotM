@@ -147,11 +147,11 @@ func test_h3e_h3f_invest_in_the_goal_arena() -> String:
 
 
 func test_h3g_to_h3i_grand_councilor() -> String:
-	var g7b := {"steps": 2, "indago": [2, 0, 0, 0], "regard": [2, 0, 0]}
+	var g7b := {"steps": 4, "indago": [2, 0, 0, 0], "regard": [2, 0, 0]}
 	return _compare([
 		["H3g", _asked("grand_councilor", {"prestige": 3}), ["act", "public_service", "charisma", 2]],
 		["H3h", _asked("grand_councilor", {
-			"steps": 2, "indago": [2, 0, 0, 0], "aedilis": [2, 0, 0, 0], "regard": [2, -1, 0],
+			"steps": 4, "indago": [2, 0, 0, 0], "aedilis": [2, 0, 0, 0], "regard": [2, -1, 2],
 		}), ["act", "further_agenda", "", 0]],
 		["H3i", _asked("grand_councilor", g7b), ["act", "invest", "aedilis:3", 0]],
 		["H3i, no Influence", _asked("grand_councilor", g7b.merged({"influence": 0})),

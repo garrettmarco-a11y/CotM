@@ -161,8 +161,8 @@ func test_how_far_the_agenda_got() -> String:
 		["canto_magica", 0, "Canto Magica, 0 of 4 steps."],
 		["canto_magica", 3, "Canto Magica, 3 of 4 steps."],
 		["canto_magica", 4, "Canto Magica, all steps done, and not completed."],
-		["grand_councilor", 1, "Grand Councilor, 1 of 2 steps."],
-		["grand_councilor", 2, "Grand Councilor, all steps done, and not completed."],
+		["grand_councilor", 1, "Grand Councilor, 1 of 4 steps."],
+		["grand_councilor", 4, "Grand Councilor, all steps done, and not completed."],
 	]
 	for row: Array in rows:
 		var state := Fixtures.state("V", {"season": 8, "agenda": row[0], "steps": row[1]})

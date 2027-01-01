@@ -164,9 +164,9 @@ const AGENDA_CULMINATION_DIFFICULTY := 4
 const AGENDA_STEP_PRICE := 1
 const FORBIDDEN_STEP_SCRUTINY := 2
 const AGENDA_STEPS := 4
-const COUNCILOR_STEPS := 2
+const COUNCILOR_STEPS := 4
 const CULMINATION_FAIL_SCRUTINY := 1
-const COUNCILOR_VOTES_NEEDED := 4
+const COUNCILOR_VOTES_NEEDED := 5
 ## A rival with this Regard or higher votes for the player.
 const COUNCILOR_REGARD_FOR := 2
 ## A rival with Regard below this votes against the player.
