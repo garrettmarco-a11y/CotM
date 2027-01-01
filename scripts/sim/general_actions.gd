@@ -14,8 +14,8 @@ const CHOICES := {
 
 
 ## One entry for each action and choice: with `preview` for a roll, otherwise with
-## `gives` and `after`. Before there is a wizard, `preview`, `gives` and `after` are
-## empty.
+## `gives` and `after`, and always with `outcomes` in the form of H10 in
+## hub/specs/challenges.md. Before there is a wizard, all of these are empty.
 static func entries(state: GameState) -> Array[Dictionary]:
 	var list: Array[Dictionary] = []
 	for id: String in CHOICES:
@@ -24,11 +24,33 @@ static func entries(state: GameState) -> Array[Dictionary]:
 			var ready := state.wizard != null
 			if _trait_of(id, choice) != "":
 				entry["preview"] = _preview(state, id, choice) if ready else {}
+				entry["outcomes"] = roll_outcomes(state, entry["preview"])
 			else:
 				entry["gives"] = _gives(state, id, choice) if ready else {}
-				entry["after"] = _after(state, entry["gives"])
+				var changes := Effects.foresee(state, Effects.steps(entry["gives"]))
+				entry["after"] = _after(changes)
+				entry["outcomes"] = [{"success": changes}] if ready else []
 			list.append(entry)
 	return list
+
+
+## What a roll would really change, one {success, failure} for each number of boosts
+## from 0, once the price and those boosts are paid. Also for the other actions.
+## `rival` is the one whom Evidence and Regard concern. Empty for an empty preview.
+static func roll_outcomes(state: GameState, preview: Dictionary,
+		rival: String = "") -> Array[Dictionary]:
+	var outcomes: Array[Dictionary] = []
+	if preview.is_empty():
+		return outcomes
+	var background: String = preview["boost_background"]
+	for boosts: int in preview["boosts_available"] + 1:
+		var paid: Dictionary = preview["price"].duplicate()
+		paid[background] = paid.get(background, 0) + boosts
+		outcomes.append({
+			"success": Effects.foresee(state, Effects.steps(preview["on_success"], "", rival), paid),
+			"failure": Effects.foresee(state, Effects.steps(preview["on_failure"], "", rival), paid),
+		})
+	return outcomes
 
 
 ## Command. Draws the dice, if there are any, and has apply() do the rest.
@@ -104,8 +126,8 @@ static func _gives(state: GameState, id: String, choice: String) -> Dictionary:
 
 
 ## The numbers that would be left, by id.
-static func _after(state: GameState, gives: Dictionary) -> Dictionary:
+static func _after(changes: Array[Dictionary]) -> Dictionary:
 	var after := {}
-	for change in Effects.foresee(state, Effects.steps(gives)):
+	for change in changes:
 		after[change["what"]] = change["after"]
 	return after

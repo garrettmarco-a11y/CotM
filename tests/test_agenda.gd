@@ -1,11 +1,13 @@
 extends RefCounted
 ## The player's Agenda: G1a to G1e, G2a, G2b, G3a to G3l, G4a to G4c, G5a to G5p, G6a to
 ## G6f, G7a to G7i, G8a to G8h, G9a to G9i, G10a to G10e and G10g of hub/specs/agendas.md;
-## B3g and B3h of scrutiny-and-tribunals.md.
+## B3g and B3h of scrutiny-and-tribunals.md. `outcomes` has the form of H10 of
+## challenges.md.
 ##
 ## G2c, G7j, G7k, G8i to G8k and G10f need the rules around this one.
 
 const FindSeed := preload("res://tests/find_seed.gd")
+const General := preload("res://tests/test_general_actions.gd")
 const OK := {"ok": true, "reason": ""}
 const ACTION := "further_agenda"
 const SCHOLARLY: Array[String] = ["canto_magica", "forbidden_arts"]
@@ -243,7 +245,7 @@ func test_g5a_and_g5d_a_step_of_magic() -> String:
 		var entry := _entry(_ready(row[0]))
 		var preview: Dictionary = entry["preview"]
 		rows.append([row[0] + " fields", entry.keys(),
-				["id", "choice", "available", "reason", "foundation", "preview"]])
+				["id", "choice", "available", "reason", "foundation", "preview", "outcomes"]])
 		rows.append([row[0] + " price", preview["price"], row[1]])
 		rows.append([row[0] + " dice", [preview["difficulty"], preview["boosts_available"]], [2, 2]])
 		rows.append([row[0] + " parts", preview["parts"], [{"source": "magery", "amount": 3}]])
@@ -390,7 +392,7 @@ func test_g7a_to_g7g_the_vote() -> String:
 		var held := _last_of_kind(state, "vote")
 		rows.append_array([
 			[id + " fields", entry.keys(), ["id", "choice", "available", "reason", "foundation",
-					"vote", "on_success", "on_failure"]],
+					"vote", "on_success", "on_failure", "outcomes"]],
 			[id + " available", entry["available"], true],
 			[id + " effects", [entry["on_success"], entry["on_failure"]],
 					[{"agenda_completed": 1}, {"prestige": -1}]],
@@ -442,6 +444,90 @@ func test_g7i_a_second_vote() -> String:
 		["the first", after_first, 5],
 		["the second", [held["votes_for"], held["votes_against"], held["passes"]], [4, 0, true]],
 		["ending", state.ending, "agenda_completed"],
+	])
+
+
+# --- outcomes ---
+
+## Each Agenda at a first step, at a last one and at its culmination. The vote is held once
+## where it passes and once where it fails.
+func test_outcomes_are_what_then_happens() -> String:
+	var most_boosts := {}
+	for level: Dictionary in General.levels():
+		for agenda in AGENDAS:
+			var needed: int = Balance.AGENDAS[agenda]["steps"]
+			for steps: int in [0, needed - 1, needed]:
+				if agenda == "grand_councilor" and steps == needed:
+					continue
+				var changes := level.merged({"steps": steps})
+				for entry in Agenda.entries(_ready(agenda, changes)):
+					var problem := General.shown_is_done(entry["outcomes"], entry["preview"],
+							_ready.bind(agenda, changes),
+							func(state: GameState, result: Dictionary) -> void:
+								Agenda.apply(state, ACTION, entry["choice"], result))
+					if problem != "":
+						return "%s, %d steps, with %s: %s" % [agenda, steps, level, problem]
+					var key := "roll" if steps == needed else "step"
+					most_boosts[key] = maxi(entry["outcomes"].size() - 1, most_boosts.get(key, 0))
+		# What the vote depends on is that of VOTES.
+		var others := level.duplicate()
+		for decides: String in ["regard", "indago", "aedilis"]:
+			others.erase(decides)
+		for row: Array in [["G7a", "success"], ["G7b", "failure"]]:
+			var state := _voting(row[0], others)
+			var outcomes: Array = _entry(state)["outcomes"]
+			Agenda.apply(state, ACTION, "", {})
+			var shown: Array = [] if row[1] == "success" else outcomes[0]["failure"]
+			var problem := _compare([
+				["items", outcomes.size(), 1],
+				["passed", state.agenda.completed, row[1] == "success"],
+				["changes", shown, General.changes_logged(state)],
+			])
+			if problem != "":
+				return "the vote of %s with %s: %s" % [row[0], others, problem]
+	return _compare([["most boosts", most_boosts, {"step": 2, "roll": 3}]])
+
+
+func test_outcomes_of_each_advance() -> String:
+	var step := [_change("agenda_steps", 0, 1, 1)]
+	var done := [_change("agenda_completed", 0, 1, 1)]
+	var rows := []
+	for row: Array in [
+		["canto_magica", {}, 3, step, []],
+		# The Scrutiny of the price is no outcome. It is 6 by then, and is not in either.
+		["forbidden_arts", {"scrutiny": 5}, 3, step, []],
+		["canto_magica", {"steps": 4}, 4, done, [_change("scrutiny", 1, 2, 1)]],
+		["forbidden_arts", {"steps": 4, "scrutiny": 5}, 4, done, [_change("scrutiny", 5, 6, 1)]],
+		["forbidden_arts", {"steps": 4, "scrutiny": 6}, 4, done, [_change("scrutiny", 6, 6, 1)]],
+		["grand_councilor", {"steps": 2}, 1, done, [_change("prestige", 4, 3, -1)]],
+		# Without its foundation the vote cannot be held, but it can be read.
+		["grand_councilor", {"steps": 2, "prestige": 0}, 1, done, [_change("prestige", 0, 0, -1)]],
+	]:
+		var outcomes: Array = _entry(_ready(row[0], row[1]))["outcomes"]
+		rows.append([str(row) + " items", outcomes.size(), row[2]])
+		for outcome: Dictionary in outcomes:
+			rows.append([str(row), outcome, {"success": row[3], "failure": row[4]}])
+	rows.append(["the vote with 0 Prestige",
+			_entry(_ready("grand_councilor", {"steps": 2, "prestige": 0}))["reason"], "no_foundation"])
+	return _compare(rows)
+
+
+## The log of a step at Scrutiny 5: only 1 of the 2 in its price fits.
+func test_a_step_of_forbidden_arts_at_scrutiny_5() -> String:
+	var state := _ready("forbidden_arts", {"scrutiny": 5})
+	var entry := _entry(state)
+	_advance(state, "", 0, [4, 5, 2])
+	return _compare([
+		["price", entry["preview"]["price"], {"aether": 1, "scrutiny": 2}],
+		["Backlash", entry["preview"]["backlash_scrutiny"], {"before": 6, "after": 6}],
+		["log", Fixtures.entries(state), [
+			"actions 3 to 2 action:further_agenda",
+			"aether 5 to 4 action:further_agenda",
+			"scrutiny 5 to 6 action:further_agenda",
+			"roll action:further_agenda",
+			"agenda_steps 0 to 1 action:further_agenda",
+		]],
+		["after the roll", General.changes_logged(state), entry["outcomes"][0]["success"]],
 	])
 
 
@@ -757,7 +843,7 @@ func test_g10_before_an_agenda_is_chosen() -> String:
 		rows.append(["foundation", Agenda.foundation(state), empty])
 		rows.append(["entries", Agenda.entries(state), [{
 			"id": ACTION, "choice": "", "available": false, "reason": "wrong_step",
-			"foundation": empty, "preview": {},
+			"foundation": empty, "preview": {}, "outcomes": [],
 		}]])
 	return _compare(rows)
 
@@ -939,6 +1025,14 @@ func _numbers(state: GameState, ids: Array) -> Dictionary:
 	for id: String in ids:
 		numbers[id] = state.value("player", id, "")
 	return numbers
+
+
+## A change of the player's, as in `outcomes`.
+func _change(what: String, before: int, after: int, due: int) -> Dictionary:
+	return {
+		"who": "player", "what": what, "where": "",
+		"before": before, "after": after, "amount": after - before, "due": due,
+	}
 
 
 func _chances(preview: Dictionary) -> Array:
