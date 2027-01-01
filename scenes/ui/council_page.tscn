@@ -1,0 +1,154 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/council_page.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/vote_table.tscn" id="2"]
+
+[node name="CouncilPage" type="PanelContainer"]
+offset_right = 660.0
+offset_bottom = 544.0
+script = ExtResource("1")
+
+[node name="Parts" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Body" type="ScrollContainer" parent="Parts"]
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 2
+draw_focus_border = true
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Lines" type="VBoxContainer" parent="Parts/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Table" parent="Parts/Body/Lines" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Motion" type="VBoxContainer" parent="Parts/Body/Lines"]
+layout_mode = 2
+
+[node name="Text" type="Label" parent="Parts/Body/Lines/Motion"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Effects" type="Label" parent="Parts/Body/Lines/Motion"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Terms" type="VBoxContainer" parent="Parts/Body/Lines"]
+visible = false
+layout_mode = 2
+
+[node name="Text" type="Label" parent="Parts/Body/Lines/Terms"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Parts/Body/Lines/Terms"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Bring" type="Button" parent="Parts/Body/Lines/Terms/Buttons"]
+layout_mode = 2
+text = "Bring Censure"
+
+[node name="Back" type="Button" parent="Parts/Body/Lines/Terms/Buttons"]
+layout_mode = 2
+text = "Back"
+
+[node name="Sway" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Instead" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Censures" type="HBoxContainer" parent="Parts/Body/Lines"]
+layout_mode = 2
+
+[node name="verum" type="VBoxContainer" parent="Parts/Body/Lines/Censures"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Open" type="Button" parent="Parts/Body/Lines/Censures/verum"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Reason" type="Label" parent="Parts/Body/Lines/Censures/verum"]
+layout_mode = 2
+theme_type_variation = &"QuietLabel"
+autowrap_mode = 3
+
+[node name="vendex" type="VBoxContainer" parent="Parts/Body/Lines/Censures"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Open" type="Button" parent="Parts/Body/Lines/Censures/vendex"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Reason" type="Label" parent="Parts/Body/Lines/Censures/vendex"]
+layout_mode = 2
+theme_type_variation = &"QuietLabel"
+autowrap_mode = 3
+
+[node name="rutilis" type="VBoxContainer" parent="Parts/Body/Lines/Censures"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Open" type="Button" parent="Parts/Body/Lines/Censures/rutilis"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Reason" type="Label" parent="Parts/Body/Lines/Censures/rutilis"]
+layout_mode = 2
+theme_type_variation = &"QuietLabel"
+autowrap_mode = 3
+
+[node name="Result" type="VBoxContainer" parent="Parts/Body/Lines"]
+layout_mode = 2
+
+[node name="Count" type="Label" parent="Parts/Body/Lines/Result"]
+layout_mode = 2
+
+[node name="Outcome" type="Label" parent="Parts/Body/Lines/Result"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+autowrap_mode = 3
+
+[node name="Changes" type="Label" parent="Parts/Body/Lines/Result"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Foot" type="VBoxContainer" parent="Parts"]
+layout_mode = 2
+
+[node name="Choices" type="HBoxContainer" parent="Parts/Foot"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="for" type="Button" parent="Parts/Foot/Choices" groups=["forward"]]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="against" type="Button" parent="Parts/Foot/Choices" groups=["forward"]]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="abstain" type="Button" parent="Parts/Foot/Choices" groups=["forward"]]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="Continue" type="Button" parent="Parts/Foot" groups=["forward"]]
+layout_mode = 2
+size_flags_horizontal = 8
