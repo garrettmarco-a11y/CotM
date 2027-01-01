@@ -154,7 +154,7 @@ The motions, drawn without repeats. All [proposed]:
 | Rival | Order | Starting Regard | Who they are |
 |---|---|---|---|
 | Ilvaren Tisk, Verath | Verum | 1 | Has corrected the same history for three hundred years, and is nearly happy with it |
-| Hesh-Karu, Saurokin | Vendex | -1 | Keeps the lower vault. Has never raised their voice, which people mention |
+| Hesh-Karu, Suaruken | Vendex | -1 | Keeps the lower vault. Has never raised their voice, which people mention |
 | Casimir Drault, human of Roth | Rutilis | 0 | Knows every ambassador's children by name. Asks after them |
 
 - [proposed] A rival rolls 4 dice for everything.
@@ -198,7 +198,24 @@ The motions, drawn without repeats. All [proposed]:
 - [timeline] The Council exists in the Stellar Dark Age, about 1000 to 3000 NC. [proposed] The game is set generations before the New Gods fall, so that it cannot contradict the people and events of Garrett's timeline. No exact year is shown.
 - [timeline] The gods are ancient machine intelligences, and magic is what the Ancillians left behind. [proposed] Stage 1 never says so. Text uses the Magi's own words, and must be true under both readings.
 - [proposed] Nobody named in the timeline appears.
-- [proposed] Spellings differ between the documents. The game uses Saurokin, Mechanoman, Lothren, Verli and Nilarian from the proposal, and Seral, Gao Atua and the Citadel from 2020.
+- **Names, 2027-01-01.** These replace the spellings chosen on 2026-12-30. **[owner]** is Garrett's decision, **[canon]** is their Lore Bible, **[lore]** is a suggestion from their lore keeper, approved by Garrett.
+
+| Id | Shown as | In a sentence | From |
+|---|---|---|---|
+| `kem` | Kemish Lowlands | the Kemish Lowlands | [owner] The Kem are a people. This is their home on Earth |
+| `seral` | Serral | | [owner] |
+| `gao_atua` | North Wind | | [owner] One city. Gao Atua is its old name, from before the True Faith |
+| `saurokin` | Suaruken | | [canon] |
+| default player name | Maren Tallis | | [lore] Wren is the surname of a councilor in the timeline |
+
+- Only what is shown changed. The ids stay, and some specs still say "Kem" for the arena `kem` in their tables.
+- Nilarian, Nilinthium, Lothren, Verli, Solei, Verath, Ashmedai, Mechanoman and the Citadel stay as they are. Nilarian is a city-state in the Lowlands, and the Citadel stands on top of it. "Kemish" is the word for the people's language and cities, so "Kemish Street Urchin" stays.
+- [lore] The game is set at about 2800 to 2850 NC. No year is ever shown.
+- [lore] The six Orders are the proposal's. Later ages rename and reshuffle them.
+- [lore] An Order's Masters nominate its head, and the other five heads confirm. So every head starts in debt to rivals.
+- [lore] The Obsidian Ocelots take Council contracts on renegades. They do not kill anyone for being born gifted.
+- [lore] Solei is Ithgar's royal city, where the court sits.
+- [lore] The Backlash text in `tribunal.json` becomes: "For a moment everything near you leans the wrong way. Then the world remembers what it was supposed to be, rather hard. Somebody will have noticed."
 - [proposed] An older shared copy of the proposal lists more regions and Affiliations, a Game Master, and other notes. Nothing that appears only there is used.
 
 ## Not yet decided
@@ -208,7 +225,7 @@ The planner plans nothing listed here. None of it is needed for Stage 1.
 - **How much of the truth the player can uncover** about the gods, the Ancillians and magic, and at which stage.
 - **Whether the player can change what the Council is.** Garrett's timeline makes it cruel as well as learned.
 - **What each of the other peoples can do,** beyond one line each.
-- **What a completed Agenda changes in the world,** for the player or a rival, beyond a vote.
+- **What a completed Agenda changes in the world,** for the player or a rival, beyond a vote. The lore keeper has suggestions, which the owner has not ruled on.
 - **How the other eight Agendas work:** A New Order, The Artifact, Anathema, Apotheosis, Coup d'état, Secret Society, Diplomancer and Robber Baron.
 - **Whether a wizard's origin comes back later** as people, debts or enemies.
 - **Platforms** beyond a Windows desktop build.

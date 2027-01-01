@@ -32,7 +32,7 @@ func test_t41_shipped_files_load() -> String:
 	if not loaded["faults"].is_empty():
 		return str(loaded["faults"])
 	var data: Dictionary = loaded["data"]
-	if data["default_name"] != "Wren Tallis":
+	if data["default_name"] != "Maren Tallis":
 		return "wrong default name"
 	if _ids(data["origins"]) != ORIGINS.keys():
 		return "wrong origins: %s" % str(_ids(data["origins"]))

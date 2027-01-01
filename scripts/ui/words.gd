@@ -21,7 +21,7 @@ extends RefCounted
 ##                    "+2 Allies", "-1 Regard with Ilvaren"
 ## effects(library, given, arena = "", rival = "")
 ##                    `given` is {id: number}, such as `on_success`, `gives` or an
-##                    Order's gain: "+1 Prestige, +2 Influence in Kem", or "Nothing"
+##                    Order's gain: "+1 Prestige, +2 Influence in the Kemish Lowlands", or "Nothing"
 ## price(library, cost, actions = 0)
 ##                    `cost` is {id: number}: "1 action, 3 unused Influence", or
 ##                    "Nothing". Scrutiny in a price is gained: "1 Æther, +2 Scrutiny"

@@ -17,7 +17,7 @@ func test_d2_both_origins_with_name_and_summary() -> String:
 	var origins: Array = Fixtures.data().origins["origins"]
 	var want := ["Choose your origin",
 			"Kemish Street Urchin", origins[0]["summary"], "Choose",
-			"Seral Devotee", origins[1]["summary"], "Choose", "Back"]
+			"Serral Devotee", origins[1]["summary"], "Choose", "Back"]
 	return "" if texts == want else "expected %s, got %s" % [want, texts]
 
 
@@ -61,7 +61,7 @@ func test_presenting_again_leaves_nothing_of_the_first() -> String:
 	if once != twice:
 		return "the same picture gave %s, then %s" % [once, twice]
 	var summary: String = Fixtures.data().origins["origins"][1]["summary"]
-	if other != ["Choose your origin", "Seral Devotee", summary, "Choose", "Back"]:
+	if other != ["Choose your origin", "Serral Devotee", summary, "Choose", "Back"]:
 		return "then it shows %s" % [other]
 	return "" if _sent == [["choose_origin", ["Ada", "devotee"]]] else "it sent %s" % [_sent]
 

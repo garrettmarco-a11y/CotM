@@ -7,7 +7,7 @@ const PATH := "res://assets/data/names.json"
 
 ## D1, written out again so that a change to the file is noticed.
 const EXPECTED := {
-	"kem": {"kind": "region", "name": "Kem"},
+	"kem": {"kind": "region", "name": "Kemish Lowlands", "in_text": "the Kemish Lowlands"},
 	"roth": {"kind": "region", "name": "Roth"},
 	"ithgar": {"kind": "region", "name": "Ithgar"},
 	"koinon": {"kind": "affiliation", "name": "Koinon", "in_text": "the Koinon"},
@@ -20,15 +20,15 @@ const EXPECTED := {
 	"aedilis": {"kind": "order", "name": "Ordo Aedilis"},
 	"rutilis": {"kind": "order", "name": "Ordo Rutilis"},
 	"nilarian": {"kind": "place", "name": "Nilarian"},
-	"seral": {"kind": "place", "name": "Seral"},
-	"gao_atua": {"kind": "place", "name": "Gao Atua"},
+	"seral": {"kind": "place", "name": "Serral"},
+	"gao_atua": {"kind": "place", "name": "North Wind"},
 	"citadel": {"kind": "place", "name": "Citadel", "in_text": "the Citadel"},
 	"lothren": {"kind": "place", "name": "Lothren"},
 	"verli": {"kind": "place", "name": "Verli"},
 	"solei": {"kind": "place", "name": "Solei"},
 	"human": {"kind": "people", "name": "Human"},
 	"verath": {"kind": "people", "name": "Verath"},
-	"saurokin": {"kind": "people", "name": "Saurokin"},
+	"saurokin": {"kind": "people", "name": "Suaruken"},
 	"ashmedai": {"kind": "people", "name": "Ashmedai"},
 	"mechanoman": {"kind": "people", "name": "Mechanoman"},
 	"potence": {"kind": "trait", "name": "Potence"},
@@ -71,7 +71,7 @@ func test_display_and_in_text() -> String:
 		return "wrong name for koinon"
 	if NamesScript.in_text(EXPECTED, "koinon") != "the Koinon":
 		return "wrong name in a sentence for koinon"
-	if NamesScript.in_text(EXPECTED, "kem") != "Kem":
+	if NamesScript.in_text(EXPECTED, "roth") != "Roth":
 		return "without in_text the name should be used"
 	return ""
 
@@ -93,8 +93,8 @@ func test_fill() -> String:
 	var cases := {
 		"": "",
 		"no token": "no token",
-		"{kem}": "Kem",
-		"From {kem} to {gao_atua}, and {kem} again.": "From Kem to Gao Atua, and Kem again.",
+		"{kem}": "Kemish Lowlands",
+		"From {roth} to {gao_atua}, and {roth} again.": "From Roth to North Wind, and Roth again.",
 		"the {citadel}": "the Citadel",
 	}
 	for text: String in cases:

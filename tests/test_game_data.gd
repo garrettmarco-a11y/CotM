@@ -8,7 +8,7 @@ func test_q6_shipped_files() -> String:
 	var data := GameData.load_all()
 	return _compare([
 		["faults", data.faults, []],
-		["names", data.names["kem"]["name"], "Kem"],
+		["names", data.names["kem"]["name"], "Kemish Lowlands"],
 		["origins", data.origins["origins"].size(), 2],
 		["motions", data.motions["motions"].size(), 8],
 		["rivals", data.rivals["rivals"].size(), 3],

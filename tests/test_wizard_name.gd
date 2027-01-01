@@ -3,7 +3,7 @@ extends RefCounted
 ## T12 to T20 of hub/specs/wizard-and-origins.md.
 
 const WizardNameScript := preload("res://scripts/sim/wizard_name.gd")
-const DEFAULT := "Wren Tallis"
+const DEFAULT := "Maren Tallis"
 const MAX_LENGTH := 24
 
 

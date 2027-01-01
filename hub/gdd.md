@@ -54,13 +54,13 @@ whatever has just gone wrong.
 ### Origin (in the first playable, two of them)
 
 - A short branching story in three scenes. Each choice raises a trait. The last one brings you to the Magi and into an Order.
-- The first playable has the Kemish Street Urchin and the Seral Devotee, which Garrett had begun writing. The other eighteen come later, with the peoples they belong to.
+- The first playable has the Kemish Street Urchin and the Serral Devotee, which Garrett had begun writing. The other eighteen come later, with the peoples they belong to.
 
 ### The wizard (in the first playable)
 
 - **Traits:** Potence for physical conflicts, Charisma for social ones, Foresight for mental ones. **Magery** is the average of the three.
 - **Backgrounds:** Æther, Allies, Apprenti, Prestige and Resources. They pay for things, and can be spent for extra dice.
-- **People:** Human in the first playable. Verath, Saurokin, Ashmedai and Mechanoman (later).
+- **People:** Human in the first playable. Verath, Suaruken, Ashmedai and Mechanoman (later).
 
 ### Dice (in the first playable)
 
