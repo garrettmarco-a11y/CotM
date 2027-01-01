@@ -86,8 +86,8 @@ A part has fields, answers questions about them, and can copy them. Functions ma
 
 | Part | Fields | Functions |
 |---|---|---|
-| `Wizard` | `name`, `people`, `order`, `potence`, `charisma`, `foresight`, `aether`, `allies`, `apprenti`, `prestige`, `resources`, `busy` | `value(trait_id)`, for `magery` too; `magery()`; `held(id)`; `free()`; `order_dice(trait_id)` and `gather_bonus()` (`wizard` W7); `can_pay(price)`. * `change_trait(id, amount)`, `gain(id, amount)`, `lose(id, amount)`, `pay(price)`, `make_busy(count)`, `return_all()` |
-| `Arenas` | `influence`, arena to magus to number; `this_start`, `last_start`, the same as they were when this season and the one before began | `of(who, arena)`; `leader(arena)` (`arenas` R6), also from a table given as a second argument; `strongest_rival(arena)`, the first in table order on a tie, or `""` if none has 1; `dice(trait_id)`, a list of modifiers (R7); `benefits_due()`, a list of `{arena, what, amount}` for the arenas the player leads, in the order of `season` S3; `ids_of_kind(state, kind)`, the arenas of that kind in the order of `Balance.ARENAS`, with the kind read from `state.data.names` (R1); `strongest_arena(who)` (`rivals` S4), or `""`; `begin_season()`. * `change(who, arena, amount)` |
+| `Wizard` | `name`, `people`, `order`, `potence`, `charisma`, `foresight`, `aether`, `allies`, `apprenti`, `prestige`, `resources`, `busy` | `value(trait_id)`, for `magery` too; `magery()`; `held(id)`; `free_apprenti()`, how many are not busy; `order_dice(trait_id)` and `gather_bonus()` (`wizard` W7); `can_pay(price)`. * `change_trait(id, amount)`, `gain(id, amount)`, `lose(id, amount)`, `pay(price)`, `make_busy(count)`, `return_all()` |
+| `Arenas` | `influence`, arena to magus to number; `this_start`, `last_start`, the same as they were when this season and the one before began | `of(who, arena)`; `leader(arena)` (`arenas` R6), also from a table given as a second argument; `strongest_rival(arena)`, the first in table order on a tie, or `""` if none has 1; `dice(trait_id)`, a list of modifiers (R7); `benefits_due()`, a list of `{arena, what, amount}` for the arenas the player leads, in the order of `season` S3; `ids_of_kind(state, kind)`, the arenas of that kind in the order of `Balance.ARENAS`, with the kind read from `state.data.names` (R1); `strongest_arena(who)` (`rivals` S4), or `""`; `begin_season()`: `last_start` becomes `this_start`, then `this_start` a copy of `influence`. * `change(who, arena, amount)`; `place_start(who, arena, amount)`, which adds the amount to `influence`, `this_start` and `last_start` alike |
 | `Rivals` | the records of `rivals` V1, in table order | `ids()`; `of(id)`, the record; `least()`, `most()` (V2); `schemer()` (S4), or `""`; `band(id)`, one of `low`, `middling`, `high` (D3); `line(state, id)`, the place of the line they say now within that band, counting from 0 (D3); `public_part(state)` (K2). * `change_regard`, `change_evidence`, `change_plan`, each `(id, amount)` |
 | `Scrutiny` | `value`, `survived`, `sitting` | `is_due()` (`scrutiny` T1); `warning(state)` (V1). * `change(amount)` |
 | `CouncilState` | `council` C11 | `clear_meeting()` |
@@ -99,6 +99,8 @@ A part has fields, answers questions about them, and can copy them. Functions ma
   - `Arenas.ids_of_kind` needs `names.json`.
   - `Rivals.line` needs the season, and from `state.data.rivals` how many lines that rival has in the band. So `rivals` D3b is `Fixtures.state("V", {"season": n})` for `n` 1, 2, 3, and `line(state, "vendex")` gives 0, 1, 0. The text is the line at that place in the data.
   - `Rivals.public_part` and `Scrutiny.warning` need the season, the ending and the data.
+- **Season 1.** Starting Influence counts as having always been there, the player's own included. So `begin_season()` needs no exception for season 1: `this_start` and `last_start` are then equal, and the report shows no change (`arenas` R10, tests R10a and Q17).
+- **No function may have the name of a method of Godot's `Object` or `RefCounted`,** such as `free`, `get`, `set` or `call`. Such a script does not load. That is why it is `free_apprenti()`; `free` in `view().wizard` is only a key.
 - No other function of a part needs the data. Numbers of the rules come from `Balance`, and what `rivals.json` says of the start (Regard) is put into the records by `GameState.make`.
 - `public_part` asks `Votes.rival_votes` for the number of votes. That is the only call from a part upwards.
 - Fields that are not numbers in the log are written by one rule class each, directly:
@@ -112,7 +114,7 @@ A part has fields, answers questions about them, and can copy them. Functions ma
 | `challenges.drawn`, `event`, `table` | `Challenges` |
 | `wizard.name`, `wizard.people` | `OriginFlow` |
 | `wizard.order` | `GameState.take_order` |
-| `arenas.this_start`, `last_start` | `Arenas.begin_season`, called by `Season` |
+| `arenas.this_start`, `last_start` | `Arenas.begin_season`, called by `Season`; before season 1 `Arenas.place_start`, called by `GameState.make` and `GameState.take_order` |
 
 ### 2.3 Every change to a number
 
@@ -142,7 +144,7 @@ Rule classes write entries of the other kinds (`roll`, `vote`, `motion` and so o
 |---|---|---|---|
 | `make(data, rng)`, static | 2.1 | `GameState` | |
 | `enter(season, step)` | sets both here and in `game_log`, and `step_over` to false. The only place where they are written | | |
-| `take_order(order)` | `wizard` W7 and `arenas` R1: sets the Order, puts the starting Influence there, gives Ordo Aedilis its Apprenti | | `apprenti`, `why` `order:aedilis`. Nothing for the starting Influence, which is a starting value |
+| `take_order(order)` | `wizard` W7 and `arenas` R1: sets the Order, puts the starting Influence there with `arenas.place_start`, gives Ordo Aedilis its Apprenti | | `apprenti`, `why` `order:aedilis`. Nothing for the starting Influence, which is a starting value |
 | `missing(price)` | what there is too little of, and by how much (`challenges` H4) | dictionary, `{}` if it can be paid | |
 | `pay(price, why)` | pays all of it in the order written, or nothing. `influence` is unused Influence. `scrutiny` in a price is gained and is never missing (`agendas` G10) | true or false | one `change` for each thing |
 | `spend_action(cost, why, once = "")` | takes the cost from actions left, and adds `once` to `done_this_season` if it is not `""` | | `actions` |
@@ -369,7 +371,7 @@ Reading changes nothing and draws nothing. Everything given is a copy.
 |---|---|---|
 | `season`, `step`, `stance`, `next_stance`, `gift`, `next_gift`, `actions_left`, `influence`, `done_this_season`, `ending`, `ending_season`, `ending_step`, `setup` | the state | no |
 | `log` | `game_log.public_entries()` | no |
-| `wizard` | `Wizard.snapshot()` | adds `magery`, `free`, and `modifiers`: for each of the four traits the list of `Rolls.modifiers`. `{}` before the wizard is made |
+| `wizard` | `Wizard.snapshot()` | adds `magery`, `free` (from `free_apprenti()`), and `modifiers`: for each of the four traits the list of `Rolls.modifiers`. `{}` before the wizard is made |
 | `arenas`, `council`, `scrutiny`, `challenges` | `snapshot()` of the part | no. Nothing in them is secret |
 | `agenda` | `Agenda.public_part` | adds `steps_needed`, `next`, `foundation`. Before an Agenda is chosen only the four fields of the snapshot |
 | `rivals` | `Rivals.public_part` | `rivals` K2, and `line`: the place of the line they say now within its band (D3), counting from 0 |
@@ -834,6 +836,7 @@ Class `Fixtures`, all static, made by Core. It names no class of a later order.
 | Q14 | Join | Each function in 5.2 but `snapshot()`: change everything in what it gives, and read it again | As before. The state is unchanged |
 | Q15 | Join | 200 whole games by `first_available`, let go one by one; compare the object count as in Q4 | Equal |
 | Q16 | Proof | Search `scripts/ui/` for `_state`, `GameState` and `secret_entries` | None found, also when the folder is not there |
+| Q17 | Core | A new state with a new `Wizard` put into it: `take_order("ars")`, then `arenas.begin_season()`. Then `change_arena("player", "kem", 1, "test")` and `begin_season()` again | After the first, `influence`, `this_start` and `last_start` are equal in every arena, with `player` 2 in `ars`. After the second, `kem` has `player` 1 in `this_start` and 0 in `last_start`, and the two are equal everywhere else |
 
 ## 11. Differences between the specs
 
