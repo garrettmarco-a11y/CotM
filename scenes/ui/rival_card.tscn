@@ -1,0 +1,140 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/rival_card.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/order_badge.tscn" id="2"]
+
+[node name="RivalCard" type="PanelContainer"]
+offset_right = 660.0
+offset_bottom = 544.0
+script = ExtResource("1")
+
+[node name="Parts" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Head" type="HBoxContainer" parent="Parts"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Badge" parent="Parts/Head" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Parts/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TitleLabel"
+autowrap_mode = 3
+
+[node name="Close" type="Button" parent="Parts/Head"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Close"
+
+[node name="Body" type="ScrollContainer" parent="Parts"]
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 2
+draw_focus_border = true
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Lines" type="VBoxContainer" parent="Parts/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Origin" type="HFlowContainer" parent="Parts/Body/Lines"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+
+[node name="People" type="Label" parent="Parts/Body/Lines/Origin"]
+layout_mode = 2
+
+[node name="Order" parent="Parts/Body/Lines/Origin" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Description" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Says" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Numbers" type="GridContainer" parent="Parts/Body/Lines"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 2
+columns = 2
+
+[node name="RegardName" type="Label" parent="Parts/Body/Lines/Numbers"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"QuietLabel"
+
+[node name="Regard" type="Label" parent="Parts/Body/Lines/Numbers"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="EvidenceName" type="Label" parent="Parts/Body/Lines/Numbers"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"QuietLabel"
+
+[node name="Evidence" type="Label" parent="Parts/Body/Lines/Numbers"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="VotesName" type="Label" parent="Parts/Body/Lines/Numbers"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"QuietLabel"
+text = "Votes"
+
+[node name="Votes" type="Label" parent="Parts/Body/Lines/Numbers"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="InfluenceName" type="Label" parent="Parts/Body/Lines/Numbers"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"QuietLabel"
+
+[node name="Influence" type="Label" parent="Parts/Body/Lines/Numbers"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="Schemes" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+theme_type_variation = &"WarningLabel"
+autowrap_mode = 3
+
+[node name="KnownTitle" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+theme_type_variation = &"QuietLabel"
+text = "What you know"
+
+[node name="Known" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="AgendaText" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="PlanRule" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="SeenTitle" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+theme_type_variation = &"QuietLabel"
+text = "What you have seen them do"
+
+[node name="Seen" type="Label" parent="Parts/Body/Lines"]
+layout_mode = 2
+autowrap_mode = 3
