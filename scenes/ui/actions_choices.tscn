@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/actions_choices.gd" id="1"]
+
+[node name="ActionsChoices" type="VBoxContainer"]
+offset_right = 388.0
+offset_bottom = 100.0
+script = ExtResource("1")
+
+[node name="Prompt" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"QuietLabel"
+autowrap_mode = 3
+
+[node name="Options" type="GridContainer" parent="."]
+layout_mode = 2
+
+[node name="Reasons" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"WarningLabel"
+autowrap_mode = 3
