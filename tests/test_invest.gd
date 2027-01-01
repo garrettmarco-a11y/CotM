@@ -94,6 +94,9 @@ func test_r3d_to_r3i_refused() -> String:
 		["R3g", {"influence": 5}, "kem:0", 0, "unknown"],
 		["R3g", {"influence": 5}, "kem:-1", 0, "unknown"],
 		["R3g", {"influence": 5}, "solei:1", 0, "unknown"],
+		["R3g", {"influence": 5}, "kem:01", 0, "unknown"],
+		["R3g", {"influence": 5}, "kem:1:1", 0, "unknown"],
+		["R3g", {"influence": 5}, "kem", 0, "unknown"],
 		["R3h", {"actions": 0}, "kem:1", 0, "no_actions"],
 		["R3i", {}, "kem:1", 1, "bad_boosts"],
 	]:

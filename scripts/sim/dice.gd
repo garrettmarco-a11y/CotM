@@ -10,18 +10,26 @@ const BACKLASH_TRAIT := "magery"
 ## The one Background that is made busy by a boost instead of being spent.
 const BUSY_BACKGROUND := "apprenti"
 
+## Pools and difficulties below this have their chances worked out beforehand, since
+## every list of actions asks for the same few again.
+const TABLE_SIZE := 20
+
+## By dice and difficulty, and by dice and the opponent's dice. Made when the class is
+## loaded and never changed, so games may be played in several threads at once.
+static var _chances := _table(_ordinary)
+static var _opposed_chances := _table(_opposed)
+
 
 ## R7. The chance that `dice` dice give at least `difficulty` successes.
 static func chance(dice: int, difficulty: int) -> float:
-	return _at_least(dice, difficulty, _success_share())
+	return (_chances[dice][difficulty] if _in_table(dice, difficulty)
+			else _ordinary(dice, difficulty))
 
 
 ## R7. The chance that the roller reaches the opponent's successes.
 static func opposed_chance(dice: int, opponent_dice: int) -> float:
-	var total := 0.0
-	for successes in range(opponent_dice + 1):
-		total += _exactly(opponent_dice, successes, _success_share()) * chance(dice, successes)
-	return total
+	return (_opposed_chances[dice][opponent_dice] if _in_table(dice, opponent_dice)
+			else _opposed(dice, opponent_dice))
 
 
 ## R7. The chance of enough 1s for Backlash on a Magery roll.
@@ -206,6 +214,32 @@ static func _successes(dice: Array) -> int:
 ## The share of a die's faces that are a success.
 static func _success_share() -> float:
 	return float(Balance.DIE_SIDES - Balance.SUCCESS_FACE + 1) / Balance.DIE_SIDES
+
+
+static func _ordinary(dice: int, difficulty: int) -> float:
+	return _at_least(dice, difficulty, _success_share())
+
+
+static func _opposed(dice: int, opponent_dice: int) -> float:
+	var total := 0.0
+	for successes in range(opponent_dice + 1):
+		total += _exactly(opponent_dice, successes, _success_share()) * chance(dice, successes)
+	return total
+
+
+## What `work_out` gives for every two numbers below TABLE_SIZE.
+static func _table(work_out: Callable) -> Array[PackedFloat64Array]:
+	var table: Array[PackedFloat64Array] = []
+	for dice in TABLE_SIZE:
+		var row := PackedFloat64Array()
+		for other in TABLE_SIZE:
+			row.append(work_out.call(dice, other))
+		table.append(row)
+	return table
+
+
+static func _in_table(dice: int, other: int) -> bool:
+	return dice >= 0 and dice < TABLE_SIZE and other >= 0 and other < TABLE_SIZE
 
 
 ## The chance that at least `wanted` of `dice` dice show a face whose share is

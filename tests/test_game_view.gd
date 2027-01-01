@@ -78,6 +78,22 @@ func test_l2d_after_the_end() -> String:
 	])
 
 
+func test_without_the_log() -> String:
+	var rows := []
+	for over: bool in [false, true]:
+		var game := GameFixtures.game("F", {"season": 8, "step": "actions"})
+		game.act("gather", "aether")
+		if over:
+			game.end_actions()
+		var view := game.view()
+		rows.append(["something in the log", view["log"].is_empty(), false])
+		rows.append(["secret log", view.has("secret_log"), over])
+		view.erase("log")
+		view.erase("secret_log")
+		rows.append(["the rest", game.view(false), view])
+	return _compare(rows)
+
+
 func test_arenas_r10a_at_the_first_choice() -> String:
 	var reports := _new_game().arenas()
 	var nobody := {"player": 0, "verum": 0, "vendex": 0, "rutilis": 0}

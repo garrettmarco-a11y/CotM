@@ -221,6 +221,18 @@ func test_r7_opposed_shortcut() -> String:
 	return _result()
 
 
+## What is worked out beforehand is exactly what would be worked out now, up to the edge.
+func test_r7_the_tables_change_no_chance() -> String:
+	for dice in range(-1, Dice.TABLE_SIZE + 2):
+		for other in range(-1, Dice.TABLE_SIZE + 2):
+			var what := " of %d dice and %d" % [dice, other]
+			_same("chance" + what, Dice.chance(dice, other),
+					Dice._at_least(dice, other, Dice._success_share()))
+			_same("opposed chance" + what, Dice.opposed_chance(dice, other),
+					Dice._opposed(dice, other))
+	return _result()
+
+
 func test_r7_thirty_dice() -> String:
 	# Out of 2^30 = 1073741824. C(30, 15) = 155117520.
 	_near("30 dice, difficulty 30", Dice.chance(30, 30) * 1073741824.0, 1.0)
