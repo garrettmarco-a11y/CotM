@@ -154,7 +154,7 @@ func test_each_agenda() -> String:
 				"3 of 3 Influence in Ordo Vendex", 4, "the last roll"],
 		"imperium": ["Imperium", "0 of 4 Influence in one region",
 				"4 of 4 Influence in one region", 4, "the last roll"],
-		"grand_councilor": ["Grand Councilor", "3 of 4 Prestige", "4 of 4 Prestige", 2, "the vote"],
+		"grand_councilor": ["Grand Councilor", "3 of 4 Prestige", "4 of 4 Prestige", 4, "the vote"],
 	}
 	var panel := await _open(_f({}))
 	var problem := ""

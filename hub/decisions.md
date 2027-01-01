@@ -175,10 +175,11 @@ The motions, drawn without repeats. All [proposed]:
 | **Canto Magica**, Scholarly: complete a great work of magical understanding | 2 Influence in each of two Orders that are not yours | Magery 2, costs 1 Æther | 4 | Magery 4 | Indago, Ars |
 | **Forbidden Arts**, Scholarly: uncover the secrets of dangerous magic | 3 Influence in Ordo Vendex | Magery 2, costs 1 Æther, +2 Scrutiny | 4 | Magery 4 | Vendex, the Ocelots |
 | **Imperium**, Actuative: place yourself in control of a region | 4 Influence in one region | Charisma 2 or Potence 2, costs 1 Resource | 4 | Charisma 4 or Potence 4 | Roth, Kem, Ithgar |
-| **Grand Councilor**, Actuative: take control of the Council | 4 Prestige | Charisma 2, costs 1 Ally | 2 | A vote, below | Aedilis, the Koinon |
+| **Grand Councilor**, Actuative: take control of the Council | 4 Prestige | Charisma 2, costs 1 Ally | 4 | A vote, below | Aedilis, the Koinon |
 
 - [proposed] A culmination roll may be boosted by 3 dice. If it fails, gain 1 Scrutiny and try again next season.
-- [proposed] Grand Councilor's vote needs at least 4 votes for, and more for than against. Rivals with Regard 2 or more vote for, below 0 against, and the rest abstain. There is no swaying. If it fails, lose 1 Prestige.
+- 2027-01-01 [owner] Grand Councilor takes 4 steps and 5 votes. It had 2 and 4, and a sensible player completed it in 98.8% of 500 games.
+- [proposed] Grand Councilor's vote needs at least 5 votes for, and more for than against. Rivals with Regard 2 or more vote for, below 0 against, and the rest abstain. There is no swaying. If it fails, lose 1 Prestige.
 
 ### Scrutiny and tribunals
 

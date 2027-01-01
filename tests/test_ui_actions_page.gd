@@ -38,11 +38,11 @@ const NO_ACTIONS := "You have no actions left this season."
 const ASK := "Choose an action. You will see what it costs and what can follow before you do it."
 const W4 := {"roth": [1, 0, 0, 2]}
 const G7A := {
-	"agenda": "grand_councilor", "steps": 2, "regard": [2, -1, 0],
+	"agenda": "grand_councilor", "steps": 4, "regard": [2, -1, 2],
 	"indago": [2, 0, 0, 0], "aedilis": [2, 0, 0, 0],
 }
 const G7B := {
-	"agenda": "grand_councilor", "steps": 2, "regard": [2, 0, 0], "indago": [2, 0, 0, 0],
+	"agenda": "grand_councilor", "steps": 4, "regard": [2, 0, 0], "indago": [2, 0, 0, 0],
 }
 ## Fixture, changes, action, choice, boosts. One for each kind of roll and of choice.
 const EVERY_ACTION := [
@@ -279,20 +279,20 @@ func test_investments_carried_out() -> String:
 
 func test_e12_the_vote() -> String:
 	var rows := [
-		[G7A, "4 to 1, passes",
-				"4 to 1. It needs at least 4 for, and more for than against. It would pass.",
+		[G7A, "5 to 1, passes",
+				"5 to 1. It needs at least 5 for, and more for than against. It would pass.",
 				{"indago": ["No leader", "For, 1 vote", "Votes as you do"],
 				"verum": ["Ilvaren", "For, 1 vote", "Regard 2"], "ars": ["You", "For, 1 vote"],
 				"vendex": ["Hesh-Karu", "Against, 1 vote", "Regard -1"],
 				"aedilis": ["No leader", "For, 1 vote", "Votes as you do"],
-				"rutilis": ["Casimir", "Abstains, 1 vote", "Regard 0"]}],
+				"rutilis": ["Casimir", "For, 1 vote", "Regard 2"]}],
 		[G7B, "3 to 0, fails",
-				"3 to 0. It needs at least 4 for, and more for than against. It would fail.",
+				"3 to 0. It needs at least 5 for, and more for than against. It would fail.",
 				{"aedilis": ["No leader", "Abstains, 1 vote", "Nobody leads it"],
 				"vendex": ["Hesh-Karu", "Abstains, 1 vote", "Regard 0"]}],
 		[G7A.merged({"regard": [2, -1, -2], "finished": [false, true, true]}, true),
 				"4 to 4, a tie, fails",
-				"4 to 4, a tie. It needs at least 4 for, and more for than against. It would fail.",
+				"4 to 4, a tie. It needs at least 5 for, and more for than against. It would fail.",
 				{"vendex": ["Hesh-Karu", "Against, 2 votes", "Regard -1"]}],
 	]
 	for row: Array in rows:
@@ -349,7 +349,7 @@ func test_the_agenda_carried_out() -> String:
 				"You complete Imperium, in the Kemish Lowlands."]],
 		[["N", G7A, "further_agenda", "", 0], null,
 				[_library.agenda_completed("grand_councilor", "player"),
-				"Grand Councilor: 4 for, 1 against. It passes."]],
+				"Grand Councilor: 5 for, 1 against. It passes."]],
 		[["N", G7B, "further_agenda", "", 0], null,
 				[_library.agenda_culmination("grand_councilor", "failure"),
 				"Grand Councilor: 3 for, 0 against. It fails.",

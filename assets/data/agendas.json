@@ -132,9 +132,19 @@
           "failure": "Your friend suggests it beautifully, and is asked whether they would like the post."
         },
         {
+          "text": "Find out what each of them is afraid of.",
+          "success": "It is mostly each other. You promise each of them to be somebody else.",
+          "failure": "They compare what you asked. It makes a short list, and you are at the top of it."
+        },
+        {
           "text": "Find the old rule that permits it.",
           "success": "It was never repealed. It was only put where nobody would be unhappy about it.",
           "failure": "There is an old rule. It permits it on a date that has passed."
+        },
+        {
+          "text": "Have the old chair mended.",
+          "success": "The carpenter asks who it is for. You say that it is for the table.",
+          "failure": "The carpenter is proud of the work, and tells everyone."
         }
       ],
       "culmination": {

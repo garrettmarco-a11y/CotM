@@ -251,7 +251,7 @@ func test_rivals_d4c_other_names_change_no_rule() -> String:
 
 func test_agendas_g7k_the_vote_is_not_voting_together() -> String:
 	var game := GameFixtures.game("N", {
-		"agenda": BY_VOTE, "steps": 2, "indago": [2, 0, 0, 0], "regard": [2, 0, 0],
+		"agenda": BY_VOTE, "steps": 4, "indago": [2, 0, 0, 0], "regard": [2, 0, 0],
 	})
 	var rows := [["the vote", game.act("further_agenda"), OK]]
 	var votes := _of_kind(game, "vote")
@@ -279,7 +279,7 @@ func test_agendas_g7k_the_vote_is_not_voting_together() -> String:
 
 func test_agendas_g8j_each_agenda_is_completed() -> String:
 	for advance: Array in ADVANCES:
-		var game := _culminated(advance, {"regard": [2, 0, 0]}, func(tried: Game) -> bool:
+		var game := _culminated(advance, {"regard": [2, 0, 2]}, func(tried: Game) -> bool:
 			return tried._state.agenda.completed)
 		if game == null:
 			return "%s: no seed" % [advance]
@@ -366,7 +366,7 @@ func _culminated(advance: Array, changes: Dictionary, wanted: Callable) -> Game:
 
 
 func _steps_of(agenda: String) -> int:
-	return 2 if agenda == BY_VOTE else 4
+	return Balance.AGENDAS[agenda]["steps"]
 
 
 func _must(game: Game, command: String, args: Array = []) -> void:

@@ -31,8 +31,8 @@ const NUMBERS := {
 	],
 	"grand_councilor": [
 		"Needs", "4 Prestige",
-		"2 steps", "Charisma, 2 successes. Each costs 1 Ally, also if it fails",
-		"At the end", "A vote: at least 4 for, and more for than against", OFTEN,
+		"4 steps", "Charisma, 2 successes. Each costs 1 Ally, also if it fails",
+		"At the end", "A vote: at least 5 for, and more for than against", OFTEN,
 	],
 }
 

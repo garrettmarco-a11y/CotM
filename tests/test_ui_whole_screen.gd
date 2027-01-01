@@ -329,7 +329,7 @@ func _components() -> Array:
 	var approaches := EventPage.approaches(library, event["event"])
 	var result := _at("event_result").picture()
 	var from: int = result["page_from"]
-	var vote := GameFixtures.game("N", {"agenda": "grand_councilor", "steps": 2})
+	var vote := GameFixtures.game("N", {"agenda": "grand_councilor", "steps": 4})
 	var council_vote: Dictionary = vote.actions().filter(
 			func(entry: Dictionary) -> bool: return entry.has("vote"))[0]
 	return [
