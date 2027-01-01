@@ -14,6 +14,9 @@ extends RefCounted
 ##
 ## rival_name(rival), rival_short(rival)      "Ilvaren Tisk", "Ilvaren"
 ## rival_description(rival)
+## rival_people(rival)                        "Human"
+## rival_home(rival)                          where they are from, inside a sentence: "Roth".
+##                                            "" without an error if the data gives none
 ## rival_line(rival, band, place)             `band` is low, middling or high; `place` counts from 0
 ##
 ## origin_name(origin), origin_summary(origin)
@@ -24,6 +27,7 @@ extends RefCounted
 ## motion_title(motion), motion_text(motion)  the motion "censure" is Censure
 ##
 ## agenda_title(agenda), agenda_text(agenda), agenda_foundation(agenda)
+## agenda_kind(agenda)                        the kind's id, such as "scholarly"
 ## agenda_step(agenda, step, part)            `step` counts from 0; `part` is text, success or failure
 ## agenda_culmination(agenda, part)           `part` is text or failure
 ## agenda_completed(agenda, who)              `who` is player or rival
@@ -96,6 +100,18 @@ func rival_description(rival: String) -> String:
 	return _text(_rivals, [rival, "description"])
 
 
+func rival_people(rival: String) -> String:
+	var people: Variant = _find(_rivals, [rival, "people"])
+	return name_of(people) if people is String else _unknown([rival, "people"], rival)
+
+
+func rival_home(rival: String) -> String:
+	if _rivals.has(rival) and not _rivals[rival].has("home"):
+		return ""
+	var home: Variant = _find(_rivals, [rival, "home"])
+	return in_text(home) if home is String else _unknown([rival, "home"], rival)
+
+
 func rival_line(rival: String, band: String, place: int) -> String:
 	return _text(_rivals, [rival, "lines", band, place])
 
@@ -156,6 +172,10 @@ func agenda_text(agenda: String) -> String:
 
 func agenda_foundation(agenda: String) -> String:
 	return _text(_agendas, [agenda, "foundation"])
+
+
+func agenda_kind(agenda: String) -> String:
+	return _text(_agendas, [agenda, "kind"])
 
 
 func agenda_step(agenda: String, step: int, part: String) -> String:

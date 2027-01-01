@@ -76,6 +76,9 @@ static func every_text(library: Library, data: Dictionary) -> Dictionary:
 		texts["rival %s name" % id] = library.rival_name(id)
 		texts["rival %s short" % id] = library.rival_short(id)
 		texts["rival %s description" % id] = library.rival_description(id)
+		texts["rival %s people" % id] = library.rival_people(id)
+		if rival.has("home"):
+			texts["rival %s home" % id] = library.rival_home(id)
 		for band in RIVAL_BANDS:
 			for i in rival["lines"][band].size():
 				texts["rival %s %s %d" % [id, band, i]] = library.rival_line(id, band, i)
@@ -100,6 +103,7 @@ static func every_text(library: Library, data: Dictionary) -> Dictionary:
 		var id: String = agenda["id"]
 		texts["agenda %s title" % id] = library.agenda_title(id)
 		texts["agenda %s text" % id] = library.agenda_text(id)
+		texts["agenda %s kind" % id] = library.agenda_kind(id)
 		texts["agenda %s foundation" % id] = library.agenda_foundation(id)
 		for i in agenda["steps"].size():
 			for part: String in ["text", "success", "failure"]:
@@ -187,6 +191,36 @@ func test_names_and_texts() -> String:
 	])
 
 
+func test_people_and_home_of_every_rival() -> String:
+	var library := Library.make(shipped_data())
+	var want := {"verum": ["Verath", ""], "vendex": ["Suaruken", ""], "rutilis": ["Human", "Roth"]}
+	var got := {}
+	var errors := errors_of(func() -> void:
+			for rival in Balance.RIVALS:
+				got[rival] = [library.rival_people(rival), library.rival_home(rival)])
+	return _first_difference([["people and homes", got, want], ["errors", errors, []]])
+
+
+func test_a_home_has_its_form_inside_a_sentence() -> String:
+	var data := shipped_data()
+	data["rivals"]["rivals"][0]["home"] = "kem"
+	return _first_difference([
+		["home", Library.make(data).rival_home("verum"), "the Kemish Lowlands"],
+	])
+
+
+func test_kind_of_every_agenda() -> String:
+	var library := Library.make(shipped_data())
+	var want := {
+		"canto_magica": "scholarly", "forbidden_arts": "scholarly",
+		"imperium": "actuative", "grand_councilor": "actuative",
+	}
+	var got := {}
+	for agenda: String in Balance.AGENDAS:
+		got[agenda] = library.agenda_kind(agenda)
+	return _first_difference([["kinds", got, want]])
+
+
 func test_d3f_title_of_envoys() -> String:
 	var library := Library.make(shipped_data())
 	return _first_difference([
@@ -202,6 +236,8 @@ func test_an_unknown_id_gives_the_id_and_an_error() -> String:
 		"rival_name": library.rival_name,
 		"rival_short": library.rival_short,
 		"rival_description": library.rival_description,
+		"rival_people": library.rival_people,
+		"rival_home": library.rival_home,
 		"rival_line": library.rival_line.bind("low", 0),
 		"origin_name": library.origin_name,
 		"origin_summary": library.origin_summary,
@@ -215,6 +251,7 @@ func test_an_unknown_id_gives_the_id_and_an_error() -> String:
 		"agenda_title": library.agenda_title,
 		"agenda_text": library.agenda_text,
 		"agenda_foundation": library.agenda_foundation,
+		"agenda_kind": library.agenda_kind,
 		"agenda_step": library.agenda_step.bind(0, "text"),
 		"agenda_culmination": library.agenda_culmination.bind("text"),
 		"agenda_completed": library.agenda_completed.bind("player"),
