@@ -1,0 +1,64 @@
+{
+  "motions": [
+    {
+      "id": "envoys",
+      "title": "Send envoys to {ithgar}",
+      "text": "{ithgar} does not admit Magi, and says so on a sign at every gate. The motion would send envoys regardless, in plain clothes, with gifts.",
+      "leans": {"verum": 0, "vendex": -1, "rutilis": 1},
+      "effects": [{"what": "influence", "where": "ithgar", "who": "present", "amount": 1}]
+    },
+    {
+      "id": "levy",
+      "title": "Levy the Orders",
+      "text": "The roof leaks over the council table, and the treasury sends its regrets. Each Order would give something, and be thanked for it by name.",
+      "leans": {"verum": -1, "vendex": 1, "rutilis": 1},
+      "effects": [{"what": "resources", "amount": -1}, {"what": "prestige", "amount": 1}]
+    },
+    {
+      "id": "inquiry",
+      "title": "Inquire into forbidden works",
+      "text": "Somebody has been reading what they should not. The motion would have the studies searched, beginning with anyone already being talked about.",
+      "leans": {"verum": 0, "vendex": 1, "rutilis": 0},
+      "effects": [{"what": "scrutiny", "amount": 1, "at_least": 2}]
+    },
+    {
+      "id": "archive",
+      "title": "Open the archive",
+      "text": "The old archive has been shut so long that its keepers disagree about who has the key. The motion is to stop looking for it, and take the door off.",
+      "leans": {"verum": 1, "vendex": -1, "rutilis": 0},
+      "effects": [{"what": "aether", "amount": 2}]
+    },
+    {
+      "id": "roads",
+      "title": "Protect the roads of {roth}",
+      "text": "The roads of {roth} are straight, well made and full of robbers. The motion would lend the merchants a few magi, in the name of whoever is best known there.",
+      "leans": {"verum": -1, "vendex": 0, "rutilis": 1},
+      "effects": [{"what": "influence", "where": "roth", "who": "most", "amount": 1}]
+    },
+    {
+      "id": "apprentices",
+      "title": "Raise new apprentices",
+      "text": "This season's list has more children than usual who can light a candle from across a room. The motion would bring them to the {citadel}. It does not mention asking them.",
+      "leans": {"verum": 1, "vendex": 0, "rutilis": -1},
+      "effects": [{"what": "apprenti", "amount": 1}]
+    },
+    {
+      "id": "vault",
+      "title": "Reopen the lower vault",
+      "text": "{vendex} keeps the lower vault shut, and will say only that it is better so. The motion would open one door, for one night, and have somebody take notes.",
+      "leans": {"verum": 1, "vendex": -1, "rutilis": 0},
+      "effects": [{"what": "aether", "amount": 1}, {"what": "scrutiny", "amount": 1}]
+    },
+    {
+      "id": "honour",
+      "title": "Honour a colleague",
+      "text": "The Council owes one of its members a dinner and a speech. The motion settles the dinner. It leaves a blank for whoever will give the speech, and people are looking at you.",
+      "leans": {"verum": 0, "vendex": 0, "rutilis": 0},
+      "effects": [{"what": "regard", "who": "highest", "amount": 1}, {"what": "prestige", "amount": 1}]
+    }
+  ],
+  "censure": {
+    "title": "Censure a colleague",
+    "text": "You lay a colleague's private work on the table, with as much of it as you can prove. They will be asked to explain it. Everyone will remember who asked."
+  }
+}
