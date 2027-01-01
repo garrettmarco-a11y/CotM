@@ -1,0 +1,177 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/wizard_panel.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/order_badge.tscn" id="2"]
+
+[node name="WizardPanel" type="PanelContainer"]
+custom_minimum_size = Vector2(270, 0)
+offset_right = 270.0
+offset_bottom = 544.0
+script = ExtResource("1")
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+horizontal_scroll_mode = 0
+draw_focus_border = true
+
+[node name="Parts" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="NameText" type="Label" parent="Scroll/Parts"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Origin" type="HBoxContainer" parent="Scroll/Parts"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PeopleText" type="Label" parent="Scroll/Parts/Origin"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+
+[node name="OrderPlate" parent="Scroll/Parts/Origin" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Traits" type="GridContainer" parent="Scroll/Parts"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 0
+
+[node name="potence" type="Label" parent="Scroll/Parts/Traits"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+size_flags_vertical = 0
+
+[node name="potence_bonus" type="Label" parent="Scroll/Parts/Traits"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+theme_override_colors/font_color = Color(0.662745, 0.670588, 0.698039, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="charisma" type="Label" parent="Scroll/Parts/Traits"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+size_flags_vertical = 0
+
+[node name="charisma_bonus" type="Label" parent="Scroll/Parts/Traits"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+theme_override_colors/font_color = Color(0.662745, 0.670588, 0.698039, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="foresight" type="Label" parent="Scroll/Parts/Traits"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+size_flags_vertical = 0
+
+[node name="foresight_bonus" type="Label" parent="Scroll/Parts/Traits"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+theme_override_colors/font_color = Color(0.662745, 0.670588, 0.698039, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="magery" type="Label" parent="Scroll/Parts/Traits"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+size_flags_vertical = 0
+
+[node name="magery_bonus" type="Label" parent="Scroll/Parts/Traits"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+theme_override_colors/font_color = Color(0.662745, 0.670588, 0.698039, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="Backgrounds" type="GridContainer" parent="Scroll/Parts"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 0
+
+[node name="aether" type="Label" parent="Scroll/Parts/Backgrounds"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+
+[node name="allies" type="Label" parent="Scroll/Parts/Backgrounds"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+
+[node name="apprenti" type="Label" parent="Scroll/Parts/Backgrounds"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+
+[node name="prestige" type="Label" parent="Scroll/Parts/Backgrounds"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+
+[node name="resources" type="Label" parent="Scroll/Parts/Backgrounds"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+
+[node name="LastingText" type="Label" parent="Scroll/Parts"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+autowrap_mode = 3
+
+[node name="Stance" type="VBoxContainer" parent="Scroll/Parts"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="StanceText" type="Label" parent="Scroll/Parts/Stance"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+autowrap_mode = 3
+
+[node name="StanceDice" type="Label" parent="Scroll/Parts/Stance"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+theme_override_colors/font_color = Color(0.662745, 0.670588, 0.698039, 1)
+autowrap_mode = 3
+
+[node name="Watched" type="VBoxContainer" parent="Scroll/Parts"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ScrutinyText" type="Label" parent="Scroll/Parts/Watched"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+
+[node name="Warning" type="VBoxContainer" parent="Scroll/Parts/Watched"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Work" type="VBoxContainer" parent="Scroll/Parts"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleText" type="Label" parent="Scroll/Parts/Work"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+autowrap_mode = 3
+
+[node name="FoundationText" type="Label" parent="Scroll/Parts/Work"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+autowrap_mode = 3
+
+[node name="StepsText" type="Label" parent="Scroll/Parts/Work"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+autowrap_mode = 3
+
+[node name="NextText" type="Label" parent="Scroll/Parts/Work"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+autowrap_mode = 3
+
+[node name="DoneText" type="Label" parent="Scroll/Parts/Work"]
+layout_mode = 2
+theme_type_variation = &"SideLabel"
+theme_override_colors/font_color = Color(0.662745, 0.670588, 0.698039, 1)
+text = "Done for this season"
