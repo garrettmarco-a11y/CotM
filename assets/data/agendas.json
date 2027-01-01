@@ -1,0 +1,146 @@
+{
+  "agendas": [
+    {
+      "id": "canto_magica",
+      "kind": "scholarly",
+      "title": "Canto Magica",
+      "text": "Somebody began a great working before the {citadel} had a roof, and did not write down why they stopped. Most of it is in the archive, filed under music. You mean to finish it.",
+      "foundation": "No single Order has all the pages. You need friends in more Orders than your own.",
+      "rival_arenas": ["indago", "ars"],
+      "steps": [
+        {
+          "text": "Collect the pages, and put them in an order that does not give you a nosebleed.",
+          "success": "It begins in the middle. Once you see that, the rest sits down and behaves.",
+          "failure": "You have read it aloud backwards. The candles will not speak to you."
+        },
+        {
+          "text": "Perform the first part, quietly, with the door shut.",
+          "success": "Every glass in the building hums one note, and then is polite about it.",
+          "failure": "The door opens by itself, and the porter asks whether you called."
+        },
+        {
+          "text": "Write the part that was never written.",
+          "success": "Your hand knows it before you do. You choose not to think about that until spring.",
+          "failure": "It is very beautiful, and by morning it is a list of groceries."
+        },
+        {
+          "text": "Join the old part to the new.",
+          "success": "You cannot find the seam. Neither can the cat, who has looked.",
+          "failure": "They will not touch. There is a gap one breath wide, and something breathes in it."
+        }
+      ],
+      "culmination": {
+        "text": "All of it, once, from beginning to end, without stopping.",
+        "failure": "You stop. Anyone would have. Several people in the building have begun to ask what that was."
+      },
+      "completed": {
+        "player": "It ends, and for a moment everything in the room is exactly where it ought to be. You had not known that it wasn't.",
+        "rival": "They have finished an old piece of work. The lamps of the {citadel} all burned one colour that evening, and the last of them will not go out."
+      }
+    },
+    {
+      "id": "forbidden_arts",
+      "kind": "scholarly",
+      "title": "Forbidden Arts",
+      "text": "There are things the Council has agreed not to know. It keeps them in the lower vault, with a list, and the list is forbidden too. You would like to read it.",
+      "foundation": "You need to be a familiar face in {vendex}, the sort that nobody signs in.",
+      "rival_arenas": ["vendex", "ocelots"],
+      "steps": [
+        {
+          "text": "Borrow the list.",
+          "success": "It is short. Somebody has underlined one entry, and the ink is fresh.",
+          "failure": "It is the wrong list. Somebody now knows that you wanted the right one."
+        },
+        {
+          "text": "Copy what is written on the inside of the third door.",
+          "success": "It is a set of instructions. They are for the door.",
+          "failure": "The writing has moved by the time you find your pen."
+        },
+        {
+          "text": "Try the smallest of them, on something you can spare.",
+          "success": "You could spare it. You are less sure that it could spare you.",
+          "failure": "Nothing happens, for rather a long time, in every room but yours."
+        },
+        {
+          "text": "Ask it a question.",
+          "success": "It answers in your own voice, and it is right.",
+          "failure": "It asks you one instead. You leave without your coat."
+        }
+      ],
+      "culmination": {
+        "text": "Go down, open the last door, and stay on your feet.",
+        "failure": "You are found on the stairs, smiling. You say that you slipped. It is written down that you say so."
+      },
+      "completed": {
+        "player": "Now you know why it was forbidden. You lock the door behind you and keep the key, and the thing behind it wishes you good night.",
+        "rival": "They have been down to the lower vault and come back up. They seem well. They no longer blink at the same time as other people."
+      }
+    },
+    {
+      "id": "imperium",
+      "kind": "actuative",
+      "title": "Imperium",
+      "text": "The Council advises rulers. It has never said that a councilor may not own one. Somewhere there is a country that would hardly notice the difference.",
+      "foundation": "You need to matter somewhere, more than a guest should.",
+      "rival_arenas": ["roth", "kem", "ithgar"],
+      "steps": [
+        {
+          "text": "Find out who really signs things.",
+          "success": "It is a clerk. The clerk has a mother, and the mother likes you.",
+          "failure": "Everyone signs things. You now have a great many things, all signed."
+        },
+        {
+          "text": "Make yourself useful to the garrison.",
+          "success": "They have begun to salute you by mistake, and then to stop calling it a mistake.",
+          "failure": "They thank you warmly and change the locks."
+        },
+        {
+          "text": "Settle a quarrel that you may have started.",
+          "success": "Both sides are grateful, and both are in your debt. It is a very quiet street now.",
+          "failure": "They have made it up without you, and are comparing notes."
+        },
+        {
+          "text": "See that the next ruler is nobody in particular.",
+          "success": "The cousins withdraw, one after another, for their health.",
+          "failure": "A seventh cousin is found, in excellent health."
+        }
+      ],
+      "culmination": {
+        "text": "Walk into the palace by the front door, and sit down.",
+        "failure": "Somebody is already sitting there. You say that you came about the curtains."
+      },
+      "completed": {
+        "player": "There is a ruler, and a flag, and a great deal of ceremony. When anything has to be decided, they look at you. You nod. It is done by supper.",
+        "rival": "They have a country now. Nothing has been announced, but the new coins have arrived, and the profile on them is familiar."
+      }
+    },
+    {
+      "id": "grand_councilor",
+      "kind": "actuative",
+      "title": "Grand Councilor",
+      "text": "There are six chairs at the table, all the same height. This was a compromise. There is an older chair in the cellar, and you have measured it.",
+      "foundation": "You need a name that people lower their voices for.",
+      "rival_arenas": ["aedilis", "koinon"],
+      "steps": [
+        {
+          "text": "Have someone else suggest it.",
+          "success": "By the end of dinner three people believe that it was their idea.",
+          "failure": "Your friend suggests it beautifully, and is asked whether they would like the post."
+        },
+        {
+          "text": "Find the old rule that permits it.",
+          "success": "It was never repealed. It was only put where nobody would be unhappy about it.",
+          "failure": "There is an old rule. It permits it on a date that has passed."
+        }
+      ],
+      "culmination": {
+        "text": "Put it to the table, and count the hands.",
+        "failure": "There are not enough hands. Everyone is very kind about it, and that is the worst of it."
+      },
+      "completed": {
+        "player": "The old chair is brought up from the cellar. It is not comfortable. You find that you can see everybody from it, and that they have all stopped talking.",
+        "rival": "They hold a second vote now, and a title to go with it. The chair came up from the cellar overnight. It was a little too tall for the table, so the table has been raised."
+      }
+    }
+  ]
+}
