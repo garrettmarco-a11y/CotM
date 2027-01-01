@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/stance_page.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="card"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.137255, 0.145098, 0.168627, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.662745, 0.670588, 0.698039, 0.5)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="StancePage" type="PanelContainer"]
+offset_right = 660.0
+offset_bottom = 492.0
+script = ExtResource("1")
+card_style = SubResource("card")
+
+[node name="Parts" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Parts"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "How will you spend next season?"
+
+[node name="Body" type="ScrollContainer" parent="Parts"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="Parts/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Warning" type="VBoxContainer" parent="Parts/Body/Content"]
+layout_mode = 2
+
+[node name="Cards" type="VBoxContainer" parent="Parts/Body/Content"]
+layout_mode = 2
+theme_override_constants/separation = 6
