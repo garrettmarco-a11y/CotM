@@ -224,6 +224,19 @@ func test_presenting_again_leaves_nothing_of_the_first() -> String:
 	return "" if got == want else "expected %s, got %s" % [want, got]
 
 
+## A game that is started over has no wizard yet, and nothing stays of the one before.
+func test_without_a_wizard_the_warning_is_gone() -> String:
+	var panel := await _open(picture(Fixtures.state("T")))
+	var box := panel.get_node("Scroll/Parts/Watched/Warning")
+	var before := box.get_child_count()
+	panel.present({
+		"library": library(), "view": {"wizard": {}},
+	})
+	var after := box.get_child_count()
+	_close(panel)
+	return "" if before > 0 and after == 0 else "%d lines, then %d" % [before, after]
+
+
 func test_it_fits() -> String:
 	var problem := ""
 	for stance: String in STANCE_BONUSES:
