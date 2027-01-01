@@ -5,6 +5,7 @@ extends RefCounted
 const Shared := preload("res://tests/test_ui_library.gd")
 const Alone := preload("res://tests/test_ui_agenda_page.gd")
 const CardScene := preload("res://scenes/ui/rival_card.tscn")
+const AgendaScene := preload("res://scenes/ui/agenda_page.tscn")
 const SIZE := Vector2(660, 544)
 
 const NOTHING := "You do not know what they want."
@@ -67,7 +68,7 @@ func test_the_line_follows_regard_and_season() -> String:
 
 
 func test_f4_each_row_of_the_table() -> String:
-	var text := _library.agenda_text("canto_magica")
+	var text := _library.agenda_rival_text("canto_magica")
 	var rows := [
 		["nothing", {}, "", [NOTHING, PLAN_RULE]],
 		["the kind", {"known": [1, 0, 0]}, "", ["What they want is Scholarly.", PLAN_RULE]],
@@ -92,6 +93,66 @@ func test_f4_each_row_of_the_table() -> String:
 		var problem := _differs(row[0], await _known(state, "verum"), row[3])
 		if problem != "":
 			return problem
+	return ""
+
+
+## For each Agenda, once known, the card tells of the rival and never speaks to the player.
+func test_f4_a_known_agenda_is_told_of_the_rival() -> String:
+	var you := RegEx.create_from_string("(?i)\\byou(r|rs|rself)?\\b")
+	var raw := _raw_texts()
+	if raw.size() != Balance.AGENDAS.size():
+		return "the file has %s" % [raw.keys()]
+	for agenda: String in raw:
+		for rival in Balance.RIVALS:
+			var card := await _open(_picture(_holding(agenda, {"known": [2, 2, 2]}), rival))
+			var got := Alone.texts(card)
+			card.free()
+			var from := got.find("They are working on %s." % _library.agenda_title(agenda))
+			if from == -1 or got[from + 1] != raw[agenda]["rival_text"]:
+				return "%s, %s: the rival_text is not after the title: %s" % [rival, agenda, got]
+			if "\n".join(got).contains(raw[agenda]["text"]):
+				return "%s, %s: the card has the text for the player" % [rival, agenda]
+			for line: String in got.slice(from, from + 2):
+				if you.search(line) != null:
+					return "%s, %s: it speaks to the player: %s" % [rival, agenda, line]
+	return ""
+
+
+func test_the_rival_text_is_only_with_a_known_unfinished_agenda() -> String:
+	var rows := [
+		["nothing known", {}, ""],
+		["the kind known", {"known": [1, 1, 1]}, ""],
+		["finished", {"known": [2, 2, 2], "finished": [true, true, true]}, ""],
+		["over", {"known": [2, 2, 2], "plan": [3, 3, 3]}, "time_up"],
+		["over, finished", {"finished": [true, true, true]}, "time_up"],
+	]
+	var raw := _raw_texts()
+	for row: Array in rows:
+		for agenda: String in raw:
+			var state := _holding(agenda, row[1])
+			state.ending = row[2]
+			var card := await _open(_picture(state, "verum"))
+			var all := "\n".join(Alone.texts(card))
+			card.free()
+			for field: String in raw[agenda]:
+				if all.contains(raw[agenda][field]):
+					return "%s, %s: the card has its %s" % [row[0], agenda, field]
+	return ""
+
+
+func test_the_agenda_page_shows_text_and_never_rival_text() -> String:
+	var raw := _raw_texts()
+	for offered: Array in [["canto_magica", "imperium"], ["forbidden_arts", "grand_councilor"]]:
+		var page := await Alone.open(AgendaScene, Alone.SIZE, {"page": "agenda",
+			"library": _library, "view": {"agenda": {"id": "", "offered": offered}}}, [])
+		var all := "\n".join(Alone.texts(page))
+		page.free()
+		for agenda: String in offered:
+			if not all.contains(raw[agenda]["text"]):
+				return "the text of %s is not there" % agenda
+		for agenda: String in raw:
+			if all.contains(raw[agenda]["rival_text"]):
+				return "the rival_text of %s is there" % agenda
 	return ""
 
 
@@ -338,6 +399,25 @@ func _picture(state: GameState, rival: String) -> Dictionary:
 			"log": state.game_log.public_entries(),
 		},
 	}
+
+
+## The `text` and `rival_text` of each Agenda as in the file, with the one token they use
+## replaced, so that the library is not asked what it should give.
+func _raw_texts() -> Dictionary:
+	var file := FileAccess.get_file_as_string("res://assets/data/agendas.json")
+	var found := {}
+	for agenda: Dictionary in JSON.parse_string(file)["agendas"]:
+		found[agenda["id"]] = {}
+		for field: String in ["text", "rival_text"]:
+			found[agenda["id"]][field] = agenda[field].replace("{citadel}", "Citadel")
+	return found
+
+
+## Every rival has the same Agenda, so that each can be seen with each.
+func _holding(agenda: String, changes: Dictionary) -> GameState:
+	var all := changes.duplicate()
+	all["agendas"] = [agenda, agenda, agenda]
+	return Fixtures.state("V", all)
 
 
 ## A rival of whom there is as much to show as there can be.

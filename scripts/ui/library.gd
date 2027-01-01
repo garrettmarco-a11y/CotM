@@ -27,6 +27,7 @@ extends RefCounted
 ## motion_title(motion), motion_text(motion)  the motion "censure" is Censure
 ##
 ## agenda_title(agenda), agenda_text(agenda), agenda_foundation(agenda)
+## agenda_rival_text(agenda)                  the same as agenda_text, about a rival who works on it
 ## agenda_kind(agenda)                        the kind's id, such as "scholarly"
 ## agenda_step(agenda, step, part)            `step` counts from 0; `part` is text, success or failure
 ## agenda_culmination(agenda, part)           `part` is text or failure
@@ -168,6 +169,10 @@ func agenda_title(agenda: String) -> String:
 
 func agenda_text(agenda: String) -> String:
 	return _text(_agendas, [agenda, "text"])
+
+
+func agenda_rival_text(agenda: String) -> String:
+	return _text(_agendas, [agenda, "rival_text"])
 
 
 func agenda_foundation(agenda: String) -> String:

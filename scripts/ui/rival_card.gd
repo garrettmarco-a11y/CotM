@@ -81,9 +81,10 @@ func present(picture: Dictionary) -> void:
 	_lines.get_node("Schemes").text = SCHEMES
 	_lines.get_node("Schemes").visible = view["schemer"] == id
 	_lines.get_node("Known").text = _known(library, rival)
-	# The Agenda's own text goes with "They are working on", and with nothing else.
+	# What the Agenda is, told of a rival, goes with "They are working on", and with nothing else.
 	var working: bool = rival["agenda"] != "" and not rival["finished"] and not rival.has("plan")
-	_lines.get_node("AgendaText").text = library.agenda_text(rival["agenda"]) if working else ""
+	_lines.get_node("AgendaText").text = (
+			library.agenda_rival_text(rival["agenda"]) if working else "")
 	_lines.get_node("AgendaText").visible = working
 	_lines.get_node("PlanRule").text = PLAN_RULE % Balance.PLAN_GOAL
 	_lines.get_node("PlanRule").visible = not rival["finished"]
