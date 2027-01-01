@@ -46,6 +46,7 @@ Acceptance (each line is something a test or a person can check):
 - The game launches to a screen where the owner can name a wizard, play an origin, play all eight seasons, and read in the log why each number changed.
 - Every letter used shows correctly in the game's font, including Æ and æ.
 - When the game ends, the owner sees what became of the wizard and of each rival, with their Agendas revealed, and can start over.
+- Every name shown is spelled as in `hub/decisions.md`: no text in the game has Saurokin, Seral, Gao Atua or Wren Tallis, and the arena `kem` is shown as the Kemish Lowlands.
 - No text in the game says outright what the gods or magic really are, and nobody named in Garrett's timeline appears.
 
 Out of scope for this stage: peoples other than human, the other eight Agendas,
@@ -55,7 +56,7 @@ Affiliations not listed in `hub/decisions.md`, saving, sound, and final art.
 ## Later stages
 
 - Stage 2: Bargains (trading votes, favours and secrets with rivals; save and load)
-- Stage 3: Other peoples (Verath, Saurokin, Ashmedai, Mechanoman, and their origins)
+- Stage 3: Other peoples (Verath, Suaruken, Ashmedai, Mechanoman, and their origins)
 - Stage 4: The rest of the map (all regions and Affiliations, more challenges)
 - Stage 5: Twelve Agendas (the remaining eight, with rivals able to share one)
 - Stage 6: Spells and things (named magic, unique items, the Æther Transfuser)

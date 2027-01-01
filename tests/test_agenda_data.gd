@@ -315,7 +315,7 @@ func _spec_data() -> Dictionary:
 
 
 const NAMES := {
-	"kem": {"kind": "region", "name": "Kem"},
+	"kem": {"kind": "region", "name": "Kemish Lowlands", "in_text": "the Kemish Lowlands"},
 	"roth": {"kind": "region", "name": "Roth"},
 	"ithgar": {"kind": "region", "name": "Ithgar"},
 	"koinon": {"kind": "affiliation", "name": "Koinon", "in_text": "the Koinon"},
@@ -328,15 +328,15 @@ const NAMES := {
 	"aedilis": {"kind": "order", "name": "Ordo Aedilis"},
 	"rutilis": {"kind": "order", "name": "Ordo Rutilis"},
 	"nilarian": {"kind": "place", "name": "Nilarian"},
-	"seral": {"kind": "place", "name": "Seral"},
-	"gao_atua": {"kind": "place", "name": "Gao Atua"},
+	"seral": {"kind": "place", "name": "Serral"},
+	"gao_atua": {"kind": "place", "name": "North Wind"},
 	"citadel": {"kind": "place", "name": "Citadel", "in_text": "the Citadel"},
 	"lothren": {"kind": "place", "name": "Lothren"},
 	"verli": {"kind": "place", "name": "Verli"},
 	"solei": {"kind": "place", "name": "Solei"},
 	"human": {"kind": "people", "name": "Human"},
 	"verath": {"kind": "people", "name": "Verath"},
-	"saurokin": {"kind": "people", "name": "Saurokin"},
+	"saurokin": {"kind": "people", "name": "Suaruken"},
 	"ashmedai": {"kind": "people", "name": "Ashmedai"},
 	"mechanoman": {"kind": "people", "name": "Mechanoman"},
 	"potence": {"kind": "trait", "name": "Potence"},

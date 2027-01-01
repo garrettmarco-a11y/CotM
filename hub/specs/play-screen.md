@@ -51,7 +51,7 @@ With these settings the layout always has at least 1280 by 720 units. A smaller 
 | Season 3 of 8   Income Council Diplomacy Delegate [Actions] Stance Rivals    |
 |                 Actions left 2   Influence 3   Scrutiny 2 of 6  (Start over) |
 +-----------------+---------------------------------------+--------------------+
-| WREN TALLIS     | [In]      [Ve]     [Ar]  [Vx] [Ae] [Ru]|      You  Ve Vx Ru |
+| MAREN TALLIS    | [In]      [Ve]     [Ar]  [Vx] [Ae] [Ru]|      You  Ve Vx Ru |
 | Human, Ordo Ars | No leader Ilvaren  You   ...  the table| Kem   3(+1) 0  0  1|
 |                 +---------------------------------------+  +1 Resource each   |
 | Potence   3     |                                       |  season. You lead. |
@@ -168,7 +168,7 @@ Numbers and names in the sentences come from the rules.
 | `no_actions` | You have no actions left this season. |
 | `already_done` | You have already worked on your Agenda this season. |
 | `at_limit`, gathering, service, delegating | You have 10 Æther, and can have no more. |
-| `at_limit`, investing | You have 10 Influence in Kem, and can have no more. |
+| `at_limit`, investing | You have 10 Influence in the Kemish Lowlands, and can have no more. |
 | `at_limit`, courting | Ilvaren could not like you better. |
 | `no_scrutiny` | Nobody is watching you. Your Scrutiny is 0. |
 | `no_influence` | You have no unused Influence. |
@@ -407,7 +407,7 @@ Each approach is a row:
 | Label | `Unpick whatever is in the walls` |
 | The chance without boosts, or that there is no roll | `Magery, 50%`, `Always works` |
 | The whole price, the action included | `1 action, 1 Æther` |
-| Success, failure | `+1 Prestige, +2 Influence in Kem`; `+1 Scrutiny` |
+| Success, failure | `+1 Prestige, +2 Influence in the Kemish Lowlands`; `+1 Scrutiny` |
 | If it cannot be chosen, why | `You are short of 1 Æther.` |
 
 Pressing a row opens the roll panel (6.9) under it. Only one is open at a time.
@@ -464,7 +464,7 @@ Either way     Casimir's Regard falls from 0 to -1
 - a rival who finished: the name, the Agenda's title, its `completed.rival` text, the second vote, and the Prestige it cost;
 - a scheme: who, both sides' dice, where the player's dice came from, whether it worked, and what was lost;
 - unused Influence that was lost, and opportunities that left the table;
-- arenas where the lead passed from one to another last season: `You no longer lead Kem. Nobody does.` This comes from the arenas' report for the season before. It is left out when the game has ended, since no new season has begun.
+- arenas where the lead passed from one to another last season: `You no longer lead the Kemish Lowlands. Nobody does.` This comes from the arenas' report for the season before. It is left out when the game has ended, since no new season has begun.
 
 If a rival did nothing that shows, nothing is said about them. The page never says why a rival invested, that anything was left out, or how a plan is going. It ends with "The numbers at the sides are already those of season 3.", or, when the game is over, without it.
 
@@ -560,7 +560,7 @@ From top to bottom:
 A heading with four columns: `You` with the player's badge, and the badges of the three rivals. Then the twelve arenas in the order of the rules, with a small gap between regions, Affiliations and Orders. Each arena has two lines:
 
 ```
-Kem                    3 (+1)     0      1     2 (+1)
+Kemish Lowlands        3 (+1)     0      1     2 (+1)
   +1 Resource each season. You lead.
 ```
 
@@ -619,7 +619,7 @@ If less happened than was due: `Æther 9 to 10 (+1 of +3): Gather Æther or Reso
 | `what` | Thing |
 |---|---|
 | `actions`, `influence` without a place | `Actions left`, `Unused Influence` |
-| `influence` in an arena, the player's; a rival's | `Your Influence in Kem`; `Ilvaren's Influence in Kem` |
+| `influence` in an arena, the player's; a rival's | `Your Influence in the Kemish Lowlands`; `Ilvaren's Influence in the Kemish Lowlands` |
 | a Background, a trait, `scrutiny` | its name |
 | `busy` | `Busy Apprenti` |
 | `regard`, `evidence` | `Regard of Ilvaren`, `Evidence on Ilvaren` |
@@ -631,7 +631,7 @@ If less happened than was due: `Æther 9 to 10 (+1 of +3): Gather Æther or Reso
 | `origin:<choice>` | the choice's text |
 | `order:<id>` | the Order's name |
 | `stance:<id>` | the Stance's name |
-| `arena:<id>` | `you lead Kem` |
+| `arena:<id>` | `you lead the Kemish Lowlands` |
 | `apprenti_return` | `they are back` |
 | `aether_income` | `a lasting gain` |
 | `motion:<id>`, `motion:censure` | the motion's title; `Censure of Ilvaren` |
@@ -696,7 +696,7 @@ From top to bottom. The side panels stay and the log can be read.
 1. The ending's **title**, large.
 2. For `agenda_completed`: the `completed.player` text of the Agenda in `agendas.json`. For Imperium also the region: `It is Roth.`
 3. The ending's **text**.
-4. **The wizard:** name, Order, the season it ended in, the Agenda and how far it got: `Wren Tallis of Ordo Ars, in season 8. Canto Magica, 3 of 4 steps.` With all steps done: `all steps done, and not completed`. Then `You turned down Imperium.`
+4. **The wizard:** name, Order, the season it ended in, the Agenda and how far it got: `Maren Tallis of Ordo Ars, in season 8. Canto Magica, 3 of 4 steps.` With all steps done: `all steps done, and not completed`. Then `You turned down Imperium.`
 5. **Each rival,** in table order: badge, name, the Agenda with its kind, and `completed` or `3 of 5`; whether it was the one the player turned down, `the one you turned down`; then their text, finished or unfinished.
 6. In the foot: **Start over** and **Quit**.
 
