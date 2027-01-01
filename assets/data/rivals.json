@@ -1,0 +1,74 @@
+{
+  "rivals": [
+    {
+      "id": "verum",
+      "order": "verum",
+      "name": "Ilvaren Tisk",
+      "short_name": "Ilvaren",
+      "people": "verath",
+      "regard": 1,
+      "description": "Has corrected the same history for three hundred years, and is nearly happy with it.",
+      "lines": {
+        "low": [
+          "I have made a note of what you said. I have made several.",
+          "Three hundred years of records, and you are the first page I have wanted to lose."
+        ],
+        "middling": [
+          "You are in the margins at present. Most people are.",
+          "Do tell me what happened. I will tell you where you are wrong."
+        ],
+        "high": [
+          "I have corrected your entry. You come out of it rather well.",
+          "Sit down. I have found a very old mistake, and I would like somebody to enjoy it with."
+        ]
+      }
+    },
+    {
+      "id": "vendex",
+      "order": "vendex",
+      "name": "Hesh-Karu",
+      "short_name": "Hesh-Karu",
+      "people": "saurokin",
+      "regard": -1,
+      "description": "Keeps the lower vault. Has never raised their voice, which people mention.",
+      "lines": {
+        "low": [
+          "You need not speak up. I heard you the first time.",
+          "I have counted the keys again. I do that when you visit."
+        ],
+        "middling": [
+          "The lower vault is shut. Was there something else?",
+          "You may stay. Please touch nothing."
+        ],
+        "high": [
+          "I have put a chair out for you. It is the one that does not wobble.",
+          "If something troubles you, tell me quietly. I will see to it quietly."
+        ]
+      }
+    },
+    {
+      "id": "rutilis",
+      "order": "rutilis",
+      "name": "Casimir Drault",
+      "short_name": "Casimir",
+      "people": "human",
+      "home": "roth",
+      "regard": 0,
+      "description": "Knows every ambassador's children by name. Asks after them.",
+      "lines": {
+        "low": [
+          "I asked after your family. Nobody seemed to know them.",
+          "How good to see you. I was only now explaining you to somebody."
+        ],
+        "middling": [
+          "You look well. The ambassador's youngest has a cough, since you did not ask.",
+          "We must have dinner. I say that to everyone, and some of them come."
+        ],
+        "high": [
+          "I told the ambassador's daughter about you. She wants to be you, poor child.",
+          "Say nothing yet. Let me pour, and then say everything."
+        ]
+      }
+    }
+  ]
+}
