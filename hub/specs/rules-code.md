@@ -87,15 +87,20 @@ A part has fields, answers questions about them, and can copy them. Functions ma
 | Part | Fields | Functions |
 |---|---|---|
 | `Wizard` | `name`, `people`, `order`, `potence`, `charisma`, `foresight`, `aether`, `allies`, `apprenti`, `prestige`, `resources`, `busy` | `value(trait_id)`, for `magery` too; `magery()`; `held(id)`; `free()`; `order_dice(trait_id)` and `gather_bonus()` (`wizard` W7); `can_pay(price)`. * `change_trait(id, amount)`, `gain(id, amount)`, `lose(id, amount)`, `pay(price)`, `make_busy(count)`, `return_all()` |
-| `Arenas` | `influence`, arena to magus to number; `this_start`, `last_start`, the same as they were when this season and the one before began | `of(who, arena)`; `leader(arena)` (`arenas` R6), also from a table given as a second argument; `strongest_rival(arena)`, the first in table order on a tie, or `""` if none has 1; `dice(trait_id)`, a list of modifiers (R7); `benefits_due()`, a list of `{arena, what, amount}` for the arenas the player leads, in the order of `season` S3; `ids_of_kind(kind)`; `strongest_arena(who)` (`rivals` S4), or `""`; `begin_season()`. * `change(who, arena, amount)` |
-| `Rivals` | the records of `rivals` V1, in table order | `ids()`; `of(id)`, the record; `least()`, `most()` (V2); `schemer()` (S4), or `""`; `band(id)`, `line(id, season)` (D3); `public_part(state)` (K2). * `change_regard`, `change_evidence`, `change_plan`, each `(id, amount)` |
+| `Arenas` | `influence`, arena to magus to number; `this_start`, `last_start`, the same as they were when this season and the one before began | `of(who, arena)`; `leader(arena)` (`arenas` R6), also from a table given as a second argument; `strongest_rival(arena)`, the first in table order on a tie, or `""` if none has 1; `dice(trait_id)`, a list of modifiers (R7); `benefits_due()`, a list of `{arena, what, amount}` for the arenas the player leads, in the order of `season` S3; `ids_of_kind(state, kind)`, the arenas of that kind in the order of `Balance.ARENAS`, with the kind read from `state.data.names` (R1); `strongest_arena(who)` (`rivals` S4), or `""`; `begin_season()`. * `change(who, arena, amount)` |
+| `Rivals` | the records of `rivals` V1, in table order | `ids()`; `of(id)`, the record; `least()`, `most()` (V2); `schemer()` (S4), or `""`; `band(id)`, one of `low`, `middling`, `high` (D3); `line(state, id)`, the place of the line they say now within that band, counting from 0 (D3); `public_part(state)` (K2). * `change_regard`, `change_evidence`, `change_plan`, each `(id, amount)` |
 | `Scrutiny` | `value`, `survived`, `sitting` | `is_due()` (`scrutiny` T1); `warning(state)` (V1). * `change(amount)` |
 | `CouncilState` | `council` C11 | `clear_meeting()` |
 | `AgendaState` | `offered`, `id`, `steps`, `completed` (`agendas` G10) | |
 | `ChallengeState` | `challenges` H11 | |
 
 - Every part has `snapshot()`, which gives its fields as a copy of plain values.
-- `public_part` and `warning` are given the state because they need the season, the ending and the data. `public_part` asks `Votes.rival_votes` for the number of votes. That is the only call from a part upwards.
+- Four functions of parts are given the state, because they need what the part does not hold. They read it and do not keep it:
+  - `Arenas.ids_of_kind` needs `names.json`.
+  - `Rivals.line` needs the season, and from `state.data.rivals` how many lines that rival has in the band. So `rivals` D3b is `Fixtures.state("V", {"season": n})` for `n` 1, 2, 3, and `line(state, "vendex")` gives 0, 1, 0. The text is the line at that place in the data.
+  - `Rivals.public_part` and `Scrutiny.warning` need the season, the ending and the data.
+- No other function of a part needs the data. Numbers of the rules come from `Balance`, and what `rivals.json` says of the start (Regard) is put into the records by `GameState.make`.
+- `public_part` asks `Votes.rival_votes` for the number of votes. That is the only call from a part upwards.
 - Fields that are not numbers in the log are written by one rule class each, directly:
 
 | Field | Written by |
@@ -207,7 +212,7 @@ General actions, challenges and the Agenda write effects as a dictionary from id
 | `rival_votes(state, rival)` | 1, or 2 for a finished rival |
 | `role(state, order)` | `player`, `rival`, `follows` or `unled` |
 
-`Council`, `Tribunal` and `Agenda` each make their own ballots and pass them to `count`. Orders are always taken from `state.arenas.ids_of_kind("order")`, which is in the order that all three specs ask for.
+`Council`, `Tribunal` and `Agenda` each make their own ballots and pass them to `count`. Orders are always taken from `state.arenas.ids_of_kind(state, "order")`, which is in the order that all three specs ask for.
 
 ### 3.5 Drawing and applying are two functions
 
@@ -432,7 +437,7 @@ Test Q12 follows both through `Game`.
 
 ### 8.1 An event answered with a boosted Magery roll that causes Backlash
 
-This is `scrutiny` B3c: fixture T at step `diplomacy`, Scrutiny 2, 4 Æther, the event `sealed_granary`. The player sends approach 0 with 1 boost. The dice are `[1, 1, 5, 6]`.
+This is `scrutiny` B3c: fixture T at step `diplomacy`, Scrutiny 2, 4 Æther, the event `sealed_granary`. The player sends approach 0 with 1 boost; `scrutiny` calls it approach 1, because it counts from 1 (section 11, row 24). The dice are `[1, 1, 5, 6]`.
 
 | | Call | Does | Log entry |
 |---|---|---|---|
@@ -710,6 +715,8 @@ The worked investments W1 to W12 are run by R4a and R9e, in Invest.
 | Join | T1a to T1i, T2b, T2c, T2e, T5f, V2d |
 | Proof | S2a |
 
+The approach numbers in S2b, B3b to B3d, B4c and B4d count from 1. Section 11, row 24, gives them as the code has them.
+
 **`challenges`**
 
 | Order | Tests |
@@ -725,17 +732,17 @@ Tests that search `scripts/sim/` for texts read the folder when they run. So tho
 
 ### 10.3 What waits, and for what
 
-These tests concern the rules of one of the eight orders, but more than one rule class takes part in them. That order does not write them, and does not report them as missing:
+These tests concern the rules of one of the eight orders, but more than one rule class takes part in them. That order does not write them, and does not report them as missing. A test may stand in more than one row. What section 10.2 gives to Join or Proof and is not here is about how the rules join, and belongs to none of the eight:
 
 | Rules of | Tests that wait for Join | Tests that wait for Proof |
 |---|---|---|
-| Income | `season` S1h, S6a to S6c; `arenas` R8a to R8c | `season` Worked example |
-| Invest | `arenas` R1f, R8a, R8b, R10a; `rivals` V1b, V1c | |
-| Council | `council` C1d; `scrutiny` T1h, T2b, T2c, T2e | `agendas` G7k |
-| Tribunal | `scrutiny` T1a to T1i, T2b, T2c, T2e, T5f, V2d | |
-| Rivals | `rivals` V1a to V1c, S1a to S1d; `season` S5a, S5b | `rivals` K4, D4c |
-| Agenda | `season` A1c, E1a, E1h, E1i; `agendas` G2c, G7j, G8i, G10f | `agendas` G7k, G8j, G8k |
-| Challenges | `challenges` H3a, H3b, H3g, H5d, H7e, H9a to H9c | `challenges` H1e, H13 |
+| Income | `season` S1h, S6a to S6c, A2c, R1a; `arenas` R7n, R8a to R8c | `season` Worked example |
+| Invest | `arenas` R1f, R8a to R8c, R10a; `rivals` V1b, V1c | |
+| Council | `council` C1d; `season` S1h; `scrutiny` T1a, T1d, T1f to T1h, T2b, T2c, T2e | `agendas` G7k |
+| Tribunal | `season` S1h, E1f, E1g, E1j, E2b; `scrutiny` T1a to T1i, T2b, T2c, T2e, T5f, V2d | `scrutiny` S2a |
+| Rivals | `rivals` V1a to V1c, S1a to S1d; `season` S5a, S5b, S6a, E1b to E1e, E1k, R1b, L2b, L2d; `arenas` R1f, R7n, R8b, R8c; `scrutiny` V2d; `challenges` H7e | `rivals` K4, D4c; `season` L2a |
+| Agenda | `season` A1c, E1a, E1h, E1i, E2a; `agendas` G2c, G7j, G8i, G10f; `rivals` V1a | `agendas` G7k, G8j, G8k |
+| Challenges | `season` S1e to S1g; `challenges` H3a, H3b, H3g, H5d, H7e, H9a to H9c | `challenges` H1e, H13; `scrutiny` S2a |
 | Origins | `season` S2, L1a | |
 
 ### 10.4 The helper: `tests/fixtures.gd`
@@ -857,6 +864,17 @@ Where two specs say different things, or one says nothing that another needs. Th
 | 21 | `challenges` D4c and the other loaders; `season` | "No game can be started" is given to the loaders, which start none | `Game.start` gives null (Q11). The tests of the loaders check the messages |
 | 22 | `testing/simulation/sim.py`; `dice` R3, `rivals` S4 | The simulation gives a tie in a scheme to the player | The rival wins it. `hub/decisions.md`: a roll succeeds if successes reach the difficulty |
 | 23 | `screen` N8; `screen` 9.3, M2 | One call is to run every loader, but that of `endings.json` is part of the screen | `GameData.load_all` runs those of the rules; the session adds the last |
+| 24 | `scrutiny` S2, B3, B4; `challenges`, "Approach number" | `scrutiny` counts approaches from 1, in its table in S2 and in the tests S2b, B3b to B3d, B4c and B4d. `challenges` counts from 0 | `challenges`. Approach `n` in `scrutiny` is `<challenge>:<n-1>`, as listed below |
+| 25 | `arenas` R1; its section Numbers | The kind of an arena stands in the table of R1, and comes from `names.json`. `Balance.ARENAS` has the ids only | The kind is read from `names.json`, by `Arenas.ids_of_kind`. The table is what test R1b compares with |
+
+**Row 24 in full.** The tests of `scrutiny` that name an approach by number:
+
+| Test | There | In the code | Trait |
+|---|---|---|---|
+| B3b, B3c | `sealed_granary`, approach 1 | `sealed_granary:0` | Magery |
+| B3d, B4c | `vault_of_vendex`, approach 3 | `vault_of_vendex:2` | Magery |
+| B4d | `vault_of_vendex`, approach 2 | `vault_of_vendex:1` | Foresight |
+| S2b | each row of the table in S2 | one less than its column "Approach" | as in the table |
 
 None of these goes against `hub/decisions.md`. Numbers were compared as well, and no two specs give a different value for the same one.
 
