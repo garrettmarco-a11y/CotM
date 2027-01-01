@@ -27,13 +27,13 @@ one trait. The third scene is shared.
 - Haggle (+1 Charisma)
 - Notice that they need you more than they are saying (+1 Foresight)
 
-## Seral Devotee
+## Serral Devotee
 
 `devotee`. There is a higher calling that draws you to magic, perhaps the whisper of a god or an ideological imperative.
 
 ### 1. The gate (Garrett)
 
-> Harsh winds pull at your tattered traveling clothes as you pass under an open gate and into the sacred city of Gao Atua. Grand bells sound from distant towers. Long processions of hooded supplicants make for colorful distractions from white-washed temples and poorly kept streets barely covered by dirt and human detritus. You have come here because…
+> Harsh winds pull at your tattered traveling clothes as you pass under an open gate and into the sacred city of North Wind. Grand bells sound from distant towers. Long processions of hooded supplicants make for colorful distractions from white-washed temples and poorly kept streets barely covered by dirt and human detritus. You have come here because…
 
 - Voices only you can hear have led you this far (+1 Potence)
 - You want to spread religious truth (+1 Charisma)
@@ -71,8 +71,8 @@ The player then chooses that Order: Ordo Indago, Ordo Ars or Ordo Aedilis.
 
 Garrett's list, with their one-line descriptions kept short here.
 
-- **Human:** Verlian Ascetic, Ithgari Heretic, Rothan Aristocrat, Drothan Engineer, Luck of the Reach, Captive of Loth.
+- **Human:** Verlian Ascetic, Ithgari Heretic, Rothan Aristocrat, Drothan Engineer, Luck of the Reach, Captive of Lothren.
 - **Verath:** Transfer Student, Stranger from a Strange Land, Sequestered Monk, Simulacrum.
-- **Saurokin:** Tribal Outcast, Urban Lizard, Starborn.
+- **Suaruken:** Tribal Outcast, Urban Lizard, Starborn.
 - **Ashmedai:** Nestling, Foundling, Changeling.
 - **Mechanoman:** Forgotten Soldier, Ancillian Prototype.
