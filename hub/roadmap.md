@@ -19,7 +19,6 @@ Order of work:
 3. The data: challenges from `hub/reference/challenges.json`, origins from `hub/reference/stage-1-origins.md`, motions and rivals from `hub/decisions.md`.
 4. The interface that shows them.
 5. Remove the placeholder `Counter` script, its test and the placeholder scene.
-6. Change the names the owner settled on 2027-01-01, listed in `hub/decisions.md` under "Setting and names", in the data, the specs and the tests. Only what is shown changes. Every id stays as it is (`kem`, `seral`, `gao_atua`, `saurokin`). The Backlash text changes with them.
 
 All rules and numbers are in `hub/decisions.md`.
 

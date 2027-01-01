@@ -13,7 +13,7 @@ func test_the_default_name_is_in_the_field() -> String:
 	var page := await _open(_picture())
 	var texts := _texts(page)
 	_close(page)
-	var want := ["Council of Magi", "Your wizard's name", "Wren Tallis", "Begin", "Quit"]
+	var want := ["Council of Magi", "Your wizard's name", "Maren Tallis", "Begin", "Quit"]
 	return "" if texts == want else "expected %s, got %s" % [want, texts]
 
 
@@ -77,14 +77,14 @@ func test_presenting_again_leaves_nothing_of_the_first() -> String:
 	_close(page)
 	if once != twice:
 		return "the same picture gave %s, then %s" % [once, twice]
-	return "" if "Ada" not in other and "Wren Tallis" in other else "then it shows %s" % [other]
+	return "" if "Ada" not in other and "Maren Tallis" in other else "then it shows %s" % [other]
 
 
 func test_buttons_by_tab_and_by_click() -> String:
 	var page := await _open(_picture())
 	var problem := await _unreached(page)
 	if problem == "":
-		problem = await _clicks_send(page, [["begin", ["Wren Tallis"]], ["quit", []]])
+		problem = await _clicks_send(page, [["begin", ["Maren Tallis"]], ["quit", []]])
 	if problem == "":
 		problem = _misfit(page)
 	if not page.get_node("Parts/Foot/Begin").is_in_group("forward"):

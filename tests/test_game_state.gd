@@ -367,7 +367,7 @@ func test_fixtures_have_the_numbers_of_the_specs() -> String:
 				wizard.resources, state.scrutiny.value], row[2]])
 		rows.append([row[0] + " wizard", [wizard.order, wizard.potence, wizard.charisma,
 				wizard.foresight, wizard.busy, state.stance, wizard.people, wizard.name],
-				["ars", 3, 3, 3, 0, "wary", "human", "Wren Tallis"]])
+				["ars", 3, 3, 3, 0, "wary", "human", "Maren Tallis"]])
 		rows.append([row[0] + " log", state.game_log.public_count(), 0])
 	return _compare(rows)
 

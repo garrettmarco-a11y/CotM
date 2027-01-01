@@ -185,7 +185,7 @@ func _entry(scene: String) -> Dictionary:
 
 
 func _filled(text: String) -> String:
-	return text.format({"nilarian": "Nilarian", "gao_atua": "Gao Atua", "citadel": "Citadel"})
+	return text.format({"nilarian": "Nilarian", "gao_atua": "North Wind", "citadel": "Citadel"})
 
 
 ## "" if the page has just the texts of the scene, in order, with no token left.

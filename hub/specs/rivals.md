@@ -691,7 +691,7 @@ The rules know rivals by id only. The interface works out no band, schemer, vote
 |---|---|
 | Three rivals; Regard from -3 to 3 | V1, V2 |
 | Ilvaren Tisk, Verath, Verum, 1, who they are | D1, D2 |
-| Hesh-Karu, Saurokin, Vendex, -1, who they are | D2 |
+| Hesh-Karu, Suaruken, Vendex, -1, who they are | D2 |
 | Casimir Drault, human of Roth, Rutilis, 0, who they are | D2 |
 | A rival rolls 4 dice for everything | V1 |
 | 1 Influence in a random arena of their Agenda; difficulty 2; the plan; complete at 5 | S2, S3 |

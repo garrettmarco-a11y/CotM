@@ -151,7 +151,7 @@ func test_t39_nothing_is_carried_over() -> String:
 	_played("urchin", ["unguarded", "rope", "refuse"], "ars")
 	var state := _played("devotee", [])
 	return _compare([["wizard", state.wizard.snapshot(), {
-		"name": "Wren Tallis", "people": "human", "order": "",
+		"name": "Maren Tallis", "people": "human", "order": "",
 		"potence": 2, "charisma": 2, "foresight": 2,
 		"aether": 3, "allies": 1, "apprenti": 1, "prestige": 2, "resources": 2, "busy": 0,
 	}], ["Magery", state.wizard.magery(), 2], ["log", state.game_log.public_count(), 0]])
@@ -207,7 +207,7 @@ func test_t49_a_third_origin_is_played() -> String:
 ## W6, through the command.
 func test_the_name_is_settled_with_the_origin() -> String:
 	for row: Array in [
-		["", "Wren Tallis"], ["   ", "Wren Tallis"], ["  Ada  ", "Ada"],
+		["", "Maren Tallis"], ["   ", "Maren Tallis"], ["  Ada  ", "Ada"],
 		["a".repeat(25), "a".repeat(24)], ["{kem} [b]x[/b]", "{kem} [b]x[/b]"],
 	]:
 		var state := _new()
@@ -243,7 +243,7 @@ func test_the_order_of_reasons() -> String:
 func test_read_gives_only_what_the_step_offers() -> String:
 	var state := _new()
 	var nothing := {
-		"default_name": "Wren Tallis", "origins": [], "scene": "", "choices": [], "orders": [],
+		"default_name": "Maren Tallis", "origins": [], "scene": "", "choices": [], "orders": [],
 	}
 	var rows := [["choose_origin", OriginFlow.read(state), nothing.merged({
 		"step": "choose_origin", "origins": ["urchin", "devotee"],

@@ -9,7 +9,7 @@ const LIMITS := {"seasons": 8, "rivals": ["verum", "vendex", "rutilis"]}
 
 ## From D1 of hub/specs/wizard-and-origins.md. Also used by test_rival_data.gd.
 const NAMES := {
-	"kem": {"kind": "region", "name": "Kem"},
+	"kem": {"kind": "region", "name": "Kemish Lowlands", "in_text": "the Kemish Lowlands"},
 	"roth": {"kind": "region", "name": "Roth"},
 	"ithgar": {"kind": "region", "name": "Ithgar"},
 	"koinon": {"kind": "affiliation", "name": "Koinon", "in_text": "the Koinon"},
@@ -23,7 +23,7 @@ const NAMES := {
 	"citadel": {"kind": "place", "name": "Citadel", "in_text": "the Citadel"},
 	"human": {"kind": "people", "name": "Human"},
 	"verath": {"kind": "people", "name": "Verath"},
-	"saurokin": {"kind": "people", "name": "Saurokin"},
+	"saurokin": {"kind": "people", "name": "Suaruken"},
 	"potence": {"kind": "trait", "name": "Potence"},
 	"aether": {"kind": "background", "name": "Æther"},
 	"allies": {"kind": "background", "name": "Allies"},

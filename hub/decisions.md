@@ -208,6 +208,7 @@ The motions, drawn without repeats. All [proposed]:
 | `saurokin` | Suaruken | | [canon] |
 | default player name | Maren Tallis | | [lore] Wren is the surname of a councilor in the timeline |
 
+- Only what is shown changed. The ids stay, and some specs still say "Kem" for the arena `kem` in their tables.
 - Nilarian, Nilinthium, Lothren, Verli, Solei, Verath, Ashmedai, Mechanoman and the Citadel stay as they are. Nilarian is a city-state in the Lowlands, and the Citadel stands on top of it. "Kemish" is the word for the people's language and cities, so "Kemish Street Urchin" stays.
 - [lore] The game is set at about 2800 to 2850 NC. No year is ever shown.
 - [lore] The six Orders are the proposal's. Later ages rename and reshuffle them.

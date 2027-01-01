@@ -108,5 +108,5 @@ const SPEC_D1 := {
 	"opening_again": "Your chair faces the others again. Someone has kept the notes from last time, and has marked the place.",
 	"survived": "It is not enough to be rid of you. The chairs are put back where they were. Everyone is pleasant to you on the stairs, which is how you know they will go on talking about it.",
 	"expelled": "The count is read once, and nobody asks to hear it again. Your keys are requested, politely. Two people you have never met offer to see you out, and do not say where to.",
-	"backlash": "For a moment everything near you leans the wrong way. Then the world puts itself back where it was, rather hard. Somebody will have noticed.",
+	"backlash": "For a moment everything near you leans the wrong way. Then the world remembers what it was supposed to be, rather hard. Somebody will have noticed.",
 }

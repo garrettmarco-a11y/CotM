@@ -142,7 +142,7 @@ The wizard keeps two numbers: the **total** (`apprenti`) and how many of them ar
 
 The name is settled before the origin is chosen and does not change after that.
 The field starts filled with the default, which is `default_name` in
-`origins.json`: **Wren Tallis**.
+`origins.json`: **Maren Tallis**.
 
 The rules turn whatever was typed into the name in this order:
 
@@ -209,7 +209,7 @@ Both are shown in this order. Name and summary are as written in the reference.
 | Origin | Scenes | Reference |
 |---|---|---|
 | `urchin` | `urchin_city`, `urchin_alley`, `citadel_years` | Kemish Street Urchin |
-| `devotee` | `devotee_gate`, `devotee_infirmary`, `citadel_years` | Seral Devotee |
+| `devotee` | `devotee_gate`, `devotee_infirmary`, `citadel_years` | Serral Devotee |
 
 Both make a human wizard, `human`.
 
@@ -264,7 +264,7 @@ The whole file for Stage 1:
 
 ```json
 {
-  "kem": {"kind": "region", "name": "Kem"},
+  "kem": {"kind": "region", "name": "Kemish Lowlands", "in_text": "the Kemish Lowlands"},
   "roth": {"kind": "region", "name": "Roth"},
   "ithgar": {"kind": "region", "name": "Ithgar"},
   "koinon": {"kind": "affiliation", "name": "Koinon", "in_text": "the Koinon"},
@@ -277,15 +277,15 @@ The whole file for Stage 1:
   "aedilis": {"kind": "order", "name": "Ordo Aedilis"},
   "rutilis": {"kind": "order", "name": "Ordo Rutilis"},
   "nilarian": {"kind": "place", "name": "Nilarian"},
-  "seral": {"kind": "place", "name": "Seral"},
-  "gao_atua": {"kind": "place", "name": "Gao Atua"},
+  "seral": {"kind": "place", "name": "Serral"},
+  "gao_atua": {"kind": "place", "name": "North Wind"},
   "citadel": {"kind": "place", "name": "Citadel", "in_text": "the Citadel"},
   "lothren": {"kind": "place", "name": "Lothren"},
   "verli": {"kind": "place", "name": "Verli"},
   "solei": {"kind": "place", "name": "Solei"},
   "human": {"kind": "people", "name": "Human"},
   "verath": {"kind": "people", "name": "Verath"},
-  "saurokin": {"kind": "people", "name": "Saurokin"},
+  "saurokin": {"kind": "people", "name": "Suaruken"},
   "ashmedai": {"kind": "people", "name": "Ashmedai"},
   "mechanoman": {"kind": "people", "name": "Mechanoman"},
   "potence": {"kind": "trait", "name": "Potence"},
@@ -338,7 +338,7 @@ same form and are left out here, so this excerpt alone does not pass the loader:
 
 ```json
 {
-  "default_name": "Wren Tallis",
+  "default_name": "Maren Tallis",
   "origins": [
     {
       "id": "urchin",
@@ -448,8 +448,8 @@ Headless, in `tests/`. "New wizard" means W1 with no Order.
 
 | | Typed | Name |
 |---|---|---|
-| T12 | nothing | Wren Tallis |
-| T13 | three spaces; separately, a tab and a line break; separately, only U+00A0 | Wren Tallis each time |
+| T12 | nothing | Maren Tallis |
+| T13 | three spaces; separately, a tab and a line break; separately, only U+00A0 | Maren Tallis each time |
 | T14 | `"  Ada  "` | `Ada` |
 | T15 | `A` | `A` |
 | T16 | 24 times `a`; separately, 25 times `a` | 24 times `a` both times |
@@ -526,7 +526,7 @@ Each has a default, used above. None stops the work.
 1. **Every finished wizard has Magery 3.** This follows from the settled numbers: the traits always total 9. Origin choices therefore never affect Magery in Stage 1, and only Indago makes a wizard better at magic from the start. Is that wanted? Default: yes, as decided.
 2. **Limits for traits.** The owner gave none. Default: 1 to 10. Stage 1 never gets near them.
 3. **Which Apprenti are lost first?** Default: free ones. The player then has fewer to use this season. Losing busy ones first would be kinder.
-4. **The default name.** Default: Wren Tallis, made up for this spec. It is not among the timeline names listed in `hub/reference/setting-notes.md`, but that list is not complete, so the owner should check it.
+4. **The default name.** Default: Maren Tallis, made up for this spec. It is not among the timeline names listed in `hub/reference/setting-notes.md`, but that list is not complete, so the owner should check it.
 5. **The length of a name.** Default: 1 to 24 characters, longer ones cut.
 6. **Characters the font lacks.** A player can type a letter the game's font does not have. Default: permitted, and shown however the font shows a missing letter. All text written for the game is still covered by the font.
 7. **Does Ars's extra Æther apply outside the Gather action?** Default: no, only to that action.
