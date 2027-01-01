@@ -4,7 +4,7 @@ The planner works on the earliest stage that is not finished, and only that one.
 A stage is finished when every acceptance line is covered by a merged order in
 `hub/ledger/`. The owner opens each stage by writing it here.
 
-## Stage 1: Eight seasons (current)
+## Stage 1: Eight seasons (finished 2027-01-01)
 
 **Goal:** Play one human wizard from origin story to the end of eight seasons on
 the Council, against three rivals with secret Agendas. This proves that the
@@ -53,8 +53,48 @@ Out of scope for this stage: peoples other than human, the other eight Agendas,
 spells and items, bargaining with rivals, named Apprenti, the regions and
 Affiliations not listed in `hub/decisions.md`, saving, sound, and final art.
 
+## Stage 1.5: First look (current)
+
+**Goal:** Make the finished rules look like a game and not a form, before
+anything is added to them. Almost no pictures exist yet, and the owner cannot
+make more for now. So this stage uses what is in the repository, and builds the
+places where pictures go, so that each one appears by itself when its file
+arrives. The game must look finished without any of them.
+
+What exists: six Order emblems in `assets/art/orders/`, ten number icons in
+`assets/art/icons/`, and a heading font in `assets/fonts/im_fell_english.ttf`.
+File names, sizes, colours and rules are in `hub/reference/assets.md`.
+
+Order of work:
+
+1. Specs first: a new spec for art on the screen, and the lines of `hub/specs/play-screen.md` that it changes.
+2. The heading font and the emblems.
+3. The number icons.
+4. The places for pictures: title, story pages, rivals.
+5. A last pass over every page for spacing, alignment and text that is cut.
+
+Acceptance (each line is something a test or a person can check):
+
+- Titles and headings use the heading font. Body text, numbers and the log keep the font they have.
+- The title page says "Council of Magi" in the heading font, large, as the first thing seen.
+- Every Order badge shows its emblem in the badge's own ink colour, and the emblem can be told apart at the smallest size used. Wherever a badge stands without its Order's name, hovering over it or giving it the focus says the name.
+- Æther, Allies, Apprenti, Prestige, Resources, Influence, Scrutiny, actions left, Regard and Evidence each show their icon beside their word, never instead of it.
+- A story page (origin scene, challenge, ending) shows its picture across the top when the file is there. When it is not, the page is laid out as if there were no such place: no gap, no frame, no message.
+- A rival's card and seat show the portrait when the file is there, and today's layout when it is not.
+- The title page and the council page show a full background when the file is there. Text over it is as readable as without it.
+- Adding a picture means adding only its file, under the name in `hub/reference/assets.md`, as PNG or WebP. No list and no script changes.
+- Headless tests cover both cases, file there and file missing, for every place, with small pictures made by the test itself. No placeholder picture is committed.
+- With and without pictures, nothing overlaps or is cut, and the way forward is in sight on every page without scrolling, at every window size the play screen spec names.
+- No rule, number or game text changes, and all tests of Stage 1 still pass.
+- Every file in `assets/art/` and `assets/fonts/` has a line in `assets/CREDITS.md`.
+
+Out of scope for this stage: drawing or generating pictures, sound and volume
+controls, animation, the other icons and crests in `hub/reference/assets.md`,
+new rules, and saving.
+
 ## Later stages
 
+- Sound (effects, music and volume controls), when there are sound files. It can come between any two stages
 - Stage 2: Bargains (trading votes, favours and secrets with rivals; save and load)
 - Stage 3: Other peoples (Verath, Suaruken, Ashmedai, Mechanoman, and their origins)
 - Stage 4: The rest of the map (all regions and Affiliations, more challenges)

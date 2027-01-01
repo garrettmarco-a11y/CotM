@@ -219,9 +219,15 @@ The motions, drawn without repeats. All [proposed]:
 - [lore] The Backlash text in `tribunal.json` becomes: "For a moment everything near you leans the wrong way. Then the world remembers what it was supposed to be, rather hard. Somebody will have noticed."
 - [proposed] An older shared copy of the proposal lists more regions and Affiliations, a Game Master, and other notes. Nothing that appears only there is used.
 
+### Look
+
+- 2027-01-01 [owner] The next stage goes ahead without new pictures. The style and the asset list in `hub/reference/assets.md` are approved.
+- [proposed] The heading font is IM FELL English, a revival of a 17th century book type, to go with the engraving style. It is for titles and headings only.
+- [proposed] An emblem takes the place of the two letters on an Order's badge. If its file is missing, the letters are shown.
+
 ## Not yet decided
 
-The planner plans nothing listed here. None of it is needed for Stage 1.
+The planner plans nothing listed here. None of it is needed for Stage 1 or 1.5.
 
 - **How much of the truth the player can uncover** about the gods, the Ancillians and magic, and at which stage.
 - **Whether the player can change what the Council is.** Garrett's timeline makes it cruel as well as learned.
