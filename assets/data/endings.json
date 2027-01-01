@@ -1,0 +1,46 @@
+{
+  "endings": {
+    "agenda_completed": {
+      "title": "What you came for",
+      "text": [
+        "You wanted one thing, and you have it. Your colleagues are going back over the seasons to see when it began. They are rather good at it, now that it is no use.",
+        "The council room has the same draught it always had. You catch yourself, in the quiet after supper, wondering what you want now."
+      ]
+    },
+    "time_up_seated": {
+      "title": "Still at the table",
+      "text": [
+        "The seasons went by, and you are still in your chair. Better people than you have asked for more than that, and been shown the stairs.",
+        "What you wanted is still there to be wanted. Nobody else has got what they came for either. You can tell from the way they pass the salt."
+      ]
+    },
+    "time_up_rival": {
+      "title": "Somebody else's turn",
+      "text": [
+        "The seasons went by, and not everyone at the table went without. Somebody has what they came for, and it is not you. You were there for all of it. You may even have voted for some of it.",
+        "You have kept your chair, your keys and your papers, which are in the drawer, in order. You will have to go on dining with people who got what they wanted. They have become so much easier to talk to."
+      ]
+    },
+    "expelled": {
+      "title": "Seen out",
+      "text": [
+        "A carriage has been sent, which is kind. The two people you had never met sit across from you and admire the view. Some way along the road you notice that the doors have no handles on the inside.",
+        "What you were working on is in your desk. By evening somebody will have opened it, and by winter somebody will have gone on with it. There is an empty chair at the Council. They will be looking round the room."
+      ]
+    }
+  },
+  "rivals": {
+    "verum": {
+      "finished": "They have made one last correction to the history, and it is themselves. It runs to a chapter. They have asked several people whether it is too long, and have written down who said yes.",
+      "unfinished": "They have gone back to the history. There is a page in it now that says only \"see below\", and there is nothing below. They do not seem hurried. They never have."
+    },
+    "vendex": {
+      "finished": "The lower vault is shut, and they still count the keys. They no longer count them twice. Asked whether anything has changed, they say so, quietly, and wait for the next question.",
+      "unfinished": "They still keep the lower vault, and count the keys each evening. Some evenings they count them again. Nobody has ever heard them raise their voice, but lately a door has been closed rather hard."
+    },
+    "rutilis": {
+      "finished": "Every ambassador's child has been sent a present, with a card in a good hand. The ambassadors were sent cards too. They read theirs several times, and then came to call, one at a time, by the back stairs.",
+      "unfinished": "They still know every child's name. At dinner they asked after one who has been grown for years, and for a moment did not know where to look. Then they poured for everybody."
+    }
+  }
+}
