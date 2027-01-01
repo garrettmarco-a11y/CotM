@@ -9,7 +9,8 @@ extends PanelContainer
 ##   title      what it is called
 ##   entry      an entry of the rules. With a roll it has `preview`, and may have
 ##              `outcomes`, a list with the changes for each number of boosts. Without
-##              one it has `gives`, and `outcomes` or `after`. The price in it is
+##              one it has `gives`, and `outcomes` or `after`. An empty list, as before
+##              there is a wizard, counts as none. The price in it is
 ##              `price`, or else that of the preview. An entry with neither costs only
 ##              actions, so for an investment without a contest the caller adds `price`
 ##   actions    the price in actions
@@ -180,9 +181,10 @@ static func outcome_rows(library: Library, picture: Dictionary, boosts: int) -> 
 		return picture["lines"]
 	var entry: Dictionary = picture["entry"]
 	# Those of Invest are not a list, and are for its caller to put into words.
-	var listed: bool = entry.get("outcomes") is Array
+	var listed: bool = entry.get("outcomes") is Array and not entry["outcomes"].is_empty()
 	var changes: Dictionary = entry["outcomes"][boosts] if listed else {}
-	if not has_roll(entry):
+	# Without a roll only the Grand Councilor vote can fail.
+	if not has_roll(entry) and not changes.has("failure"):
 		return [[IT_GIVES, _changes(library, changes["success"]) if listed
 				else _gives(library, picture)]]
 	if listed:
@@ -214,7 +216,7 @@ static func _effects(library: Library, picture: Dictionary, given: Dictionary) -
 static func _gives(library: Library, picture: Dictionary) -> String:
 	var after: Dictionary = picture["entry"].get("after", {})
 	var parts: Array[String] = []
-	var given: Dictionary = picture["entry"]["gives"]
+	var given: Dictionary = picture["entry"].get("gives", {})
 	for id: String in given:
 		var text := _effects(library, picture, {id: given[id]})
 		parts.append("%s, making %d" % [text, after[id]] if after.has(id) else text)

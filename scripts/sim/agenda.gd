@@ -56,9 +56,9 @@ static func choose(state: GameState, id: String) -> Dictionary:
 
 # --- The action ---
 
-## One entry for each choice, each with `foundation`. A roll has `preview`; the vote has
-## `vote`, `on_success` and `on_failure` instead. Before an Agenda is chosen there is
-## one entry, with an empty `preview`.
+## One entry for each choice, each with `foundation` and `outcomes`. A roll has
+## `preview`; the vote has `vote`, `on_success` and `on_failure` instead. Before an
+## Agenda is chosen there is one entry, with both `preview` and `outcomes` empty.
 static func entries(state: GameState) -> Array[Dictionary]:
 	var list: Array[Dictionary] = []
 	for choice in _choices(state):
@@ -70,6 +70,7 @@ static func entries(state: GameState) -> Array[Dictionary]:
 			entry["on_failure"] = _on_failure(state)
 		else:
 			entry["preview"] = _preview(state, choice)
+		entry["outcomes"] = _outcomes(state, entry.get("preview", {}))
 		list.append(entry)
 	return list
 
@@ -229,6 +230,29 @@ static func _on_failure(state: GameState) -> Dictionary:
 		NEXT_VOTE:
 			return {"prestige": Balance.COUNCILOR_FAIL_PRESTIGE}
 	return {}
+
+
+## What an advance would really change, as in H10 of hub/specs/challenges.md. `preview`
+## is {} for the vote, which has one item. Empty before there is a wizard or an Agenda.
+static func _outcomes(state: GameState, preview: Dictionary) -> Array[Dictionary]:
+	var outcomes: Array[Dictionary] = []
+	if state.wizard == null or state.agenda.id == "":
+		return outcomes
+	var next := _next(state)
+	if next == NEXT_STEP:
+		return GeneralActions.roll_outcomes(state, preview)
+	if next == NEXT_VOTE:
+		outcomes.append({"failure": Effects.foresee(state, Effects.steps(_on_failure(state)))})
+	else:
+		# Completing the Agenda is no number of the state, so Effects does not know it.
+		outcomes = GeneralActions.roll_outcomes(state, preview.merged({"on_success": {}}, true))
+	for outcome in outcomes:
+		var completed: Array[Dictionary] = [{
+			"who": GameState.PLAYER, "what": "agenda_completed", "where": "",
+			"before": 0, "after": 1, "amount": 1, "due": 1,
+		}]
+		outcome["success"] = completed
+	return outcomes
 
 
 ## {} where there is no roll: for the vote, and before an Agenda is chosen.

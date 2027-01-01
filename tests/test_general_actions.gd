@@ -2,12 +2,15 @@ extends RefCounted
 ## The four general actions: A1a, A1b, A2b, A2d, A3a to A3e, A4a to A4g, A5a to A5e,
 ## A6a to A6d, L1b and L1c of hub/specs/season-and-stances.md; T24 of
 ## wizard-and-origins.md; R7e of arenas-and-influence.md; V1e of
-## scrutiny-and-tribunals.md.
+## scrutiny-and-tribunals.md. `outcomes` has the form of H10 of challenges.md. The static
+## helpers at the end are also used by the tests of the other actions.
 
 const FindSeed := preload("res://tests/find_seed.gd")
 const OK := {"ok": true, "reason": ""}
 const SUCCESS := 4
 const FAILURE := 2
+## The fields of a change in `outcomes`.
+const CHANGE: Array[String] = ["who", "what", "where", "before", "after", "amount", "due"]
 
 
 # --- A1 and A2 ---
@@ -92,8 +95,8 @@ func test_a2_entries_in_order() -> String:
 	var ids := entries.map(func(entry: Dictionary) -> Array: return [entry["id"], entry["choice"]])
 	var fields := entries.map(func(entry: Dictionary) -> Array: return entry.keys())
 	var common := ["id", "choice", "available", "reason"]
-	var plain := common + ["gives", "after"]
-	var rolled := common + ["preview"]
+	var plain := common + ["gives", "after", "outcomes"]
+	var rolled := common + ["preview", "outcomes"]
 	return _compare([
 		["ids", ids, [
 			["gather", "aether"], ["gather", "resources"], ["gather_allies", ""],
@@ -111,9 +114,62 @@ func test_a2_entries_before_the_wizard() -> String:
 	var state := GameState.make(Fixtures.data(), RandomNumberGenerator.new())
 	var entries := GeneralActions.entries(state)
 	for entry in entries:
-		if entry["reason"] != "wrong_step":
+		if entry["reason"] != "wrong_step" or entry["outcomes"] != []:
 			return str(entry)
 	return _compare([["entries", entries.size(), 6]])
+
+
+# --- outcomes ---
+
+func test_outcomes_are_what_then_happens() -> String:
+	var most_boosts := {}
+	for level: Dictionary in levels():
+		for entry in GeneralActions.entries(_state(level)):
+			var id: String = entry["id"]
+			var choice: String = entry["choice"]
+			var preview: Dictionary = entry.get("preview", {})
+			var problem := shown_is_done(entry["outcomes"], preview,
+					_state.bind(level),
+					func(state: GameState, result: Dictionary) -> void:
+						GeneralActions.apply(state, id, choice, result))
+			if problem != "":
+				return "%s %s with %s: %s" % [id, choice, level, problem]
+			var tried: int = entry["outcomes"].size() - 1
+			most_boosts[[id, choice]] = maxi(tried, most_boosts.get([id, choice], 0))
+	return _compare([["most boosts", most_boosts.values(), [0, 0, 2, 2, 2, 0]]])
+
+
+func test_outcomes_cut_short_by_a_limit() -> String:
+	var rows := []
+	for row: Array in [
+		["gather", "aether", {"aether": 9}, 0, ["aether", 9, 10, 1, 3]],
+		["gather", "resources", {"resources": 9}, 0, ["resources", 9, 10, 1, 2]],
+		["gather", "aether", {"aether": 10}, 0, ["aether", 10, 10, 0, 3]],
+		["gather_allies", "", {"allies": 9}, 0, ["allies", 9, 10, 1, 2]],
+		# The Ally spent is counted first, so that both fit.
+		["gather_allies", "", {"allies": 9}, 1, ["allies", 8, 10, 2, 2]],
+		["gather_allies", "", {"allies": 9}, 2, ["allies", 7, 9, 2, 2]],
+		["public_service", "charisma", {"prestige": 10}, 0, ["prestige", 10, 10, 0, 1]],
+		["lie_low", "", {"scrutiny": 1}, 0, ["scrutiny", 1, 0, -1, -2]],
+		["lie_low", "", {"scrutiny": 0}, 0, ["scrutiny", 0, 0, 0, -2]],
+	]:
+		var outcomes: Array = _entry(_state(row[2]), row[0], row[1])["outcomes"]
+		var want: Array = row[4]
+		rows.append([str(row), outcomes[row[3]]["success"], [{
+			"who": "player", "what": want[0], "where": "",
+			"before": want[1], "after": want[2], "amount": want[3], "due": want[4],
+		}]])
+	return _compare(rows)
+
+
+func test_outcomes_have_a_failure_only_with_a_roll() -> String:
+	var rows := []
+	for entry in GeneralActions.entries(_state()):
+		for outcome: Dictionary in entry["outcomes"]:
+			rows.append([entry["id"], outcome.keys(),
+					["success", "failure"] if entry.has("preview") else ["success"]])
+			rows.append([entry["id"] + " failing", outcome.get("failure", []), []])
+	return _compare(rows)
 
 
 # --- A3 ---
@@ -321,6 +377,65 @@ func test_act_is_a_roll_and_apply() -> String:
 	GeneralActions.act(plain, "lie_low", "", 0)
 	rows.append(["generator without a roll", plain.rng.state, generator])
 	return _compare(rows)
+
+
+# --- Helpers, also for the other actions ---
+
+## Changes to a fixture: none, every number at its highest, the same with every Apprenti
+## free so that they can boost, and every number at its lowest.
+static func levels() -> Array[Dictionary]:
+	var highest := {"scrutiny": Balance.SCRUTINY_MAX, "regard": [3, 3, 3], "evidence": [9, 9, 9],
+			"busy": Balance.BACKGROUND_MAX, "influence": 9}
+	var lowest := {"scrutiny": Balance.SCRUTINY_MIN, "regard": [-3, -3, -3], "busy": 0, "influence": 0}
+	for id in Wizard.TRAITS:
+		highest[id] = Balance.TRAIT_MAX
+		lowest[id] = Balance.TRAIT_MIN
+	for id in Wizard.BACKGROUNDS:
+		highest[id] = Balance.BACKGROUND_MAX
+		lowest[id] = Balance.BACKGROUND_MIN
+	for arena in Balance.ARENAS:
+		highest[arena] = [10, 10, 10, 10]
+		lowest[arena] = [0, 0, 0, 0]
+	return [{}, highest, highest.merged({"busy": 0}, true), lowest]
+
+
+## "" if each item of `outcomes` is what is logged when the action is carried out, with a
+## success and with a failure. `fresh` makes the state, and `apply` takes it and the
+## result. There is no Backlash, and the completion of the Agenda is left out.
+static func shown_is_done(outcomes: Array, preview: Dictionary, fresh: Callable,
+		apply: Callable) -> String:
+	if outcomes.size() != preview.get("boosts_available", 0) + 1:
+		return "%d outcomes" % outcomes.size()
+	for boosts in outcomes.size():
+		for outcome: String in outcomes[boosts]:
+			var state: GameState = fresh.call()
+			var success := outcome == "success"
+			var result := {}
+			if not preview.is_empty():
+				result = Fixtures.all_of(preview, boosts, SUCCESS if success else FAILURE)
+				# A few dice cannot succeed, whatever they show. What follows is asked here.
+				result["success"] = success
+			apply.call(state, result)
+			var shown: Array = outcomes[boosts][outcome].filter(
+					func(change: Dictionary) -> bool: return change["what"] != "agenda_completed")
+			var done := changes_logged(state)
+			if shown != done:
+				return "%d boosts, %s: shown %s, done %s" % [boosts, outcome, shown, done]
+	return ""
+
+
+## The changes of an action after its price, its boosts and its roll or vote.
+static func changes_logged(state: GameState) -> Array:
+	var changes := []
+	for entry: Dictionary in state.game_log.public_entries():
+		if entry["kind"] in ["roll", "vote"] or entry.get("what", "") == "actions":
+			changes.clear()
+		elif entry["kind"] == "change":
+			var change := {}
+			for field in CHANGE:
+				change[field] = entry[field]
+			changes.append(change)
+	return changes
 
 
 # --- Helpers ---

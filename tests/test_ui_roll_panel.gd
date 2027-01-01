@@ -157,6 +157,63 @@ func test_a_change_cut_short_by_a_limit() -> String:
 	return ""
 
 
+## The same for the other actions. Each is found in the list of its rules.
+func test_every_action_cut_short_by_a_limit() -> String:
+	var ends := "Your Agenda is completed, and the game ends"
+	var full := "+1 Scrutiny (it can go no higher)"
+	# Kind, changes, number of boosts, success, failure.
+	var rows := [
+		["gather_allies", {"allies": 9}, 0, "+2 Allies (only 1 fits)", "Nothing"],
+		["gather_allies", {"allies": 9}, 1, "+2 Allies", "Nothing"],
+		["gather_allies", {"allies": 10}, 0, "+2 Allies (it can go no higher)", "Nothing"],
+		["public_service", {"prestige": 9}, 0, "+1 Prestige", "Nothing"],
+		["public_service", {"prestige": 10}, 0, "+1 Prestige (it can go no higher)", "Nothing"],
+		["assess", {}, 0, "+1 Evidence on Ilvaren", "Nothing"],
+		["court", {}, 2, "+1 Regard with Ilvaren", "Nothing"],
+		["court", {"regard": [3, 0, 0]}, 0, "+1 Regard with Ilvaren (it can go no higher)", "Nothing"],
+		["step", {"scrutiny": 5}, 1, "1 step of your Agenda done", "Nothing"],
+		["culmination", {"scrutiny": 5}, 0, ends, "+1 Scrutiny"],
+		["culmination", {"scrutiny": 6}, 0, ends, full],
+		["culmination", {"scrutiny": 6}, 3, ends, full],
+	]
+	for row: Array in rows:
+		var panel := await _open(_picture_of(row[0], _state_of(row[0], row[1])))
+		if row[2] > 0:
+			await Alone.click(panel.get_node("Lines/Boosts/Numbers").get_child(row[2]))
+		var got := [_term(panel, "If it works"), _term(panel, "If it fails")]
+		panel.free()
+		if got != [row[3], row[4]]:
+			return "%s: got %s" % [row, got]
+	return ""
+
+
+## The page has a table for the vote (6.7). The words for its two ways come from here.
+func test_the_rows_of_the_vote() -> String:
+	for row: Array in [[4, "-1 Prestige"], [0, "-1 Prestige (it can go no lower)"]]:
+		var state := Fixtures.state("N", {"agenda": "grand_councilor", "steps": 2, "prestige": row[0]})
+		var got := RollPanel.outcome_rows(
+				_library, _action("vote", Agenda.entries(state)[0], {}), 0)
+		var want := [["If it works", "Your Agenda is completed, and the game ends"],
+				["If it fails", row[1]]]
+		if got != want:
+			return "expected %s, got %s" % [want, got]
+	return ""
+
+
+## Before there is a wizard every list of outcomes is empty.
+func test_an_empty_list_of_outcomes() -> String:
+	var state := GameState.make(Fixtures.data(), RandomNumberGenerator.new())
+	var entries := GeneralActions.entries(state) + RivalActions.entries(state) + Agenda.entries(state)
+	for entry: Dictionary in entries:
+		var panel := await _open(_action(entry["id"], entry, {}))
+		var got := _term(panel, "It gives")
+		var disabled: bool = panel.get_node("Lines/Foot/Commit").disabled
+		panel.free()
+		if entry["outcomes"] != [] or got != "Nothing" or not disabled:
+			return "%s: got '%s'" % [entry, got]
+	return "" if entries.size() == 13 else "%d entries" % entries.size()
+
+
 ## Each reason of R5, and the words for Apprenti.
 func test_why_nothing_can_be_added() -> String:
 	var none := Fixtures.state("K", {"table": ["legions_unpaid"], "allies": 0})
@@ -203,8 +260,8 @@ func test_without_a_roll() -> String:
 	var rows := [
 		[approach(_library, granary, 0), "Pay the arrears",
 				"1 action, 2 unused Influence, 2 Resources", "+4 Influence in Roth (only 2 fit)"],
-		[_general(general, "gather", "aether"), "gather", "1 action", "+3 Æther, making 10"],
-		[lie_low, "lie_low", "1 action", "-2 Scrutiny, making 0"],
+		[_general(general, "gather", "aether"), "gather", "1 action", "+3 Æther (only 1 fits)"],
+		[lie_low, "lie_low", "1 action", "-2 Scrutiny"],
 	]
 	for row: Array in rows:
 		var panel := await _open(row[0])

@@ -1,11 +1,24 @@
 extends RefCounted
 ## Assess and Court: A1a to A1i, A2a to A2h, K3a, K3b and D3c of hub/specs/rivals.md;
-## R7f of hub/specs/arenas-and-influence.md.
+## R7f of hub/specs/arenas-and-influence.md. K4a to K4e for the entries of all actions
+## but Invest and the opportunities. `outcomes` has the form of H10 of challenges.md.
 
 const FindSeed := preload("res://tests/find_seed.gd")
+const General := preload("res://tests/test_general_actions.gd")
 const OK := {"ok": true, "reason": ""}
 const SUCCESS := 4
 const FAILURE := 2
+
+## The ways to deal the three Agendas to the rivals, and plans, for K4.
+const DEALS := [
+	["canto_magica", "grand_councilor", "forbidden_arts"],
+	["canto_magica", "forbidden_arts", "grand_councilor"],
+	["grand_councilor", "canto_magica", "forbidden_arts"],
+	["grand_councilor", "forbidden_arts", "canto_magica"],
+	["forbidden_arts", "canto_magica", "grand_councilor"],
+	["forbidden_arts", "grand_councilor", "canto_magica"],
+]
+const PLANS := [[0, 0, 0], [4, 4, 4], [1, 2, 3]]
 
 
 func test_entries_in_order() -> String:
@@ -21,7 +34,8 @@ func test_entries_in_order() -> String:
 	]
 	for entry in entries:
 		var preview: Dictionary = entry["preview"]
-		rows.append(["fields", entry.keys(), ["id", "choice", "available", "reason", "preview"]])
+		rows.append(["fields", entry.keys(), [
+			"id", "choice", "available", "reason", "preview", "outcomes"]])
 		rows.append(["available", [entry["available"], entry["reason"]], [true, ""]])
 		rows.append(["given", [preview["price"], preview["on_success"], preview["on_failure"]],
 				[{}, {"clue": 1} if entry["id"] == "assess" else {"regard": 1}, {}]])
@@ -34,7 +48,8 @@ func test_entries_before_the_wizard() -> String:
 			GameState.make(Fixtures.data(), RandomNumberGenerator.new()))
 	var rows := [["count", entries.size(), 6]]
 	for entry in entries:
-		rows.append(["entry", [entry["reason"], entry["preview"]], ["wrong_step", {}]])
+		rows.append(["entry", [entry["reason"], entry["preview"], entry["outcomes"]],
+				["wrong_step", {}, []]])
 	return _compare(rows)
 
 
@@ -81,6 +96,67 @@ func test_act_is_a_roll_and_apply() -> String:
 			RivalActions.apply(by_hand, id, "vendex", Dice.roll(preview, 1, by_hand.rng))
 			rows.append(["%s, success %s" % [id, success], played.snapshot(), by_hand.snapshot()])
 	return _compare(rows)
+
+
+# --- outcomes ---
+
+func test_outcomes_are_what_then_happens() -> String:
+	var most_boosts := 0
+	for level: Dictionary in General.levels():
+		for entry in RivalActions.entries(_state(level)):
+			var problem := General.shown_is_done(entry["outcomes"], entry["preview"],
+					_state.bind(level),
+					func(state: GameState, result: Dictionary) -> void:
+						RivalActions.apply(state, entry["id"], entry["choice"], result))
+			if problem != "":
+				return "%s %s with %s: %s" % [entry["id"], entry["choice"], level, problem]
+			most_boosts = maxi(most_boosts, entry["outcomes"].size() - 1)
+	return _compare([["most boosts", most_boosts, 2]])
+
+
+func test_outcomes_name_the_rival_and_the_limit() -> String:
+	var rows := []
+	for row: Array in [
+		["assess", "vendex", {"evidence": [0, 2, 0]}, "evidence", 2, 3, 1],
+		["court", "vendex", {}, "regard", -1, 0, 1],
+		["court", "verum", {"regard": [2, 0, 0]}, "regard", 2, 3, 1],
+		["court", "verum", {"regard": [3, 0, 0]}, "regard", 3, 3, 0],
+	]:
+		for outcome: Dictionary in _entry(_state(row[2]), row[0], row[1])["outcomes"]:
+			rows.append([str(row), outcome, {"success": [{
+				"who": row[1], "what": row[3], "where": "",
+				"before": row[4], "after": row[5], "amount": row[6], "due": 1,
+			}], "failure": []}])
+	return _compare(rows)
+
+
+## K4a to K4e. Within a set only what is hidden differs.
+func test_k4_the_entries_tell_no_secret() -> String:
+	var one := {"known": [0, 1, 0], "evidence": [0, 1, 0]}
+	var sets := {
+		"K4a": [{}, DEALS, PLANS],
+		"K4b": [one, [DEALS[1], DEALS[2], DEALS[3], DEALS[4]], PLANS],
+		"K4c": [one, [DEALS[0], DEALS[5]], PLANS],
+		"K4d": [{"known": [0, 2, 0]}, [DEALS[2], DEALS[4]], PLANS],
+		"K4e": [{"finished": [false, true, false]}, [DEALS[2], DEALS[4]],
+				[[0, 5, 0], [4, 5, 4], [0, 5, 4]]],
+	}
+	for name: String in sets:
+		for step: String in ["council", "diplomacy", "delegate", "actions", "stance"]:
+			# The player's own Agenda at a step, and at its culmination.
+			for steps: int in [0, 4]:
+				var first := []
+				for deal: Array in sets[name][1]:
+					for plan: Array in sets[name][2]:
+						var state := _state({"step": step, "steps": steps, "agendas": deal,
+								"plan": plan}.merged(sets[name][0]))
+						var found := [GeneralActions.entries(state), RivalActions.entries(state),
+								Agenda.entries(state)]
+						if first.is_empty():
+							first = found
+						if found != first:
+							return "%s at %s, %d steps, %s with %s" % [name, step, steps, deal, plan]
+	return ""
 
 
 # --- A1 ---
