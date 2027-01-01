@@ -12,13 +12,15 @@ const IDS: Array[String] = [ASSESS, COURT]
 const STEP := "actions"
 
 
-## One entry for each action and rival. `preview` is empty before there is a wizard.
+## One entry for each action and rival, with `preview` and `outcomes`. Both are empty
+## before there is a wizard. That of Assess has the Evidence, not what it teaches.
 static func entries(state: GameState) -> Array[Dictionary]:
 	var list: Array[Dictionary] = []
 	for id in IDS:
 		for rival in state.rivals.ids():
 			var entry := Answers.entry(id, rival, _reason(state, id, rival))
 			entry["preview"] = _preview(state, id) if state.wizard != null else {}
+			entry["outcomes"] = GeneralActions.roll_outcomes(state, entry["preview"], rival)
 			list.append(entry)
 	return list
 
