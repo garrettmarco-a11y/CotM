@@ -48,6 +48,7 @@ func present(picture: Dictionary) -> void:
 	var wizard: Dictionary = view["wizard"]
 	_scroll.visible = not wizard.is_empty()
 	if wizard.is_empty():
+		clear($Scroll/Parts/Watched/Warning)
 		return
 	_show_wizard(library, wizard)
 	_put($Scroll/Parts/LastingText, _lasting_gain(library, view))
