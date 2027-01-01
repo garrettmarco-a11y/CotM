@@ -1,0 +1,201 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/agenda_page.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="card"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.0901961, 0.0941176, 0.109804, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.662745, 0.670588, 0.698039, 0.5)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="AgendaPage" type="PanelContainer"]
+offset_right = 660.0
+offset_bottom = 684.0
+script = ExtResource("1")
+
+[node name="Parts" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Parts"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Choose your Agenda"
+
+[node name="Body" type="ScrollContainer" parent="Parts"]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Cards" type="HBoxContainer" parent="Parts/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="Scholarly" type="PanelContainer" parent="Parts/Body/Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("card")
+
+[node name="Lines" type="VBoxContainer" parent="Parts/Body/Cards/Scholarly"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Parts/Body/Cards/Scholarly/Lines"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Kind" type="Label" parent="Parts/Body/Cards/Scholarly/Lines"]
+layout_mode = 2
+theme_type_variation = &"QuietLabel"
+
+[node name="Text" type="Label" parent="Parts/Body/Cards/Scholarly/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Foundation" type="Label" parent="Parts/Body/Cards/Scholarly/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Numbers" type="GridContainer" parent="Parts/Body/Cards/Scholarly/Lines"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="NeedsName" type="Label" parent="Parts/Body/Cards/Scholarly/Lines/Numbers"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"QuietLabel"
+text = "Needs"
+
+[node name="Needs" type="Label" parent="Parts/Body/Cards/Scholarly/Lines/Numbers"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+autowrap_mode = 3
+
+[node name="StepsName" type="Label" parent="Parts/Body/Cards/Scholarly/Lines/Numbers"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"QuietLabel"
+
+[node name="Steps" type="Label" parent="Parts/Body/Cards/Scholarly/Lines/Numbers"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+autowrap_mode = 3
+
+[node name="EndName" type="Label" parent="Parts/Body/Cards/Scholarly/Lines/Numbers"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"QuietLabel"
+text = "At the end"
+
+[node name="End" type="Label" parent="Parts/Body/Cards/Scholarly/Lines/Numbers"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+autowrap_mode = 3
+
+[node name="Often" type="Label" parent="Parts/Body/Cards/Scholarly/Lines"]
+layout_mode = 2
+size_flags_vertical = 2
+autowrap_mode = 3
+
+[node name="Choose" type="Button" parent="Parts/Body/Cards/Scholarly/Lines" groups=["forward"]]
+layout_mode = 2
+text = "Choose this"
+
+[node name="Actuative" type="PanelContainer" parent="Parts/Body/Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("card")
+
+[node name="Lines" type="VBoxContainer" parent="Parts/Body/Cards/Actuative"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Parts/Body/Cards/Actuative/Lines"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Kind" type="Label" parent="Parts/Body/Cards/Actuative/Lines"]
+layout_mode = 2
+theme_type_variation = &"QuietLabel"
+
+[node name="Text" type="Label" parent="Parts/Body/Cards/Actuative/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Foundation" type="Label" parent="Parts/Body/Cards/Actuative/Lines"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Numbers" type="GridContainer" parent="Parts/Body/Cards/Actuative/Lines"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="NeedsName" type="Label" parent="Parts/Body/Cards/Actuative/Lines/Numbers"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"QuietLabel"
+text = "Needs"
+
+[node name="Needs" type="Label" parent="Parts/Body/Cards/Actuative/Lines/Numbers"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+autowrap_mode = 3
+
+[node name="StepsName" type="Label" parent="Parts/Body/Cards/Actuative/Lines/Numbers"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"QuietLabel"
+
+[node name="Steps" type="Label" parent="Parts/Body/Cards/Actuative/Lines/Numbers"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+autowrap_mode = 3
+
+[node name="EndName" type="Label" parent="Parts/Body/Cards/Actuative/Lines/Numbers"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"QuietLabel"
+text = "At the end"
+
+[node name="End" type="Label" parent="Parts/Body/Cards/Actuative/Lines/Numbers"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+autowrap_mode = 3
+
+[node name="Often" type="Label" parent="Parts/Body/Cards/Actuative/Lines"]
+layout_mode = 2
+size_flags_vertical = 2
+autowrap_mode = 3
+
+[node name="Choose" type="Button" parent="Parts/Body/Cards/Actuative/Lines" groups=["forward"]]
+layout_mode = 2
+text = "Choose this"
+
+[node name="Foot" type="Label" parent="Parts"]
+layout_mode = 2
+text = "The one you leave goes to a colleague. You will not be told which."
