@@ -421,6 +421,7 @@ UTF-8 JSON, one object with one field, `agendas`: an array of four, in the order
 | `kind` | string | `scholarly` or `actuative` |
 | `title` | string | The display name, the only place it is spelled |
 | `text` | string | What it is |
+| `rival_text` | string | What it is, written about a colleague who is working on it. Shown on a rival's card once the player knows that this is their Agenda (`play-screen.md` 7.3) |
 | `foundation` | string | What must be in place, in words. Shown with the numbers from the rules |
 | `rival_arenas` | array of strings | Arenas a rival with this Agenda uses, in order |
 | `steps` | array | One object for each step, in order: `text` before it, `success` and `failure` after it |
@@ -430,6 +431,7 @@ UTF-8 JSON, one object with one field, `agendas`: an array of four, in the order
 - **The file has no numbers.** Foundations, traits, difficulties, prices and the number of steps are in `balance.gd`, by Agenda id, because the owner tunes them there. The interface adds them beside the text.
 - A failed step shows the `failure` of the step that was tried, and the same `text` again next time.
 - Text may use tokens such as `{vendex}`, as in `wizard-and-origins.md` D3.
+- `text` speaks to the player, and is shown where the player chooses an Agenda. `rival_text` speaks about a rival, and is shown only on a rival's card, directly after `They are working on <title>.` Neither is ever shown in place of the other.
 - `rival` text names nobody. It says "they", and the interface shows the rival's name beside it. For Imperium the region is shown beside the text in the same way, for the player.
 
 ### D2. The whole file for Stage 1
@@ -444,6 +446,7 @@ Each entry is a complete example of the format. The text is new.
       "kind": "scholarly",
       "title": "Canto Magica",
       "text": "Somebody began a great working before the {citadel} had a roof, and did not write down why they stopped. Most of it is in the archive, filed under music. You mean to finish it.",
+      "rival_text": "It is a great working, begun before the {citadel} had a roof and never finished. Nobody wrote down why. They mean to finish it all the same.",
       "foundation": "No single Order has all the pages. You need friends in more Orders than your own.",
       "rival_arenas": ["indago", "ars"],
       "steps": [
@@ -482,6 +485,7 @@ Each entry is a complete example of the format. The text is new.
       "kind": "scholarly",
       "title": "Forbidden Arts",
       "text": "There are things the Council has agreed not to know. It keeps them in the lower vault, with a list, and the list is forbidden too. You would like to read it.",
+      "rival_text": "The lower vault is for what the Council has agreed not to know. They would like to know it. They have not mentioned this at the table.",
       "foundation": "You need to be a familiar face in {vendex}, the sort that nobody signs in.",
       "rival_arenas": ["vendex", "ocelots"],
       "steps": [
@@ -520,6 +524,7 @@ Each entry is a complete example of the format. The text is new.
       "kind": "actuative",
       "title": "Imperium",
       "text": "The Council advises rulers. It has never said that a councilor may not own one. Somewhere there is a country that would hardly notice the difference.",
+      "rival_text": "The Council advises rulers. It has never said that a councilor may not own one. They have noticed this, and would like a country of their own.",
       "foundation": "You need to matter somewhere, more than a guest should.",
       "rival_arenas": ["roth", "kem", "ithgar"],
       "steps": [
@@ -558,6 +563,7 @@ Each entry is a complete example of the format. The text is new.
       "kind": "actuative",
       "title": "Grand Councilor",
       "text": "There are six chairs at the table, all the same height. This was a compromise. There is an older chair in the cellar, and you have measured it.",
+      "rival_text": "The chairs at the table are all the same height, which was a compromise. There is an older one in the cellar, a little taller. They would rather sit in that.",
       "foundation": "You need a name that people lower their voices for.",
       "rival_arenas": ["aedilis", "koinon"],
       "steps": [
@@ -591,6 +597,7 @@ Each entry is a complete example of the format. The text is new.
 - It names nobody, and gives no year.
 - It gives no numbers of the rules and promises no effect that the Agenda does not have. The second vote in the last text is what every finished rival has.
 - The `rival` text does not tell how far anyone else's plan has gone.
+- The `rival_text` is one to three short sentences that can stand directly after `They are working on <title>.` It calls the rival "they", and never says "you" of someone who wants the Agenda. It is true for each of the three rivals, whatever their Order, and at any point of their plan, and does not say how far they are.
 
 ### D3. What the loader checks
 
@@ -607,12 +614,14 @@ Each entry is a complete example of the format. The text is new.
 | L7 | `steps` is as long as the number of steps in `balance.gd` |
 | L8 | Every token is an id in `names.json`, and no other brace appears |
 
+`rival_text` is checked like the other texts: it is required, a string and not empty (L2), and its tokens and braces are checked (L8).
+
 **Tests:**
 
 | | Do | Expect |
 |---|---|---|
 | D3a | Load the shipped file | No faults. Equal to D2. Kinds and arenas are those of the table of Agendas |
-| D3b | Load faulty copies with one fault each: text that is not JSON (L1); `foundation` missing (L2); `completed` without `rival` (L2); `text` renamed `txt` (L2); two `imperium` (L3); an Agenda `apotheosis` (L3); kind `secret` (L4); `imperium` and `grand_councilor` both `scholarly` (L4); `grand_councilor` left out (L3, L5); `rival_arenas` with `solei` (L6); three steps for `canto_magica` (L7); `{nowhere}` in a text (L8) | Each is refused with a message naming the fault |
+| D3b | Load faulty copies with one fault each: text that is not JSON (L1); `foundation` missing (L2); `rival_text` missing (L2); `completed` without `rival` (L2); `text` renamed `txt` (L2); two `imperium` (L3); an Agenda `apotheosis` (L3); kind `secret` (L4); `imperium` and `grand_councilor` both `scholarly` (L4); `grand_councilor` left out (L3, L5); `rival_arenas` with `solei` (L6); three steps for `canto_magica` (L7); `{nowhere}` in a text (L8) | Each is refused with a message naming the fault |
 | D3c | Load a copy with two faults | Both are reported |
 | D3d | Search `scripts/sim/` for each title and text in the file | None is found |
 | D3e | Search the text for the people under "Use with care" in the setting notes, and for "machine" and "god" | None found |

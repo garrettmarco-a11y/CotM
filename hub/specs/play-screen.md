@@ -585,7 +585,7 @@ It shows the name, people and home (`Human, of Roth`), Order, description, the l
 |---|---|
 | nothing learned | `You do not know what they want.` |
 | the kind | `What they want is Scholarly.` or `Actuative` |
-| which Agenda, also after the Evidence was used | `They are working on Canto Magica.` and its text |
+| which Agenda, also after the Evidence was used | `They are working on Canto Magica.` and its `rival_text` |
 | finished | `They have finished Canto Magica. They have 2 votes.` |
 | the game is over | `Canto Magica, 3 of 5.` or `Canto Magica, completed.` |
 
@@ -598,7 +598,7 @@ If the same Evidence leaves only one Agenda possible, the card does not say so. 
 | F1 | H | On fixture F with each Stance and each Order | Traits as in the state, with each bonus beside them and never added. Busy Apprenti shown |
 | F2 | H | `scrutiny-and-tribunals.md` V1a to V1g | No warning, `near`, `due` 1, `due` 2, `near`, none, none. With `due` the count is that of `tribunal()` |
 | F3 | H | `arenas-and-influence.md` R10a to R10d | Twelve arenas, 48 numbers, changes, leaders and benefits as reported |
-| F4 | H | For each row of the table in 7.3, and for `rivals.md` K1a to K1i | The words given. For K1i nothing about `rutilis` |
+| F4 | H | For each row of the table in 7.3, and for `rivals.md` K1a to K1i | The words given. For K1i nothing about `rutilis`. No card speaks to the player about what the rival wants: for each of the four Agendas, once known, the card has its `rival_text` and not its `text`, and no "you" or "your" from `They are working on` to the end of the `rival_text` |
 | F5 | H | `rivals.md` K4a to K4e: for each set of copies, collect every text on the whole screen, with each card opened | Equal within the set, wherever that spec says the copies are equal |
 | F6 | H | Search `scripts/ui/` and `scenes/` for `snapshot(`, `secret_log` and `rng_state` | None found |
 | F7 | H | A rival invests in seasons 1, 2 and 3; open the card in season 4 | Three lines, in that order, as logged |
@@ -876,7 +876,7 @@ Scripts without a scene, and other files:
 |---|---|---|
 | A | `scripts/ui/session.gd` | The one link to the rules: new game, commands, the picture |
 | A | `scripts/ui/pages.gd` | Which pages follow a command (4.1). Needs no scene |
-| A | `scripts/ui/library.gd` | Finds display names and texts by id, tokens replaced, through the loaders of the rules |
+| A | `scripts/ui/library.gd` | Finds display names and texts by id, tokens replaced, through the loaders of the rules. `agenda_rival_text(agenda)` gives an Agenda's `rival_text`, for the rival's card |
 | A | `scripts/ui/words.gd` | Amounts, effects and reasons in words (3.2, 3.3), and every written chance, by `Dice.percent_text` (12.1). Needs no scene |
 | A | `scripts/ui/log_lines.gd` | One log entry to one line (8). Needs no scene |
 | A | `scripts/ui/order_style.gd` | Colours and letters of the Orders (3.1) |
