@@ -5,6 +5,7 @@
       "kind": "scholarly",
       "title": "Canto Magica",
       "text": "Somebody began a great working before the {citadel} had a roof, and did not write down why they stopped. Most of it is in the archive, filed under music. You mean to finish it.",
+      "rival_text": "It is a great working, begun before the {citadel} had a roof and never finished. Nobody wrote down why. They mean to finish it all the same.",
       "foundation": "No single Order has all the pages. You need friends in more Orders than your own.",
       "rival_arenas": ["indago", "ars"],
       "steps": [
@@ -43,6 +44,7 @@
       "kind": "scholarly",
       "title": "Forbidden Arts",
       "text": "There are things the Council has agreed not to know. It keeps them in the lower vault, with a list, and the list is forbidden too. You would like to read it.",
+      "rival_text": "The lower vault is for what the Council has agreed not to know. They would like to know it. They have not mentioned this at the table.",
       "foundation": "You need to be a familiar face in {vendex}, the sort that nobody signs in.",
       "rival_arenas": ["vendex", "ocelots"],
       "steps": [
@@ -81,6 +83,7 @@
       "kind": "actuative",
       "title": "Imperium",
       "text": "The Council advises rulers. It has never said that a councilor may not own one. Somewhere there is a country that would hardly notice the difference.",
+      "rival_text": "The Council advises rulers. It has never said that a councilor may not own one. They have noticed this, and would like a country of their own.",
       "foundation": "You need to matter somewhere, more than a guest should.",
       "rival_arenas": ["roth", "kem", "ithgar"],
       "steps": [
@@ -119,6 +122,7 @@
       "kind": "actuative",
       "title": "Grand Councilor",
       "text": "There are six chairs at the table, all the same height. This was a compromise. There is an older chair in the cellar, and you have measured it.",
+      "rival_text": "The chairs at the table are all the same height, which was a compromise. There is an older one in the cellar, a little taller. They would rather sit in that.",
       "foundation": "You need a name that people lower their voices for.",
       "rival_arenas": ["aedilis", "koinon"],
       "steps": [

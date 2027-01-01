@@ -51,6 +51,29 @@ func test_d3b_l2_foundation_missing() -> String:
 	return _expect_faults(data, ["canto_magica.foundation is missing"])
 
 
+func test_d3b_l2_rival_text_missing() -> String:
+	var data := _spec_data()
+	data["agendas"][0].erase("rival_text")
+	return _expect_faults(data, ["canto_magica.rival_text is missing"])
+
+
+func test_d3b_rival_text_is_checked_like_the_other_texts() -> String:
+	var faults := {
+		"": "is empty",
+		7: "must be a string",
+		"They are in {nowhere}.": "has the unknown token {nowhere}",
+		"They are in { the vault.": "has a brace that is not part of a token",
+		"They are in } the vault.": "has a brace that is not part of a token",
+	}
+	for value: Variant in faults:
+		var data := _spec_data()
+		data["agendas"][3]["rival_text"] = value
+		var failure := _expect_faults(data, ["grand_councilor.rival_text " + faults[value]])
+		if failure != "":
+			return "'%s': %s" % [value, failure]
+	return ""
+
+
 func test_d3b_l2_completed_without_rival() -> String:
 	var data := _spec_data()
 	data["agendas"][1]["completed"].erase("rival")
@@ -223,9 +246,9 @@ func test_d3d_no_text_in_the_rules() -> String:
 		agenda.erase("kind")
 		agenda.erase("rival_arenas")
 		_collect_strings(agenda, texts)
-	# 4 titles, texts and foundations; 14 steps of 3; 4 culminations and 4 endings of 2.
-	if texts.size() != 70:
-		return "expected 70 texts, got %d" % texts.size()
+	# 4 titles, texts, rival_texts and foundations; 14 steps of 3; 4 culminations and 4 endings of 2.
+	if texts.size() != 74:
+		return "expected 74 texts, got %d" % texts.size()
 	return find_in_literals(SIM_DIR, texts)
 
 
@@ -357,6 +380,7 @@ const SPEC_D2 := r"""{
       "kind": "scholarly",
       "title": "Canto Magica",
       "text": "Somebody began a great working before the {citadel} had a roof, and did not write down why they stopped. Most of it is in the archive, filed under music. You mean to finish it.",
+      "rival_text": "It is a great working, begun before the {citadel} had a roof and never finished. Nobody wrote down why. They mean to finish it all the same.",
       "foundation": "No single Order has all the pages. You need friends in more Orders than your own.",
       "rival_arenas": ["indago", "ars"],
       "steps": [
@@ -395,6 +419,7 @@ const SPEC_D2 := r"""{
       "kind": "scholarly",
       "title": "Forbidden Arts",
       "text": "There are things the Council has agreed not to know. It keeps them in the lower vault, with a list, and the list is forbidden too. You would like to read it.",
+      "rival_text": "The lower vault is for what the Council has agreed not to know. They would like to know it. They have not mentioned this at the table.",
       "foundation": "You need to be a familiar face in {vendex}, the sort that nobody signs in.",
       "rival_arenas": ["vendex", "ocelots"],
       "steps": [
@@ -433,6 +458,7 @@ const SPEC_D2 := r"""{
       "kind": "actuative",
       "title": "Imperium",
       "text": "The Council advises rulers. It has never said that a councilor may not own one. Somewhere there is a country that would hardly notice the difference.",
+      "rival_text": "The Council advises rulers. It has never said that a councilor may not own one. They have noticed this, and would like a country of their own.",
       "foundation": "You need to matter somewhere, more than a guest should.",
       "rival_arenas": ["roth", "kem", "ithgar"],
       "steps": [
@@ -471,6 +497,7 @@ const SPEC_D2 := r"""{
       "kind": "actuative",
       "title": "Grand Councilor",
       "text": "There are six chairs at the table, all the same height. This was a compromise. There is an older chair in the cellar, and you have measured it.",
+      "rival_text": "The chairs at the table are all the same height, which was a compromise. There is an older one in the cellar, a little taller. They would rather sit in that.",
       "foundation": "You need a name that people lower their voices for.",
       "rival_arenas": ["aedilis", "koinon"],
       "steps": [

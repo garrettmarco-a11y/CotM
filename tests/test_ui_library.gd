@@ -103,6 +103,7 @@ static func every_text(library: Library, data: Dictionary) -> Dictionary:
 		var id: String = agenda["id"]
 		texts["agenda %s title" % id] = library.agenda_title(id)
 		texts["agenda %s text" % id] = library.agenda_text(id)
+		texts["agenda %s rival text" % id] = library.agenda_rival_text(id)
 		texts["agenda %s kind" % id] = library.agenda_kind(id)
 		texts["agenda %s foundation" % id] = library.agenda_foundation(id)
 		for i in agenda["steps"].size():
@@ -178,6 +179,9 @@ func test_names_and_texts() -> String:
 		["choice in its scene", library.choice_text("haggle", "urchin_alley"), "Haggle"],
 		["Censure", library.motion_title("censure"), "Censure a colleague"],
 		["Agenda", library.agenda_title("imperium"), "Imperium"],
+		["text about a rival", library.agenda_rival_text("canto_magica"),
+			"It is a great working, begun before the Citadel had a roof and never finished."
+			+ " Nobody wrote down why. They mean to finish it all the same."],
 		["foundation", library.agenda_foundation("forbidden_arts"),
 			"You need to be a familiar face in Ordo Vendex, the sort that nobody signs in."],
 		["step", library.agenda_step("forbidden_arts", 0, "text"), "Borrow the list."],
@@ -250,6 +254,7 @@ func test_an_unknown_id_gives_the_id_and_an_error() -> String:
 		"motion_text": library.motion_text,
 		"agenda_title": library.agenda_title,
 		"agenda_text": library.agenda_text,
+		"agenda_rival_text": library.agenda_rival_text,
 		"agenda_foundation": library.agenda_foundation,
 		"agenda_kind": library.agenda_kind,
 		"agenda_step": library.agenda_step.bind(0, "text"),

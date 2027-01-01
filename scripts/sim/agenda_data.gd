@@ -17,6 +17,7 @@ const AGENDA_SHAPE := {
 	"kind": "",
 	"title": "",
 	"text": "",
+	"rival_text": "",
 	"foundation": "",
 	"rival_arenas": [""],
 	"steps": [{"text": "", "success": "", "failure": ""}],
