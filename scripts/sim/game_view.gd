@@ -7,8 +7,8 @@ extends RefCounted
 ## snapshot: so something new stays hidden until it is added here.
 
 
-## All of it is a copy.
-static func read(state: GameState) -> Dictionary:
+## All of it is a copy. Without `with_log` there is no `log` and no `secret_log`.
+static func read(state: GameState, with_log: bool = true) -> Dictionary:
 	var over := state.ending != ""
 	var view := {
 		"season": state.season,
@@ -24,7 +24,7 @@ static func read(state: GameState) -> Dictionary:
 		"ending_season": state.ending_season,
 		"ending_step": state.ending_step,
 		"setup": state.setup.duplicate(true),
-		"log": state.game_log.public_entries(),
+		"log": state.game_log.public_entries() if with_log else [],
 		"wizard": _wizard(state),
 		"arenas": state.arenas.snapshot(),
 		"council": state.council.snapshot(),
@@ -35,7 +35,9 @@ static func read(state: GameState) -> Dictionary:
 		"schemer": "" if over else state.rivals.schemer(),
 		"tribunal_warning": state.scrutiny.warning(state),
 	}
-	if over:
+	if not with_log:
+		view.erase("log")
+	elif over:
 		view["secret_log"] = state.game_log.secret_entries()
 	return view
 

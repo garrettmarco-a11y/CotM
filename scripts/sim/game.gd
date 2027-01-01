@@ -5,7 +5,8 @@ extends RefCounted
 ##
 ## Each command gives {ok, reason}. One that is accepted also carries the game on to the
 ## next point where the player has to choose. Reading changes and draws nothing, and
-## gives copies.
+## gives copies. A reading with `foresee` leaves out the entries' `outcomes` and `after`
+## when it is false, and then takes far less time.
 
 ## Every command, by name.
 const COMMANDS: Array[String] = [
@@ -111,8 +112,9 @@ func setup() -> Dictionary:
 	return OriginFlow.read(_state)
 
 
-func view() -> Dictionary:
-	return GameView.read(_state)
+## Without `with_log` it has no `log` and no `secret_log`, which grow all game.
+func view(with_log: bool = true) -> Dictionary:
+	return GameView.read(_state, with_log)
 
 
 func arenas() -> Array[Dictionary]:
@@ -129,12 +131,12 @@ func tribunal() -> Dictionary:
 
 
 ## {} if no event waits.
-func event() -> Dictionary:
-	return Challenges.event(_state)
+func event(foresee: bool = true) -> Dictionary:
+	return Challenges.event(_state, foresee)
 
 
-func table() -> Array[Dictionary]:
-	return Challenges.table(_state)
+func table(foresee: bool = true) -> Array[Dictionary]:
+	return Challenges.table(_state, foresee)
 
 
 func delegate_options() -> Array[Dictionary]:
@@ -145,8 +147,8 @@ func stances() -> Array[Dictionary]:
 	return Season.stance_entries(_state)
 
 
-func actions() -> Array[Dictionary]:
-	return Actions.list(_state)
+func actions(foresee: bool = true) -> Array[Dictionary]:
+	return Actions.list(_state, foresee)
 
 
 ## How many public entries there were before the last accepted command. What it added
