@@ -291,7 +291,7 @@ These controls are in the page's foot, except choices that are cards in the body
 | C2 | H | A vote, after which an opportunity is drawn | `council_result`, `opportunity`, `delegate` |
 | C3 | H | Choose a Stance in season 2, with no rival doing anything that shows | `rivals`, `income`, then `council` or `tribunal` |
 | C4 | H | End the actions in season 8 | `rivals`, `ending`. No `stance` |
-| C5 | H | Play 20 games, seeds 1 to 20, only by clicking enabled buttons in sight, chosen by a generator of the test's own. Where a page has buttons outside the group `forward`, one in `forward` is taken one time in three | At every moment at least one button in `forward` is in sight and enabled. Every game reaches `ending`. No error |
+| C5 | H | Play 20 games, seeds 1 to 20, each in a new main scene, only by clicking enabled buttons in sight, chosen by a generator of the test's own. Never click **Quit**, **Start over** in the top bar or on `ending`, or the two buttons of the top bar's question, **Start over** and **Go on playing**. Where buttons outside the group `forward` are left to choose from, one in `forward` is taken one time in three. Each game stops when `ending` is reached, with nothing clicked there | At every moment at least one button in `forward` is in sight and enabled. Every game reaches `ending`. No error |
 | C6 | H | In C5, count the pages seen | Every page in 4.3 except `fault`, `tribunal`, `tribunal_result` and `action_result` was seen. D5, E6 and J2 cover those |
 
 ## 5. Before the seasons
@@ -486,7 +486,7 @@ If it fails           -1 Prestige
 
 | Line | Contents |
 |---|---|
-| Chance | For the number of boosts now chosen, written by the rules' own function. Also on the button |
+| Chance | For the number of boosts now chosen, written by the rules' own function, `Dice.percent_text`, which the panel reaches through `words.gd` (12.1). Also on the button |
 | Dice | The trait and each modifier on its own, by name: `Magery 3`, `Ordo Indago +1`, `Studious +1`, `the Koinon +1`, `at least one die +1`. Then the boosts. Then the sum |
 | Difficulty | `Needs 2 successes. Each 4, 5 or 6 is one`. Opposed: `Against Casimir's 4 dice. Reach their successes; a tie is yours` |
 | Boosts | One button for each number from 0 to what is available, with the chosen one framed. What they cost: `spends 2 Allies`; for Apprenti `keeps 1 Apprenti busy until next season`. If none is available, the reason |
@@ -672,6 +672,8 @@ If less happened than was due: `Æther 9 to 10 (+1 of +3): Gather Æther or Reso
 | `agenda_finished` | `Ilvaren has finished what they were doing. It was Canto Magica. They have a second vote.` |
 | `ending` | `The game ends: Still at the table.` with the ending's title |
 
+The chance in a `roll` line is written by `words.gd`, as on the roll panel (12.1). `log_lines.gd` does not call `Dice`.
+
 The secret log is not shown, not even after the game. An unknown `kind`, `what` or `why` is shown as its id and an error is reported.
 
 ### 8.3 Checks
@@ -828,6 +830,7 @@ A letter the player types that the font lacks is allowed, and is shown however t
 
 - The screen calls the rules in `scripts/sim/` and implements none. It never works out a chance, count, limit, lead, reason, secret or next step. What it may do itself: put ids and numbers into words, pick the entry for the boosts chosen, and choose the page (4.1).
 - **Only `scripts/ui/session.gd` touches the game.** It makes the generator and the game, sends commands, and gathers everything that may be read into one dictionary, the **picture**.
+- **Only `scripts/ui/words.gd` writes a chance.** For that it may call `Dice.percent_text`, which turns a chance the rules have given into text, and nothing else of `Dice`. Every page, every panel and `log_lines.gd` gets each written chance, that of a Backlash included, from `words.gd`.
 - **Every page and panel has the same two things:** a function `present(picture)`, which shows it, and a signal `command(id, args)`, which asks for something. They know neither the game nor each other. So each can be built and tested alone with a hand-made picture.
 - `present` may be called again at any time, and then shows only the new picture.
 - The main scene has all pages from the start, as empty scenes. Later orders fill their own and never change the main scene.
@@ -874,7 +877,7 @@ Scripts without a scene, and other files:
 | A | `scripts/ui/session.gd` | The one link to the rules: new game, commands, the picture |
 | A | `scripts/ui/pages.gd` | Which pages follow a command (4.1). Needs no scene |
 | A | `scripts/ui/library.gd` | Finds display names and texts by id, tokens replaced, through the loaders of the rules |
-| A | `scripts/ui/words.gd` | Amounts, effects and reasons in words (3.2, 3.3). Needs no scene |
+| A | `scripts/ui/words.gd` | Amounts, effects and reasons in words (3.2, 3.3), and every written chance, by `Dice.percent_text` (12.1). Needs no scene |
 | A | `scripts/ui/log_lines.gd` | One log entry to one line (8). Needs no scene |
 | A | `scripts/ui/order_style.gd` | Colours and letters of the Orders (3.1) |
 | A | `scripts/ui/ending_data.gd`, `assets/data/endings.json` | The ending texts and their checks (9) |
@@ -930,7 +933,7 @@ The runner calls tests from `_initialize`. At that moment a scene added to the r
 
 | | By | Do | Expect |
 |---|---|---|---|
-| M1 | H | Search `scripts/ui/` except `session.gd` for names of classes in `scripts/sim/`, other than the one with the balance numbers and, in `library.gd`, the loaders, and for `RandomNumberGenerator` | None found |
+| M1 | H | Search `scripts/ui/` except `session.gd` for names of classes in `scripts/sim/`, other than the one with the balance numbers, in `library.gd` the loaders, and in `words.gd` `Dice` where it calls `Dice.percent_text`, and for `RandomNumberGenerator` | None found |
 | M2 | H | Search `scripts/sim/` for `scripts/ui` and `scenes/` | None found |
 | M3 | H | Load every scene in 12.2 alone and call `present` with a picture for its page, twice | No error, and the same texts both times |
 | M4 | H | Compare the files under `scenes/` with the table, once all orders are done | The same |
