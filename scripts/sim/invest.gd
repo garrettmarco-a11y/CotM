@@ -13,11 +13,14 @@ const TRAIT := "charisma"
 
 
 ## One entry for each arena and amount, in the order of the arenas and then by amount.
-static func entries(state: GameState) -> Array[Dictionary]:
+## `after` and `outcomes` are left out without `foresee`.
+static func entries(state: GameState, foresee: bool = true) -> Array[Dictionary]:
 	var list: Array[Dictionary] = []
+	var contest := _contest(state)
 	for arena in Balance.ARENAS:
+		var rival := contested_by(state, arena)
 		for amount in range(1, Balance.INVEST_MAX + 1):
-			list.append(_entry(state, arena, amount))
+			list.append(_entry(state, arena, amount, rival, contest, foresee))
 	return list
 
 
@@ -29,7 +32,7 @@ static func act(state: GameState, id: String, choice: String, boosts: int) -> Di
 		return Answers.refuse(reason)
 	var preview := {}
 	if contested_by(state, chosen["arena"]) != "":
-		preview = _preview(state, chosen["arena"], chosen["amount"])
+		preview = _preview(_contest(state), chosen["amount"])
 	if not Rolls.boosts_ok(preview, boosts):
 		return Answers.refuse("bad_boosts")
 	var result := {} if preview.is_empty() else Rolls.roll(state, preview, boosts)
@@ -74,20 +77,23 @@ static func contested_by(state: GameState, arena: String) -> String:
 	return rival if state.arenas.of(rival, arena) >= needed else ""
 
 
-static func _entry(state: GameState, arena: String, amount: int) -> Dictionary:
-	var choice := _choice(arena, amount)
-	var entry := Answers.entry(ID, choice, _reason(state, _chosen(choice)))
-	var rival := contested_by(state, arena)
-	var success := _outcome(state, arena, amount, rival, true)
+## `rival` is who contests it, and `contest` is what _contest() gives.
+static func _entry(state: GameState, arena: String, amount: int, rival: String,
+		contest: Dictionary, foresee: bool) -> Dictionary:
+	var reason := _reason(state, {"arena": arena, "amount": amount})
+	var entry := Answers.entry(ID, _choice(arena, amount), reason)
 	entry["contested_by"] = rival
-	entry["outcomes"] = {"success": success}
+	if foresee:
+		entry["outcomes"] = {"success": _outcome(state, arena, amount, rival, true)}
+		if rival != "":
+			entry["outcomes"]["failure"] = _outcome(state, arena, amount, rival, false)
 	if rival != "":
-		entry["outcomes"]["failure"] = _outcome(state, arena, amount, rival, false)
-		entry["preview"] = _preview(state, arena, amount)
-	else:
-		entry["gives"] = {"invest": amount}
+		entry["preview"] = _preview(contest, amount)
+		return entry
+	entry["gives"] = {"invest": amount}
+	if foresee:
 		entry["after"] = {
-			"invest": success["arena_after"],
+			"invest": entry["outcomes"]["success"]["arena_after"],
 			"influence": GameState.hold("influence", "", state.influence - amount),
 		}
 	return entry
@@ -108,16 +114,25 @@ static func _reason(state: GameState, chosen: Dictionary) -> String:
 	return ""
 
 
-## The contest. The amounts in it are those before limits. {} while there is no wizard
-## to roll, when the list can be read but nothing can be done.
-static func _preview(state: GameState, arena: String, amount: int) -> Dictionary:
+## The roll of a contest. It is the same in every arena and for every amount, as the
+## unused Influence that is paid boosts nothing, so a list works it out only once. {}
+## while there is no wizard to roll, when the list can be read but nothing can be done.
+static func _contest(state: GameState) -> Dictionary:
 	if state.wizard == null:
 		return {}
-	return Rolls.preview(state, TRAIT, {"opponent": {"base": Balance.RIVAL_DICE}}, {
-		"price": {"influence": amount},
-		"on_success": {"invest": _due(amount, true), "regard": Balance.CONTEST_REGARD},
-		"on_failure": {"invest": _due(amount, false), "regard": Balance.CONTEST_REGARD},
-	})
+	return Rolls.preview(state, TRAIT, {"opponent": {"base": Balance.RIVAL_DICE}})
+
+
+## The contest for one amount, from what _contest() gives. The amounts in it are those
+## before limits.
+static func _preview(contest: Dictionary, amount: int) -> Dictionary:
+	var preview := contest.duplicate(true)
+	if preview.is_empty():
+		return preview
+	preview["price"] = {"influence": amount}
+	preview["on_success"] = {"invest": _due(amount, true), "regard": Balance.CONTEST_REGARD}
+	preview["on_failure"] = {"invest": _due(amount, false), "regard": Balance.CONTEST_REGARD}
+	return preview
 
 
 ## R9. What an investment would leave, within the limits. `rival` is who contests it.
@@ -151,7 +166,8 @@ static func _choice(arena: String, amount: int) -> String:
 
 ## {arena, amount} of a choice, or {} if it is not one of those in the list.
 static func _chosen(choice: String) -> Dictionary:
-	for arena in Balance.ARENAS:
+	var arena := choice.get_slice(":", 0)
+	if arena in Balance.ARENAS:
 		for amount in range(1, Balance.INVEST_MAX + 1):
 			if choice == _choice(arena, amount):
 				return {"arena": arena, "amount": amount}

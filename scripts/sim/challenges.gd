@@ -59,9 +59,10 @@ static func decline(state: GameState) -> Dictionary:
 
 
 ## The entries of every opportunity on the table, or one that says there is none.
-static func entries(state: GameState) -> Array[Dictionary]:
+## `after` and `outcomes` are left out without `foresee`.
+static func entries(state: GameState, foresee: bool = true) -> Array[Dictionary]:
 	var list: Array[Dictionary] = []
-	for opportunity in table(state):
+	for opportunity in table(state, foresee):
 		list.append_array(opportunity["entries"])
 	if list.is_empty():
 		list.append(_bare_entry(TAKE, _take_reason(state, "", {})))
@@ -121,20 +122,21 @@ static func end_season(state: GameState) -> void:
 	state.challenges.table = kept
 
 
-## H10. The event that waits, with its entries, or {}.
-static func event(state: GameState) -> Dictionary:
+## H10. The event that waits, with its entries, or {}. `foresee` is as in entries().
+static func event(state: GameState, foresee: bool = true) -> Dictionary:
 	if state.challenges.event == "":
 		return {}
-	var shown := _shown(state, state.challenges.event, 0)
+	var shown := _shown(state, state.challenges.event, 0, foresee)
 	shown["entries"].append(_bare_entry(DECLINE, _event_reason(state, true, 0)))
 	return shown
 
 
-## H10. The opportunities, with their entries, in the order of arrival.
-static func table(state: GameState) -> Array[Dictionary]:
+## H10. The opportunities, with their entries, in the order of arrival. `foresee` is as
+## in entries().
+static func table(state: GameState, foresee: bool = true) -> Array[Dictionary]:
 	var list: Array[Dictionary] = []
 	for item in state.challenges.table:
-		list.append(_shown(state, item["id"], item["seasons_left"]))
+		list.append(_shown(state, item["id"], item["seasons_left"], foresee))
 	return list
 
 
@@ -185,11 +187,11 @@ static func _price_reason(state: GameState, chosen: Dictionary) -> String:
 
 # --- What is shown ---
 
-static func _shown(state: GameState, id: String, seasons_left: int) -> Dictionary:
+static func _shown(state: GameState, id: String, seasons_left: int, foresee: bool) -> Dictionary:
 	var challenge := _find(state, id)
 	var list: Array[Dictionary] = []
 	for approach: int in challenge["approaches"].size():
-		list.append(_entry(state, challenge, approach))
+		list.append(_entry(state, challenge, approach, foresee))
 	return {
 		"id": id,
 		"kind": challenge["kind"],
@@ -201,7 +203,8 @@ static func _shown(state: GameState, id: String, seasons_left: int) -> Dictionar
 	}
 
 
-static func _entry(state: GameState, challenge: Dictionary, approach: int) -> Dictionary:
+static func _entry(state: GameState, challenge: Dictionary, approach: int,
+		foresee: bool) -> Dictionary:
 	var choice := _choice(challenge, approach)
 	var chosen := {"challenge": challenge, "approach": approach}
 	var entry: Dictionary
@@ -216,12 +219,15 @@ static func _entry(state: GameState, challenge: Dictionary, approach: int) -> Di
 
 	var preview := _preview(state, challenge, approach)
 	if preview.is_empty():
-		var changes := _foresee(state, challenge, option["success"], price)
 		entry["gives"] = option["success"].duplicate()
-		entry["after"] = _after(state, price, option["success"], changes)
-		entry["outcomes"] = [{"success": changes}]
+		if foresee:
+			var changes := _foresee(state, challenge, option["success"], price)
+			entry["after"] = _after(state, price, option["success"], changes)
+			entry["outcomes"] = [{"success": changes}]
 		return entry
 	entry["preview"] = preview
+	if not foresee:
+		return entry
 	var outcomes: Array[Dictionary] = []
 	for boosts: int in preview["boosts_available"] + 1:
 		var paid := price.duplicate()

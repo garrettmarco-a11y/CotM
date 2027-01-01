@@ -6,14 +6,15 @@ extends RefCounted
 const STEP := "actions"
 
 
-## The entries of every action, in the order of A1.
-static func list(state: GameState) -> Array[Dictionary]:
+## The entries of every action, in the order of A1. Without `foresee` they have no
+## `outcomes` and no `after`, which takes far less time.
+static func list(state: GameState, foresee: bool = true) -> Array[Dictionary]:
 	var all: Array[Dictionary] = []
-	all.append_array(Invest.entries(state))
-	all.append_array(Challenges.entries(state))
-	all.append_array(Agenda.entries(state))
-	all.append_array(RivalActions.entries(state))
-	all.append_array(GeneralActions.entries(state))
+	all.append_array(Invest.entries(state, foresee))
+	all.append_array(Challenges.entries(state, foresee))
+	all.append_array(Agenda.entries(state, foresee))
+	all.append_array(RivalActions.entries(state, foresee))
+	all.append_array(GeneralActions.entries(state, foresee))
 	return all
 
 

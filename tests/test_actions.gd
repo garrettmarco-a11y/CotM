@@ -43,6 +43,31 @@ func test_a1d_nine_actions_in_order() -> String:
 	return _compare([["actions", ids, ACTIONS]])
 
 
+## Reading with `foresee` false leaves out two fields of each entry and changes nothing else.
+func test_without_what_is_foreseen() -> String:
+	var rows := []
+	for changes: Dictionary in [
+		{}, {"step": "stance"}, {"table": ["legions_unpaid", "koinon_price"]},
+		{"agenda": "canto_magica", "foundation": true}, {"agenda": "forbidden_arts"},
+		{"agenda": "imperium", "foundation": true, "steps": 4, "influence": 1},
+		{"agenda": "grand_councilor", "steps": 2, "scrutiny": 0},
+	]:
+		var game := GameFixtures.game("N", changes)
+		var before := game.snapshot()
+		rows.append(["actions %s" % changes, game.actions(false), _not_foreseen(game.actions())])
+		for with_all in game.table():
+			with_all["entries"] = _not_foreseen(with_all["entries"])
+			rows.append(["table %s" % changes, with_all in game.table(false), true])
+		rows.append(["as many", game.table(false).size(), game.table().size()])
+		rows.append(["state", game.snapshot(), before])
+	for id: String in ["sealed_granary", "child_from_lothren"]:
+		var game := GameFixtures.game("N", {"step": "diplomacy", "event": id})
+		var event := game.event()
+		event["entries"] = _not_foreseen(event["entries"])
+		rows.append(["event " + id, game.event(false), event])
+	return _compare(rows)
+
+
 func test_a2a_a2e_a2f_one_reason_for_all() -> String:
 	var over := GameFixtures.game("F", {"step": "actions"})
 	over._state.finish("time_up_seated")
@@ -127,6 +152,13 @@ func test_rivals_v1b_v1c_four_dice_for_everything() -> String:
 
 
 # --- Helpers ---
+
+func _not_foreseen(entries: Array) -> Array:
+	for entry: Dictionary in entries:
+		entry.erase("outcomes")
+		entry.erase("after")
+	return entries
+
 
 func _entry(game: Game, id: String) -> Dictionary:
 	return game.actions().filter(func(entry: Dictionary) -> bool: return entry["id"] == id)[0]

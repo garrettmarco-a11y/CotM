@@ -15,8 +15,9 @@ const CHOICES := {
 
 ## One entry for each action and choice: with `preview` for a roll, otherwise with
 ## `gives` and `after`, and always with `outcomes` in the form of H10 in
-## hub/specs/challenges.md. Before there is a wizard, all of these are empty.
-static func entries(state: GameState) -> Array[Dictionary]:
+## hub/specs/challenges.md. Before there is a wizard, all of these are empty. `after`
+## and `outcomes` are left out without `foresee`.
+static func entries(state: GameState, foresee: bool = true) -> Array[Dictionary]:
 	var list: Array[Dictionary] = []
 	for id: String in CHOICES:
 		for choice: String in CHOICES[id]:
@@ -24,12 +25,14 @@ static func entries(state: GameState) -> Array[Dictionary]:
 			var ready := state.wizard != null
 			if _trait_of(id, choice) != "":
 				entry["preview"] = _preview(state, id, choice) if ready else {}
-				entry["outcomes"] = roll_outcomes(state, entry["preview"])
+				if foresee:
+					entry["outcomes"] = roll_outcomes(state, entry["preview"])
 			else:
 				entry["gives"] = _gives(state, id, choice) if ready else {}
-				var changes := Effects.foresee(state, Effects.steps(entry["gives"]))
-				entry["after"] = _after(changes)
-				entry["outcomes"] = [{"success": changes}] if ready else []
+				if foresee:
+					var changes := Effects.foresee(state, Effects.steps(entry["gives"]))
+					entry["after"] = _after(changes)
+					entry["outcomes"] = [{"success": changes}] if ready else []
 			list.append(entry)
 	return list
 

@@ -26,23 +26,28 @@ const DELEGATE := "delegate"
 const ACTIONS := "actions"
 const STANCE := "stance"
 
+## The decisions at which a player may ask who has what in the arenas, or how the
+## Orders stand.
+const ABOUT_ARENAS: Array[String] = [COUNCIL, EVENT, ACTIONS]
+
 
 ## {} when the game is over, as nothing is left to decide. Otherwise:
-## - always `decision`, `view`, `arenas` and `tribunal`. The last has how each Order
-##   stands to the player; it is {} before the player has an Order;
+## - always `decision` and `view`, which is without the log;
+## - `arenas` and `tribunal` at the steps in ABOUT_ARENAS. The last has how each Order
+##   stands to the player;
 ## - what can be chosen at this decision, in the form in which Game gives it: `setup`,
 ##   `meeting`, `event`, `delegate`, `actions` with `table`, or `stances`. The offer of
-##   Agendas is in `view`.
+##   Agendas is in `view`. No entry has `outcomes` or `after`.
+## What is left out is public, but no player uses it, and reading it took most of the
+## time of a game.
 static func of(game: Game) -> Dictionary:
-	var view := game.view()
+	var view := game.view(false)
 	if view["ending"] != "":
 		return {}
-	var seen := {
-		"decision": view["step"],
-		"view": view,
-		"arenas": game.arenas(),
-		"tribunal": game.tribunal(),
-	}
+	var seen := {"decision": view["step"], "view": view}
+	if view["step"] in ABOUT_ARENAS:
+		seen["arenas"] = game.arenas()
+		seen["tribunal"] = game.tribunal()
 	match view["step"]:
 		"setup":
 			seen["setup"] = game.setup()
@@ -53,12 +58,12 @@ static func of(game: Game) -> Dictionary:
 			if seen["tribunal"]["sitting"]:
 				seen["decision"] = TRIBUNAL
 		EVENT:
-			seen["event"] = game.event()
+			seen["event"] = game.event(false)
 		DELEGATE:
 			seen["delegate"] = game.delegate_options()
 		ACTIONS:
-			seen["actions"] = game.actions()
-			seen["table"] = game.table()
+			seen["actions"] = game.actions(false)
+			seen["table"] = game.table(false)
 		STANCE:
 			seen["stances"] = game.stances()
 	return seen

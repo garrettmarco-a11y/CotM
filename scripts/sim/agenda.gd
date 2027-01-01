@@ -59,7 +59,8 @@ static func choose(state: GameState, id: String) -> Dictionary:
 ## One entry for each choice, each with `foundation` and `outcomes`. A roll has
 ## `preview`; the vote has `vote`, `on_success` and `on_failure` instead. Before an
 ## Agenda is chosen there is one entry, with both `preview` and `outcomes` empty.
-static func entries(state: GameState) -> Array[Dictionary]:
+## `outcomes` is left out without `foresee`.
+static func entries(state: GameState, foresee: bool = true) -> Array[Dictionary]:
 	var list: Array[Dictionary] = []
 	for choice in _choices(state):
 		var entry := Answers.entry(ACTION, choice, _reason(state, ACTION, choice))
@@ -70,7 +71,8 @@ static func entries(state: GameState) -> Array[Dictionary]:
 			entry["on_failure"] = _on_failure(state)
 		else:
 			entry["preview"] = _preview(state, choice)
-		entry["outcomes"] = _outcomes(state, entry.get("preview", {}))
+		if foresee:
+			entry["outcomes"] = _outcomes(state, entry.get("preview", {}))
 		list.append(entry)
 	return list
 
