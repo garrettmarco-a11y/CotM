@@ -1,7 +1,8 @@
 class_name ScenePage
 extends PanelContainer
-## One scene of an origin: its title and text with the choices, and after a choice
-## its closing text with Continue. Section 5.1 of hub/specs/play-screen.md.
+## One scene of an origin: its picture if there is one, its title and text with the
+## choices, and after a choice its closing text with Continue. Section 5.1 of
+## hub/specs/play-screen.md.
 
 signal command(id: String, args: Array)
 
@@ -23,6 +24,7 @@ func present(picture: Dictionary) -> void:
 	var setup: Dictionary = picture["setup"]
 	var scene: String = setup["scene"]
 	var closing: bool = setup["step"] == AFTER
+	$Parts/Picture.show_story("origins", scene)
 	$Parts/Title.text = library.scene_title(scene)
 	var paragraphs := library.scene_text(scene)
 	if closing:

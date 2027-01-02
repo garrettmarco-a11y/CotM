@@ -21,7 +21,8 @@ func _ready() -> void:
 func present(picture: Dictionary) -> void:
 	var library: Library = picture["library"]
 	var arrived := _arrived(picture)
-	$Parts/Title.text = library.challenge_title(arrived["id"])
+	$Parts/Body/Lines/Picture.show_story("challenges", arrived["id"])
+	$Parts/Body/Lines/Title.text = library.challenge_title(arrived["id"])
 	EventPage.describe($Parts/Body/Lines/About, library, arrived)
 	$Parts/Body/Lines/Approaches.present({
 		"library": library,

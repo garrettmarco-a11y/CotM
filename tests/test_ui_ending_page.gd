@@ -58,7 +58,7 @@ func test_h3_each_ending() -> String:
 	for row: Array in rows:
 		var state := Fixtures.state("V", row[1])
 		var page := await _open(_over(state, row[0], "kem"))
-		var title: String = page.get_node("Parts/Title").text
+		var title: String = page.get_node("Parts/Body/Lines/Title").text
 		var text := _line(page, "Text")
 		var you := _line(page, "You")
 		var completed: bool = page.get_node("Parts/Body/Lines/Completed").visible
