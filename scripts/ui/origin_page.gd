@@ -8,7 +8,6 @@ signal command(id: String, args: Array)
 const TITLE := "Choose your origin"
 const CHOOSE := "Choose"
 const BACK := "Back"
-const NAME_SIZE := 20
 
 @export var card_style: StyleBox
 
@@ -42,7 +41,7 @@ func _card(library: Library, origin: String, typed: String) -> Control:
 	parts.add_theme_constant_override("separation", 12)
 	card.add_child(parts)
 	var title := _text(library.origin_name(origin))
-	title.add_theme_font_size_override("font_size", NAME_SIZE)
+	title.theme_type_variation = &"HeadingLabel"
 	parts.add_child(title)
 	var summary := _text(library.origin_summary(origin))
 	summary.size_flags_vertical = SIZE_EXPAND_FILL
