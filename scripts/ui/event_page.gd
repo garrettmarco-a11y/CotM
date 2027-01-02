@@ -43,10 +43,16 @@ func present(picture: Dictionary) -> void:
 		_show_result(library, picture)
 	else:
 		var event: Dictionary = picture["event"]
-		$Parts/Title.text = library.challenge_title(event["id"])
+		_head(library, event["id"])
 		describe($Parts/Body/Lines/About, library, event)
 		_approaches.present({"library": library, "approaches": approaches(library, event)})
 	_body.scroll_vertical = 0
+
+
+## The picture and the title, which the result has in common with its event.
+func _head(library: Library, challenge: String) -> void:
+	$Parts/Body/Lines/Picture.show_story("challenges", challenge)
+	$Parts/Body/Lines/Title.text = library.challenge_title(challenge)
 
 
 func _show_result(library: Library, picture: Dictionary) -> void:
@@ -58,7 +64,7 @@ func _show_result(library: Library, picture: Dictionary) -> void:
 		var entry: Dictionary = picture["page_entries"][i]
 		# What it would say is in the titles, the count and the story.
 		if entry["kind"] == "challenge_done":
-			$Parts/Title.text = library.challenge_title(entry["challenge"])
+			_head(library, entry["challenge"])
 			title = library.approach_label(entry["challenge"], entry["approach"])
 			text = library.approach_result(entry["challenge"], entry["approach"], entry["success"])
 		else:
