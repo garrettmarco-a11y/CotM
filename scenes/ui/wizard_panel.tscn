@@ -17,7 +17,7 @@ draw_focus_border = true
 [node name="Parts" type="VBoxContainer" parent="Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 6
+theme_override_constants/separation = 5
 
 [node name="NameText" type="Label" parent="Scroll/Parts"]
 layout_mode = 2
@@ -91,7 +91,7 @@ autowrap_mode = 3
 [node name="Backgrounds" type="GridContainer" parent="Scroll/Parts"]
 layout_mode = 2
 columns = 2
-theme_override_constants/h_separation = 12
+theme_override_constants/h_separation = 6
 theme_override_constants/v_separation = 0
 
 [node name="aether" type="Label" parent="Scroll/Parts/Backgrounds"]
@@ -105,6 +105,8 @@ theme_type_variation = &"SideLabel"
 [node name="apprenti" type="Label" parent="Scroll/Parts/Backgrounds"]
 layout_mode = 2
 theme_type_variation = &"SideLabel"
+size_flags_horizontal = 3
+autowrap_mode = 3
 
 [node name="prestige" type="Label" parent="Scroll/Parts/Backgrounds"]
 layout_mode = 2

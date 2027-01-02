@@ -3,6 +3,7 @@ extends PanelContainer
 ## The panel on the left: the wizard as the rules have them now. Section 7.1 of
 ## hub/specs/play-screen.md. Also the one place that makes the warning about Scrutiny
 ## (V1 in hub/specs/scrutiny-and-tribunals.md), which the Stance page shows too.
+## The icons of the numbers: section 3 of hub/specs/art-on-screen.md.
 
 ## Every page and panel has it. This one has nothing to ask for.
 @warning_ignore("unused_signal")
@@ -42,6 +43,7 @@ func _ready() -> void:
 	# The badges in the warning can have the focus.
 	_scroll.follow_focus = true
 	_update_focus()
+	_put_icons()
 
 
 func present(picture: Dictionary) -> void:
@@ -60,6 +62,7 @@ func present(picture: Dictionary) -> void:
 	show_warning($Scroll/Parts/Watched/Warning, picture,
 			get_theme_font_size("font_size", "SideLabel"))
 	_show_agenda(library, view)
+	_put_icons()
 
 
 # --- the warning, for both scenes ---
@@ -183,6 +186,12 @@ static func _label(text: String, font_size: int) -> Label:
 
 
 # --- the parts ---
+
+func _put_icons() -> void:
+	for label: Label in $Scroll/Parts/Backgrounds.get_children():
+		NumberIcon.put(label, str(label.name))
+	NumberIcon.put($Scroll/Parts/Watched/ScrutinyText, "scrutiny")
+
 
 func _show_wizard(library: Library, wizard: Dictionary) -> void:
 	$Scroll/Parts/NameText.text = wizard["name"]
