@@ -67,6 +67,7 @@ theme_override_constants/separation = 8
 
 [node name="Badge" parent="Parts/Body/Lines/Colleagues/First/Head" instance=ExtResource("2")]
 layout_mode = 2
+emblem_size = 20
 
 [node name="Name" type="Label" parent="Parts/Body/Lines/Colleagues/First/Head"]
 layout_mode = 2
@@ -92,6 +93,7 @@ theme_override_constants/separation = 8
 
 [node name="Badge" parent="Parts/Body/Lines/Colleagues/Second/Head" instance=ExtResource("2")]
 layout_mode = 2
+emblem_size = 20
 
 [node name="Name" type="Label" parent="Parts/Body/Lines/Colleagues/Second/Head"]
 layout_mode = 2
@@ -117,6 +119,7 @@ theme_override_constants/separation = 8
 
 [node name="Badge" parent="Parts/Body/Lines/Colleagues/Third/Head" instance=ExtResource("2")]
 layout_mode = 2
+emblem_size = 20
 
 [node name="Name" type="Label" parent="Parts/Body/Lines/Colleagues/Third/Head"]
 layout_mode = 2

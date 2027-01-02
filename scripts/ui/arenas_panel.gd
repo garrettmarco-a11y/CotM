@@ -33,7 +33,7 @@ const VOTES_WITH_YOU := "Votes with you"
 ## Reads `arenas`, and `meeting` or `tribunal` for the part each Order has.
 func present(picture: Dictionary) -> void:
 	var roles := _roles(picture)
-	_fill_heading(roles)
+	_fill_heading(picture["library"], roles)
 	var rows: Container = $Parts/Rows
 	for row in rows.get_children():
 		rows.remove_child(row)
@@ -59,7 +59,7 @@ static func _roles(picture: Dictionary) -> Dictionary:
 	return roles
 
 
-func _fill_heading(roles: Dictionary) -> void:
+func _fill_heading(library: Library, roles: Dictionary) -> void:
 	var heading: Container = $Parts/Heading
 	for column in heading.get_children():
 		heading.remove_child(column)
@@ -74,7 +74,9 @@ func _fill_heading(roles: Dictionary) -> void:
 		var column := HBoxContainer.new()
 		column.custom_minimum_size.x = COLUMN_WIDTH
 		if order != null:
-			column.add_child(_badge(order))
+			var badge := _badge(order)
+			badge.say_name(library.name_of(order), badge)
+			column.add_child(badge)
 		heading.add_child(column)
 
 

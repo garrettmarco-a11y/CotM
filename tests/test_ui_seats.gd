@@ -111,6 +111,8 @@ func test_only_rivals_can_be_clicked_and_each_sends_once() -> String:
 func test_tab_reaches_each_rival_and_enter_sends_once() -> String:
 	var strip := await _open(_picture(Fixtures.state("G")))
 	for rival in Balance.RIVALS:
+		# Once for the badge of the seat before it, and once for the rival.
+		await _press(KEY_TAB)
 		await _press(KEY_TAB)
 		await _press(KEY_ENTER)
 	# Shown again, the same seat keeps the focus.

@@ -19,6 +19,8 @@ const FORWARD := "forward"
 func present(picture: Dictionary) -> void:
 	WizardPanel.show_warning($Parts/Body/Content/Warning, picture,
 			get_theme_font_size("font_size", "Label"))
+	for badge: Control in $Parts/Body/Content/Warning.find_children("*", "OrderBadge", true, false):
+		badge.focus_entered.connect(_bring_top_into_sight.bind(badge))
 	WizardPanel.clear(_cards)
 	# An entry's choice is a Stance, or "<stance>:<gift>". One card has all of a Stance.
 	var by_stance := {}
@@ -99,6 +101,12 @@ func _button(library: Library, stance: String, entry: Dictionary, card: Control)
 	button.pressed.connect(func() -> void: command.emit(CHOOSE_STANCE, [stance, gift]))
 	button.focus_entered.connect(_bring_into_sight.bind(card))
 	return button
+
+
+## The warning stands at the top.
+func _bring_top_into_sight(badge: Control) -> void:
+	_body.scroll_vertical = 0
+	_body.ensure_control_visible(badge)
 
 
 ## With the first card comes what stands above it, so that the warning can be read

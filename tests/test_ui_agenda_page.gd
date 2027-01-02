@@ -220,10 +220,17 @@ static func outside(page: Control, size: Vector2) -> String:
 	return ""
 
 
-## Moves the focus with Tab once for each button, and names an enabled one it missed.
+## The badges in sight that can have the focus.
+static func badges(page: Node) -> Array:
+	return in_sight(page).filter(func(control: Control) -> bool:
+			return control is OrderBadge and control.focus_mode == Control.FOCUS_ALL)
+
+
+## Moves the focus with Tab once for each button and each badge that says its name, and
+## names an enabled button it missed.
 static func unreached(page: Node) -> String:
 	var left := buttons(page).filter(func(button: Button) -> bool: return not button.disabled)
-	for i in buttons(page).size():
+	for i in buttons(page).size() + badges(page).size():
 		for pressed: bool in [true, false]:
 			var event := InputEventKey.new()
 			event.keycode = KEY_TAB

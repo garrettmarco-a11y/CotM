@@ -31,7 +31,10 @@ func present(picture: Dictionary) -> void:
 		seat.visible = roles.has(order)
 		if not seat.visible:
 			continue
-		seat.get_node("Lines/Parts/First/Badge").show_order(order)
+		var badge: OrderBadge = seat.get_node("Lines/Parts/First/Badge")
+		badge.show_order(order)
+		var button := seat.get_node("Plate") as Button
+		badge.say_name(picture["library"].name_of(order), badge if button == null else button)
 		var title := NO_LEADER
 		var note := ""
 		var votes := ""

@@ -7,8 +7,9 @@ extends PanelContainer
 signal command(id: String, args: Array)
 
 const BadgeScene := preload("res://scenes/ui/order_badge.tscn")
-## Wider than any two letters, so that the names begin at one place.
-const BADGE_WIDTH := 34
+const EMBLEM_SIZE := 32
+## Wider than the emblem and than any two letters, so that the names begin at one place.
+const BADGE_WIDTH := 36
 const TITLE := "Choose your Order"
 const CHOOSE := "Choose"
 const GATHERING := "Gathering %s gives %d more"
@@ -36,6 +37,7 @@ func _card(library: Library, order: String) -> Control:
 	parts.add_theme_constant_override("separation", 12)
 	card.add_child(parts)
 	var badge: OrderBadge = BadgeScene.instantiate()
+	badge.emblem_size = EMBLEM_SIZE
 	badge.show_order(order)
 	badge.custom_minimum_size.x = BADGE_WIDTH
 	parts.add_child(badge)
