@@ -1,7 +1,8 @@
 class_name TopBar
 extends Panel
 ## The top bar: season, steps, the numbers of now, and Start over with its
-## question. Sections 2.2 and 2.3 of hub/specs/play-screen.md.
+## question. Sections 2.2 and 2.3 of hub/specs/play-screen.md. The icons of the numbers:
+## section 3 of hub/specs/art-on-screen.md.
 
 signal command(id: String, args: Array)
 
@@ -17,6 +18,7 @@ func _ready() -> void:
 	_start_over.pressed.connect(_ask)
 	_go_on.pressed.connect(_stop_asking)
 	$Question/Confirm.pressed.connect(_confirm)
+	_put_icons()
 
 
 ## Season and step are those of the page in the picture, the numbers those of
@@ -42,6 +44,13 @@ func present(picture: Dictionary) -> void:
 	$Bar/Now/InfluenceText.text = "%s %d" % [Words.term("influence"), view["influence"]]
 	$Bar/Now/ScrutinyText.text = "%s %d of %d" % [
 			Words.term("scrutiny"), view["scrutiny"]["value"], Balance.SCRUTINY_MAX]
+	_put_icons()
+
+
+func _put_icons() -> void:
+	NumberIcon.put($Bar/Now/ActionsText, "actions")
+	NumberIcon.put($Bar/Now/InfluenceText, "influence")
+	NumberIcon.put($Bar/Now/ScrutinyText, "scrutiny")
 
 
 ## The question takes the place of the bar. Go on playing is where Start over was, so
