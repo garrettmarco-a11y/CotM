@@ -31,6 +31,16 @@ layout_mode = 2
 size_flags_vertical = 0
 text = "Close"
 
+[node name="Portrait" type="TextureRect" parent="Parts"]
+visible = false
+texture_filter = 4
+custom_minimum_size = Vector2(160, 200)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Body" type="ScrollContainer" parent="Parts"]
 layout_mode = 2
 size_flags_vertical = 3
