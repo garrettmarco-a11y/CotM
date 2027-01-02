@@ -20,6 +20,8 @@ Rules are owned by other specs and only named here:
 | Scrutiny, Backlash, the warning, `tribunal()` | `scrutiny-and-tribunals.md` |
 | Events, opportunities, approaches | `challenges.md` |
 
+**The look** is in `art-on-screen.md`: the heading font, the emblems, the icons beside numbers, and every place for a picture, with its size and what is shown when its file is missing.
+
 Where this file gives a number of the rules, it is an example. The screen takes it from the rules or from `scripts/sim/balance.gd`.
 
 **Who checks.** Each check has an id. **H** is a headless test in `tests/`. **P** is a person, with the steps to take.
@@ -76,18 +78,18 @@ With these settings the layout always has at least 1280 by 720 units. A smaller 
 |---|---|---|
 | Top bar | 1280 by 36 | no |
 | Wizard panel, left | 270 by 544 | down, if its text is longer. Without a Scrutiny warning it fits |
-| Centre: the table, and the page under it | 660 by 544. The table is 52 high and the page has the rest | The page's **body** scrolls down if needed. Its **foot**, which holds the way forward, never does |
+| Centre: the table, and the page under it | 660 by 544. The table is 52 high and the page has the rest | The page's **body** scrolls down if needed. On `event`, `event_result`, `opportunity` and `ending` the title is part of the body. Its **foot**, which holds the way forward, never does |
 | Arenas panel, right | 350 by 544 | no. All twelve arenas always fit |
 | Log, bottom | 1280 by 140 | down, by whole lines: no line is ever shown cut. It jumps to the newest line when one is added |
 
 - Nothing ever scrolls sideways. Long text wraps.
-- Body text is 16 units high. Side panels and the log may use 14. Nothing is smaller.
+- Body text is 16 units high. Side panels and the log may use 14, and so does the strip of seats while it shows a rival's face (`art-on-screen.md` 6.2). Nothing is smaller. Titles and headings are 20, 28 or 72 high, in a font of their own (`art-on-screen.md` 1).
 - **Larger** makes the log 420 high, over the centre. The button then reads **Smaller**.
 - **Setup pages** use the same frame. The wizard panel appears once the wizard exists, at the first scene. The top bar shows only Start over. The table, the arenas panel and the log appear with the first season.
 
 **The top bar** has the season, the seven steps with the present one in a frame, actions left, unused Influence, Scrutiny, and **Start over**. Start over asks first: "Leave this game? It is not saved." with **Start over** and **Go on playing**.
 
-**Input.** Everything can be done with the mouse alone. Every control can also be reached with Tab and pressed with Enter or Space, and the one in focus has a visible frame. Nothing depends on a tooltip, a hover or a right click.
+**Input.** Everything can be done with the mouse alone. Every control can also be reached with Tab and pressed with Enter or Space, and the one in focus has a visible frame. Nothing depends on a tooltip, a hover or a right click. Hovering over a badge that stands without its Order's name says the name, and so does giving it the focus (`art-on-screen.md` 2.2). Such a badge can be reached with Tab, but it is not a button and does nothing.
 
 ### 2.3 The numbers at the sides are always now
 
@@ -109,9 +111,9 @@ The top bar's numbers and the side panels show what the rules say at this moment
 
 ### 3.1 The colours of the Orders
 
-An Order is always shown by its **badge**: a small plate with two letters. Its colour is never the only sign.
+An Order is always shown by its **badge**: a small plate with the Order's emblem, tinted in the badge's ink. If the emblem's file is missing, the plate has two letters in its place. Sizes and places are in `art-on-screen.md` 2. The colour is never the only sign.
 
-| Order | Colour in `hub/gdd.md` | Plate | Letters and ink | Ink on plate |
+| Order | Colour in `hub/gdd.md` | Plate | Letters if there is no emblem, and ink | Ink on plate |
 |---|---|---|---|---|
 | `indago` | gold | `#D9A92F` | `In`, `#14151A` | 8.4 to 1 |
 | `verum` | white | `#F4F1E8` | `Ve`, `#14151A` | 16.1 to 1 |
@@ -121,8 +123,8 @@ An Order is always shown by its **badge**: a small plate with two letters. Its c
 | `rutilis` | red | `#B3312C` | `Ru`, `#FFFFFF` | 6.2 to 1 |
 
 - Every plate has an edge of 1 unit in `#C9C3B4`, so that black stands out from the dark panels.
-- **In text,** an Order's name in its colour is the whole name on its plate, in its ink. It is never coloured letters on the panel, where black could not be read. In running text and in the log the name has the ordinary colour, and a badge may stand before it.
-- A rival has the badge of their Order, and their name beside it. In the arenas panel each Order's row has its badge and full name, so the meaning of every badge is always on screen.
+- **In text,** an Order's name in its colour is the whole name on its plate, in its ink. It is never coloured words on the panel, where black could not be read. In running text and in the log the name has the ordinary colour, and a badge may stand before it.
+- A rival has the badge of their Order, and their name beside it. Where a rival's seat shows their face, the badge lies on the face (`art-on-screen.md` 6.2). In the arenas panel each Order's row has its badge and full name, so the meaning of every badge is always on screen.
 - Panels are `#23252B`, the background `#17181C`, text `#ECE8DE`, quieter text `#A9ABB2`, warnings `#F0B35A`.
 
 ### 3.2 Amounts in words
@@ -298,13 +300,13 @@ These controls are in the page's foot, except choices that are cards in the body
 
 ### 5.1 The pages
 
-**`title`.** The game's title, a field with the default name in it, **Begin** and **Quit**. The field accepts as many characters as a name may have. What the rules make of the typed name is in `wizard-and-origins.md` W6. An empty field is not an error.
+**`title`.** The game's title, large and the first thing seen (`art-on-screen.md` 1), a field with the default name in it, **Begin** and **Quit**. The field accepts as many characters as a name may have. What the rules make of the typed name is in `wizard-and-origins.md` W6. An empty field is not an error. The page has a full background if its file is there (`art-on-screen.md` 7).
 
 **`origin`.** Both origins as cards, each with name, summary and a button **Choose**. Back keeps the typed name. Choosing sends the typed name and the origin together.
 
-**`scene`.** The scene's title and text, then its choices as buttons. Each has its text and what it gives, such as `+1 Potence`. After a choice, if there is closing text, the choices go and the closing text and Continue take their place. The wizard panel shows the trait already raised. There is no way back.
+**`scene`.** The scene's picture across the top, if its file is there (`art-on-screen.md` 5), its title and text, then its choices as buttons. Each has its text and what it gives, such as `+1 Potence`. After a choice, if there is closing text, the choices go and the closing text and Continue take their place. The wizard panel shows the trait already raised. There is no way back.
 
-**`order`.** Three cards with badge, full name, and the words for what it gives.
+**`order`.** Three cards with badge (the emblem is 32 high here), full name, and the words for what it gives.
 
 **`agenda`.** The finished wizard is in the left panel. Two cards side by side, Scholarly first. Each has title, kind, text, the foundation in words and numbers, the steps with their number, trait, difficulty and price, the culmination, and **Choose this**. Under both: "The one you leave goes to a colleague. You will not be told which."
 
@@ -340,9 +342,11 @@ A strip across the top of the centre, always there except on `council`, `tribuna
 
 | Seat | Line 1 | Line 2 |
 |---|---|---|
-| A rival's | badge, short name | `Regard -1`, and `×2` if they have a second vote |
+| A rival's | badge, short name | `Regard -1` with its icon, and `×2` if they have a second vote |
 | The player's | badge, `You` | |
 | An Order without a leader | badge, `No leader` | `With you` if it follows the player, otherwise nothing |
+
+If the file of a rival's portrait is there, their seat shows the face at the left with the badge on it. `×2` is then on line 1, and Regard has no icon. Sizes and widths are in `art-on-screen.md` 3.1 and 6.2.
 
 Clicking a rival's seat opens their card (7.3) over the page.
 
@@ -375,6 +379,7 @@ If a tribunal is next, a line says so: "There is no motion this season. It is ab
   (Vote for: 2 to 1, passes) (Vote against: 1 to 2, fails) (Abstain: 1 to 1, fails)
 ```
 
+- **The badges** in this table, and in the same table on other pages, say their Order's name on hover or focus (`art-on-screen.md` 2.2). The sketch has letters where the emblems are. Behind `council` and `council_result` there is a picture of the chamber if its file is there (`art-on-screen.md` 7).
 - **Each seat** says its side, its votes, and why. For a rival that is the lean with each of its parts that is not 0: on this motion, for having voted together, from sway. An Order that follows the player says `Votes as you do`.
 - **If it passes** gives the effects in words, and then the changes it would really make now. If nothing would change it says `Now: nothing would change.`
 - **The three votes** each show the count they would lead to, and whether the motion would pass. A tie is written `a tie, fails`.
@@ -398,7 +403,7 @@ The text `opening` from `tribunal.json`, or `opening_again` if one was survived 
 
 ### 6.5 `event` and `opportunity`
 
-**`event`.** Title, where it takes place, the text, and if the challenge is about one rival, who. Then the **approaches** and, in the foot, **Decline: costs nothing**.
+**`event`.** The challenge's picture across the top, if its file is there (`art-on-screen.md` 5). Then title, where it takes place, the text, and if the challenge is about one rival, who. Then the **approaches** and, in the foot, **Decline: costs nothing**.
 
 Each approach is a row:
 
@@ -412,9 +417,9 @@ Each approach is a row:
 
 Pressing a row opens the roll panel (6.9) under it. Only one is open at a time.
 
-**`event_result`.** The result (6.9), with Continue.
+**`event_result`.** The same picture and title, and the result (6.9), with Continue.
 
-**`opportunity`.** The same as `event`, to read only: no row opens and nothing can be paid. It says "This stays on the table for 3 seasons, counting this one. Take it when you take your actions." Continue.
+**`opportunity`.** The same as `event`, picture included, to read only: no row opens and nothing can be paid. It says "This stays on the table for 3 seasons, counting this one. Take it when you take your actions." Continue.
 
 ### 6.6 `delegate`
 
@@ -432,7 +437,7 @@ What the right column shows:
 | Action | Choices | Shown before committing |
 |---|---|---|
 | Invest | the twelve arenas, then 1, 2 or 3 | Without a contest: what goes in, what is wasted, the number there after, and who would lead. Contested: below |
-| Take an opportunity | each one on the table with its seasons left, then its approaches | as `event` |
+| Take an opportunity | each one on the table with its seasons left, then its approaches | as `event`, without a picture |
 | Further your Agenda | none; for Imperium, Charisma or Potence with both chances | The step's or culmination's text, steps done of how many, the roll panel. For a vote: below |
 | Assess a rival | the three rivals, with Evidence and what is known | the roll panel |
 | Court a rival | the three rivals, with Regard | the roll panel |
@@ -540,7 +545,7 @@ The dice appear at once. Nothing has to be waited for.
 
 ### 7.1 The wizard, left
 
-From top to bottom:
+From top to bottom. Each of the five Backgrounds and Scrutiny has its icon before its word (`art-on-screen.md` 3), as have actions left, Influence and Scrutiny in the top bar.
 
 | Part | Shown |
 |---|---|
@@ -557,7 +562,7 @@ From top to bottom:
 
 ### 7.2 The arenas, right
 
-A heading with four columns: `You` with the player's badge, and the badges of the three rivals. Then the twelve arenas in the order of the rules, with a small gap between regions, Affiliations and Orders. Each arena has two lines:
+A heading with four columns: `You` with the player's badge, and the badges of the three rivals. These four say their Order's name on hover or focus (`art-on-screen.md` 2.2). Then the twelve arenas in the order of the rules, with a small gap between regions, Affiliations and Orders. Each arena has two lines:
 
 ```
 Kemish Lowlands        3 (+1)     0      1     2 (+1)
@@ -573,6 +578,8 @@ Kemish Lowlands        3 (+1)     0      1     2 (+1)
 ### 7.3 A rival's card
 
 Opened from their seat. It lies over the page, and **Close** or Escape takes it away. Opening it sends nothing.
+
+If the file of the rival's portrait is there, it stands at the left under the name, with the text beside it. Without it the text has the whole width (`art-on-screen.md` 6.3). Regard, Evidence and Influence have their icons (`art-on-screen.md` 3).
 
 It shows the name, people and home (`Human, of Roth`), Order, description, the line they say now, Regard from -3 to 3, Evidence, votes, Influence in every arena where they have some, and:
 
@@ -691,7 +698,7 @@ The secret log is not shown, not even after the game. An unknown `kind`, `what` 
 
 ### 9.1 The page
 
-From top to bottom. The side panels stay and the log can be read.
+From top to bottom. The side panels stay and the log can be read. Above the title is the ending's picture, if its file is there (`art-on-screen.md` 5).
 
 1. The ending's **title**, large.
 2. For `agenda_completed`: the `completed.player` text of the Agenda in `agendas.json`. For Imperium also the region: `It is Roth.`
@@ -812,9 +819,9 @@ Start over, from `ending` or the top bar, throws the game and its generator away
 
 ## 11. The font
 
-The engine's default font is used (`ThemeDB.fallback_font`, Open Sans). No font file is added unless the check below fails. If it does, a font that has the letters, with a licence that allows it to be shipped, goes into `assets/fonts/` and the theme names it.
+Body text, buttons, numbers and the log use the engine's default font (`ThemeDB.fallback_font`, Open Sans). Titles and headings use `assets/fonts/im_fell_english.ttf`, which the theme names. Which labels those are, and the check that the heading font has every letter, are in `art-on-screen.md` 1. If K1 below ever fails, a font that has the letters, with a licence that allows it to be shipped, goes into `assets/fonts/` for the body too.
 
-In a trial with Godot 4.7.2 that font had `Æ`, `æ`, `…`, `×`, curly quotes and the accented letters of western Europe. It had no arrows, stars, triangles or ticks, so the screen uses none of these. The test decides for 4.8.
+In a trial with Godot 4.7.2 the default font had `Æ`, `æ`, `…`, `×`, curly quotes and the accented letters of western Europe. It had no arrows, stars, triangles or ticks, so the screen uses none of these. The test decides for 4.8.
 
 | | By | Do | Expect |
 |---|---|---|---|
@@ -822,14 +829,14 @@ In a trial with Godot 4.7.2 that font had `Æ`, `æ`, `…`, `×`, curly quotes 
 | K2 | H | Run K1 on a text with `★` added | It fails and names it |
 | K3 | P | Look at the wizard panel, the `delegate` page and `device_of_ars` ("excess æther") | Æ and æ look like the letters around them |
 
-A letter the player types that the font lacks is allowed, and is shown however the engine shows it.
+A letter the player types that a font lacks is allowed, and is shown however the engine shows it.
 
 ## 12. Files, and who builds what
 
 ### 12.1 Rules for the code
 
 - The screen calls the rules in `scripts/sim/` and implements none. It never works out a chance, count, limit, lead, reason, secret or next step. What it may do itself: put ids and numbers into words, pick the entry for the boosts chosen, and choose the page (4.1).
-- **Only `scripts/ui/session.gd` touches the game.** It makes the generator and the game, sends commands, and gathers everything that may be read into one dictionary, the **picture**.
+- **Only `scripts/ui/session.gd` touches the game.** It makes the generator and the game, sends commands, and gathers everything that may be read into one dictionary, the **picture**. In this section the word means that dictionary. Pictures to look at are in `art-on-screen.md`.
 - **Only `scripts/ui/words.gd` writes a chance.** For that it may call `Dice.percent_text`, which turns a chance the rules have given into text, and nothing else of `Dice`. Every page, every panel and `log_lines.gd` gets each written chance, that of a Backlash included, from `words.gd`.
 - **Every page and panel has the same two things:** a function `present(picture)`, which shows it, and a signal `command(id, args)`, which asks for something. They know neither the game nor each other. So each can be built and tested alone with a hand-made picture.
 - `present` may be called again at any time, and then shows only the new picture.
@@ -837,13 +844,13 @@ A letter the player types that the font lacks is allowed, and is shown however t
 
 ### 12.2 The files
 
-Each scene has one script with the same name, in `scripts/ui/`. An order owns the files of one letter.
+Each scene has one script with the same name, in `scripts/ui/`. An order owns the files of one letter. These are the orders of Stage 1. Stage 1.5 adds no scene. The scripts it adds, and the files here that it changes, are in `art-on-screen.md` 11.
 
 | Order | Scene under `scenes/` | Purpose |
 |---|---|---|
 | A | `main.tscn` | The frame: places the parts, shows the page that is due, passes commands to the session |
 | A | `ui/top_bar.tscn` | Season, steps, actions left, Influence, Scrutiny, Start over and its question |
-| A | `ui/order_badge.tscn` | One Order's badge or name plate |
+| A | `ui/order_badge.tscn` | One Order's badge or name plate, and the tag that says its name |
 | A | `ui/fault_page.tscn` | Lists the faults in the data |
 | B | `ui/title_page.tscn` | Name field, Begin, Quit |
 | B | `ui/origin_page.tscn` | The two origins |
@@ -879,10 +886,15 @@ Scripts without a scene, and other files:
 | A | `scripts/ui/library.gd` | Finds display names and texts by id, tokens replaced, through the loaders of the rules. `agenda_rival_text(agenda)` gives an Agenda's `rival_text`, for the rival's card |
 | A | `scripts/ui/words.gd` | Amounts, effects and reasons in words (3.2, 3.3), and every written chance, by `Dice.percent_text` (12.1). Needs no scene |
 | A | `scripts/ui/log_lines.gd` | One log entry to one line (8). Needs no scene |
-| A | `scripts/ui/order_style.gd` | Colours and letters of the Orders (3.1) |
+| A | `scripts/ui/order_style.gd` | Colours of the Orders, and their letters for when an emblem is missing (3.1) |
 | A | `scripts/ui/ending_data.gd`, `assets/data/endings.json` | The ending texts and their checks (9) |
-| A | `assets/ui/theme.tres`, `project.godot` | Font sizes and colours; window, scaling, and the theme as `gui/theme/custom` |
+| A | `assets/ui/theme.tres`, `project.godot` | Font sizes, the heading font and colours; window, scaling, and the theme as `gui/theme/custom` |
 | A | `tests/run_tests.gd` | Lets a test wait for a frame (12.5) |
+| Stage 1.5 | `scripts/ui/art.gd` | Finds a picture by folder and id, or says there is none |
+| Stage 1.5 | `scripts/ui/number_icon.gd` | Puts an icon before a word |
+| Stage 1.5 | `scripts/ui/story_picture.gd` | The picture across the top of a page |
+| Stage 1.5 | `scripts/ui/backdrop.gd` | The picture behind a page, and the veil over it |
+| Stage 1.5 | `tests/art_fixtures.gd` | Small pictures for tests, made in memory |
 
 **Order of work.** A comes first, after the rules and the data. B, C, D, E and G can then be built side by side, since they share no file. F comes after D and E, because its page uses `roll_panel`, `result_panel`, `approach_list` and `vote_table`. Last is an order that runs the checks of the whole game (C5, C6, G3 to G5, J1 to J4). A removes nothing of the placeholder except that `scenes/main.tscn` gets new contents; `scripts/main.gd` and `Counter` go with their own order (`hub/roadmap.md`, item 5).
 
@@ -949,7 +961,7 @@ The runner calls tests from `_initialize`. At that moment a scene added to the r
 | Left: traits, Backgrounds, Stance, Scrutiny, Agenda | 7.1 |
 | Right: the arenas, everyone's Influence, what changed last season | 7.2 |
 | Bottom: a log of what happened and why | 8 |
-| Each Order has its colour | 3.1 |
+| Each Order has its colour | 3.1; its emblem, `art-on-screen.md` 2 |
 
 **The season, in `hub/decisions.md`:** the seven steps are in 4.2, with their pages in 6.2 to 6.8.
 
@@ -960,7 +972,7 @@ The runner calls tests from `_initialize`. At that moment a scene added to the r
 | Every rival's Influence in every arena can be seen | 7.2; F3 |
 | A rival's Agenda is never shown before it is found out or finished | 7.3; F4 to F6, G5, H5 |
 | Name a wizard, play an origin, play eight seasons, read why each number changed | 4, 5, 6, 8; C5, G4, J5 |
-| Every letter shows, Æ and æ included | 11; K1 |
+| Every letter shows, Æ and æ included | 11; K1, and HF3 of `art-on-screen.md` for headings |
 | What became of the wizard and each rival, Agendas revealed, start over | 9, 10; H3, J1, J2 |
 | No text says what gods or magic are; nobody from the timeline | 9.2; H7, H9 |
 | Four endings, each telling what became of the three rivals | 9; H3, H4 |
@@ -983,7 +995,7 @@ Each has a default, used above. None stops the work.
 8. **Is the secret log shown at the end?** Default: no. The ending says what each rival wanted and how far they got.
 9. **Does the ending say who got the Agenda the player turned down?** Default: yes.
 10. **The exact colours.** The owner named the colours and not their shades. Default: those in 3.1, chosen so that they can be read. Black is a black plate with a light edge.
-11. **Two letters for each Order.** Default: `In`, `Ve`, `Ar`, `Vx`, `Ae`, `Ru`, until there are symbols.
+11. **Two letters for each Order.** Settled: a badge shows the Order's emblem (`hub/decisions.md`, `art-on-screen.md` 2). `In`, `Ve`, `Ar`, `Vx`, `Ae`, `Ru` are shown only when the emblem's file is missing.
 12. **The singular of Allies and Resources.** `names.json` has only the plural. Default: `Ally` and `Resource` are in `words.gd`.
 13. **Leaving a game halfway.** Default: Start over is always there and asks first. Nothing is saved, since saving is for Stage 2.
 14. **The ending texts** are new, and the owner may rewrite any of them. The carriage without handles hints at the Council's prison in the setting notes, and says no more than that.
