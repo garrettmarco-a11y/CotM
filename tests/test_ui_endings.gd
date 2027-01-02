@@ -202,7 +202,7 @@ func _tells(main: Main, ending: String) -> String:
 	var page: EndingPage = _screen._shown(main)
 	var state := main.session._game._state
 	var written: Dictionary = _ending_test._data["endings"]["endings"][ending]
-	var title: Label = page.get_node("Parts/Title")
+	var title: Label = page.get_node("Parts/Body/Lines/Title")
 	var text: Label = page.get_node("Parts/Body/Lines/Text")
 	if not (title.is_visible_in_tree() and text.is_visible_in_tree()):
 		return "the title or the text is not in sight"

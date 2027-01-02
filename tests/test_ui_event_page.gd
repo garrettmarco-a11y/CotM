@@ -119,6 +119,7 @@ func test_presenting_again_leaves_nothing_of_the_first() -> String:
 			var page := await _open(pictures[first])
 			var list: ApproachList = page.get_node("Parts/Body/Lines/Approaches")
 			if list.visible:
+				await _bring_into_sight(page, Approaches._rows(list)[1])
 				await Approaches._choose(list, 1, 1 if first == 0 else 0)
 			page.present(pictures[second])
 			var got := Alone.texts(page)
@@ -220,6 +221,7 @@ func _plays(challenge: Dictionary, place: int, face: int) -> String:
 	var problem := Approaches.before(
 			Approaches._rows(list)[place], challenge, place, state, _library)
 	if problem == "":
+		await _bring_into_sight(page, Approaches._rows(list)[place])
 		problem = await Approaches.rolls(list, place, 0)
 	if problem == "" and _sent != [["answer_event", [choice, 0]]]:
 		problem = "it sent %s" % [_sent]
@@ -230,7 +232,7 @@ func _plays(challenge: Dictionary, place: int, face: int) -> String:
 		problem = Approaches.after(got, challenge, place, face == Approaches.WIN,
 				picture["page_entries"], _library)
 		if problem == "" and (got[0] != challenge["approaches"][place]["label"]
-				or page.get_node("Parts/Title").text != challenge["title"]):
+				or page.get_node("Parts/Body/Lines/Title").text != challenge["title"]):
 			problem = "the titles are wrong: %s" % [_texts(page)]
 	page.free()
 	return problem
@@ -243,6 +245,12 @@ func _open(picture: Dictionary) -> EventPage:
 
 static func _body(page: Control) -> ScrollContainer:
 	return page.get_node("Parts/Body")
+
+
+## Scrolls to a row, so that it can be clicked.
+static func _bring_into_sight(page: Control, row: Control) -> void:
+	_body(page).ensure_control_visible(row)
+	await Wide.frames(1)
 
 
 ## Every text in sight, without the empty ones of the buttons under the rows.

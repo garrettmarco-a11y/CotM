@@ -46,7 +46,8 @@ func present(picture: Dictionary) -> void:
 	var agenda: Dictionary = view["agenda"]
 	var turned_down := _turned_down(agenda)
 
-	$Parts/Title.text = library.ending_title(ending)
+	_lines.get_node("Picture").show_story("endings", ending)
+	_lines.get_node("Title").text = library.ending_title(ending)
 	var won := ending == COMPLETED_ENDING
 	_put(_lines.get_node("Completed"),
 			library.agenda_completed(agenda["id"], "player") if won else "")
