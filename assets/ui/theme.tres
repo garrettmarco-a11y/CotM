@@ -1,4 +1,6 @@
-[gd_resource type="Theme" load_steps=8 format=3]
+[gd_resource type="Theme" load_steps=9 format=3]
+
+[ext_resource type="FontFile" uid="uid://dglqm05nq32fa" path="res://assets/fonts/im_fell_english.ttf" id="heading_font"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
 content_margin_left = 8.0
@@ -117,6 +119,12 @@ Button/styles/hover = SubResource("button_hover")
 Button/styles/hover_pressed = SubResource("button_pressed")
 Button/styles/normal = SubResource("button")
 Button/styles/pressed = SubResource("button_pressed")
+GameTitleLabel/base_type = &"Label"
+GameTitleLabel/font_sizes/font_size = 72
+GameTitleLabel/fonts/font = ExtResource("heading_font")
+HeadingLabel/base_type = &"Label"
+HeadingLabel/font_sizes/font_size = 20
+HeadingLabel/fonts/font = ExtResource("heading_font")
 Label/colors/font_color = Color(0.92549, 0.909804, 0.870588, 1)
 Label/styles/focus = SubResource("focus")
 LineEdit/colors/caret_color = Color(0.92549, 0.909804, 0.870588, 1)
@@ -138,5 +146,6 @@ SideLabel/base_type = &"Label"
 SideLabel/font_sizes/font_size = 14
 TitleLabel/base_type = &"Label"
 TitleLabel/font_sizes/font_size = 28
+TitleLabel/fonts/font = ExtResource("heading_font")
 WarningLabel/base_type = &"Label"
 WarningLabel/colors/font_color = Color(0.941176, 0.701961, 0.352941, 1)

@@ -161,7 +161,7 @@ theme_override_styles/panel = SubResource("question")
 
 [node name="Text" type="Label" parent="Question"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"HeadingLabel"
 horizontal_alignment = 1
 autowrap_mode = 3
 
