@@ -158,6 +158,7 @@ func _shows(picture: Dictionary, want: Array) -> String:
 
 
 func _open(picture: Dictionary) -> Seats:
+	ArtFixtures.begin()
 	_sent = []
 	_window_before = _root().size
 	_root().size = WINDOW
@@ -174,6 +175,7 @@ func _open(picture: Dictionary) -> Seats:
 func _close(strip: Seats) -> void:
 	strip.free()
 	_root().size = _window_before
+	ArtFixtures.end()
 
 
 ## The texts in sight of each seat, from left to right.

@@ -5,6 +5,10 @@ extends PanelContainer
 ##
 ## Everything about the rival is as `view` gives it. What is hidden there is not
 ## worked out here, also when only one Agenda is left possible.
+##
+## The portrait is beside the body and not in it, so it stays while the text scrolls.
+## Without a portrait the text has the whole width. Sections 3 and 6.3 of
+## hub/specs/art-on-screen.md.
 
 signal command(id: String, args: Array)
 
@@ -28,11 +32,18 @@ const OVER_UNFINISHED := "%s, %d of %d."
 ## How far a key scrolls when the body has the focus.
 const KEY_STEPS := {"ui_up": -40, "ui_down": 40, "ui_page_up": -360, "ui_page_down": 360}
 
+## Between the portrait and the text.
+const PORTRAIT_GAP := 12
+## Each number with an icon, by the label of its word.
+const ICONS := {"RegardName": "regard", "EvidenceName": "evidence", "InfluenceName": "influence"}
+
 const SEEN := "Season %d: %d %s into %s"
 const SEEN_NOTHING := "Nothing yet."
 
 var _shown := ""
 
+@onready var _parts: Container = $Parts
+@onready var _portrait: TextureRect = $Parts/Portrait
 @onready var _body: ScrollContainer = $Parts/Body
 @onready var _lines: Node = $Parts/Body/Lines
 
@@ -40,6 +51,8 @@ var _shown := ""
 func _ready() -> void:
 	$Parts/Head/Close.pressed.connect(_close)
 	_body.gui_input.connect(_scroll_with_keys)
+	_parts.sort_children.connect(_put_body_beside_portrait)
+	_show_icons()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -57,6 +70,8 @@ func present(picture: Dictionary) -> void:
 		if entry["id"] == id:
 			rival = entry
 
+	_portrait.texture = Art.rival(id, rival["band"])
+	_portrait.visible = _portrait.texture != null
 	# A rival's id is also that of their Order.
 	$Parts/Head/Badge.show_order(id)
 	$Parts/Head/Badge.say_name(library.name_of(id), $Parts/Head/Badge)
@@ -79,6 +94,8 @@ func present(picture: Dictionary) -> void:
 	numbers.get_node("InfluenceName").text = Words.term("influence")
 	numbers.get_node("Influence").text = _influence(library, view["arenas"]["influence"], id)
 
+	_show_icons()
+
 	_lines.get_node("Schemes").text = SCHEMES
 	_lines.get_node("Schemes").visible = view["schemer"] == id
 	_lines.get_node("Known").text = _known(library, rival)
@@ -94,6 +111,20 @@ func present(picture: Dictionary) -> void:
 	if id != _shown:
 		_body.scroll_vertical = 0
 	_shown = id
+
+
+## The parts stand one under the other. The body then moves up, beside the portrait, and
+## reaches from there to the corner of the card.
+func _put_body_beside_portrait() -> void:
+	if not _portrait.visible:
+		return
+	_body.position = _portrait.position + Vector2(_portrait.size.x + PORTRAIT_GAP, 0)
+	_body.size = _parts.size - _body.position
+
+
+func _show_icons() -> void:
+	for word: String in ICONS:
+		NumberIcon.put(_lines.get_node("Numbers/" + word), ICONS[word])
 
 
 func _close() -> void:
