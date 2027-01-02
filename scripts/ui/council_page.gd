@@ -3,7 +3,7 @@ extends PanelContainer
 ## The Council's vote on a motion, and what came of it: the pages `council` and
 ## `council_result`. Section 6.3 of hub/specs/play-screen.md, with C10 and C11 of
 ## hub/specs/council-and-motions.md. The functions under "for both pages of votes" are
-## used by TribunalPage too.
+## used by TribunalPage too, which has no background.
 ##
 ## Everything about the vote is read from `meeting`, and on the result from the log's
 ## entry `vote`. Whether the terms of a Censure are open is known only here.
@@ -45,6 +45,7 @@ var _looked_at := ""
 ## What the page was about when it was last shown.
 var _subject: Array = []
 
+@onready var _backdrop: Backdrop = $Backdrop
 @onready var _body: ScrollContainer = $Parts/Body
 @onready var _lines: Node = $Parts/Body/Lines
 @onready var _table: VoteTable = $Parts/Body/Lines/Table
@@ -52,6 +53,7 @@ var _subject: Array = []
 
 
 func _ready() -> void:
+	_backdrop.add_veil()
 	_table.command.connect(func(id: String, args: Array) -> void: command.emit(id, args))
 	_body.gui_input.connect(scroll_with_keys.bind(_body))
 	# The buttons of Censure have the rival's id as their place's name, those of the
@@ -67,6 +69,7 @@ func _ready() -> void:
 
 func present(picture: Dictionary) -> void:
 	_picture = picture
+	_backdrop.show_picture("places", "council")
 	var result: bool = picture["page"] == RESULT
 	_close_terms()
 	for part: String in ["Motion", "Sway", "Instead", "Censures"]:
