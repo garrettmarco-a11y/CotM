@@ -55,7 +55,7 @@ theme_override_constants/separation = 6
 
 [node name="Title" type="Label" parent="Parts/Body/Cards/Scholarly/Lines"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"HeadingLabel"
 autowrap_mode = 3
 
 [node name="Kind" type="Label" parent="Parts/Body/Cards/Scholarly/Lines"]
@@ -131,7 +131,7 @@ theme_override_constants/separation = 6
 
 [node name="Title" type="Label" parent="Parts/Body/Cards/Actuative/Lines"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"HeadingLabel"
 autowrap_mode = 3
 
 [node name="Kind" type="Label" parent="Parts/Body/Cards/Actuative/Lines"]

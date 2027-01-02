@@ -71,7 +71,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Parts/Body/Lines/Colleagues/First/Head"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"HeadingLabel"
 autowrap_mode = 3
 
 [node name="Work" type="Label" parent="Parts/Body/Lines/Colleagues/First"]
@@ -96,7 +96,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Parts/Body/Lines/Colleagues/Second/Head"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"HeadingLabel"
 autowrap_mode = 3
 
 [node name="Work" type="Label" parent="Parts/Body/Lines/Colleagues/Second"]
@@ -121,7 +121,7 @@ layout_mode = 2
 [node name="Name" type="Label" parent="Parts/Body/Lines/Colleagues/Third/Head"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"HeadingLabel"
 autowrap_mode = 3
 
 [node name="Work" type="Label" parent="Parts/Body/Lines/Colleagues/Third"]
