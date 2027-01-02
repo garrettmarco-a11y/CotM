@@ -144,7 +144,9 @@ func show_page() -> void:
 	# The scenes of an origin are one page, and so is the closing text of each.
 	var subject := [page, picture["page_season"], picture["setup"].get("scene", ""),
 			picture["setup"].get("step", "")]
-	_page_is_new = _page_is_new or subject != _subject
+	if subject != _subject:
+		_page_is_new = true
+		OrderBadge.put_tags_away(get_tree())
 	_subject = subject
 	# What can have the focus is known once everything has its size, at the next frame.
 	if not get_tree().process_frame.is_connected(_move_focus):
@@ -184,6 +186,7 @@ func _put(path: String, place: Control) -> Control:
 
 ## The card lies over the page, which is not presented again and stays as it is.
 func _open_card(rival: String) -> void:
+	OrderBadge.put_tags_away(get_tree())
 	_card_of = rival
 	_focus_before = get_viewport().gui_get_focus_owner()
 	_card.present(session.picture().merged({"card": rival}))
@@ -199,6 +202,7 @@ func _close_card() -> void:
 		return
 	_card_of = ""
 	_card.hide()
+	OrderBadge.put_tags_away(get_tree())
 	for part: Control in [_place, _seats]:
 		part.focus_behavior_recursive = FOCUS_BEHAVIOR_INHERITED
 	if is_instance_valid(_focus_before) and _focus_before.is_visible_in_tree():
@@ -217,7 +221,8 @@ func _move_focus() -> void:
 	if shown == null or _card_of != "":
 		return
 	var focused := get_viewport().gui_get_focus_owner()
-	if focused != null and (not changed or shown.is_ancestor_of(focused)):
+	if focused != null and (not changed
+			or shown.is_ancestor_of(focused) and not focused is OrderBadge):
 		return
 	if _subject[0] in READING or _subject[3] == ScenePage.AFTER:
 		for button: Control in shown.find_children("*", "Button", true, false):
@@ -227,9 +232,11 @@ func _move_focus() -> void:
 	_focus_first(shown)
 
 
+## Passes badges over: they can have the focus, but only say a name.
 static func _focus_first(part: Control) -> void:
 	for control: Control in part.find_children("*", "Control", true, false):
 		if (control.get_focus_mode_with_override() == FOCUS_ALL and control.is_visible_in_tree()
-				and not (control is BaseButton and control.disabled)):
+				and not (control is BaseButton and control.disabled)
+				and not control is OrderBadge):
 			control.grab_focus()
 			return

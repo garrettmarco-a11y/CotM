@@ -58,6 +58,7 @@ layout_mode = 2
 
 [node name="Badge" parent="Upper/indago/Lines/First" instance=ExtResource("2")]
 layout_mode = 2
+emblem_size = 20
 
 [node name="Title" type="Label" parent="Upper/indago/Lines/First"]
 layout_mode = 2
@@ -95,6 +96,7 @@ layout_mode = 2
 
 [node name="Badge" parent="Upper/verum/Lines/First" instance=ExtResource("2")]
 layout_mode = 2
+emblem_size = 20
 
 [node name="Title" type="Label" parent="Upper/verum/Lines/First"]
 layout_mode = 2
@@ -132,6 +134,7 @@ layout_mode = 2
 
 [node name="Badge" parent="Upper/ars/Lines/First" instance=ExtResource("2")]
 layout_mode = 2
+emblem_size = 20
 
 [node name="Title" type="Label" parent="Upper/ars/Lines/First"]
 layout_mode = 2
@@ -183,6 +186,7 @@ layout_mode = 2
 
 [node name="Badge" parent="Lower/vendex/Lines/First" instance=ExtResource("2")]
 layout_mode = 2
+emblem_size = 20
 
 [node name="Title" type="Label" parent="Lower/vendex/Lines/First"]
 layout_mode = 2
@@ -220,6 +224,7 @@ layout_mode = 2
 
 [node name="Badge" parent="Lower/aedilis/Lines/First" instance=ExtResource("2")]
 layout_mode = 2
+emblem_size = 20
 
 [node name="Title" type="Label" parent="Lower/aedilis/Lines/First"]
 layout_mode = 2
@@ -257,6 +262,7 @@ layout_mode = 2
 
 [node name="Badge" parent="Lower/rutilis/Lines/First" instance=ExtResource("2")]
 layout_mode = 2
+emblem_size = 20
 
 [node name="Title" type="Label" parent="Lower/rutilis/Lines/First"]
 layout_mode = 2

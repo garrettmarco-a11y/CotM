@@ -59,6 +59,7 @@ func present(picture: Dictionary) -> void:
 
 	# A rival's id is also that of their Order.
 	$Parts/Head/Badge.show_order(id)
+	$Parts/Head/Badge.say_name(library.name_of(id), $Parts/Head/Badge)
 	$Parts/Head/Name.text = library.rival_name(id)
 	var home := library.rival_home(id)
 	var people := library.rival_people(id)

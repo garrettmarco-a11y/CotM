@@ -571,7 +571,7 @@ static func unreached(page: Control) -> String:
 	var left := Alone.buttons(page).filter(
 			func(button: Button) -> bool: return not button.disabled)
 	var body: Control = page.get_node("Parts/Body")
-	for i in Alone.buttons(page).size() + 1:
+	for i in Alone.buttons(page).size() + Alone.badges(page).size() + 1:
 		for pressed: bool in [true, false]:
 			var event := InputEventKey.new()
 			event.keycode = KEY_TAB
@@ -582,7 +582,7 @@ static func unreached(page: Control) -> String:
 		left.erase(focused)
 		if body.is_ancestor_of(focused) and not body.get_global_rect().grow(0.5).encloses(
 				focused.get_global_rect()):
-			return "'%s' has the focus out of sight" % focused.text
+			return "'%s' has the focus out of sight" % focused.name
 	return "" if left.is_empty() else "Tab does not reach '%s'" % left[0].text
 
 

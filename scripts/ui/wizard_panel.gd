@@ -39,6 +39,8 @@ const KEY_SCROLL := 40
 func _ready() -> void:
 	_scroll.get_v_scroll_bar().visibility_changed.connect(_update_focus)
 	_scroll.gui_input.connect(_scroll_with_keys)
+	# The badges in the warning can have the focus.
+	_scroll.follow_focus = true
 	_update_focus()
 
 
@@ -110,7 +112,7 @@ static func show_warning(box: Container, picture: Dictionary, font_size: int) ->
 	_add_line(box, words["rule"], font_size)
 	_add_line(box, words["income"], font_size)
 	for side: Dictionary in words["sides"]:
-		box.add_child(_side_row(side, font_size))
+		box.add_child(_side_row(picture["library"], side, font_size))
 	for line: String in [words["earlier"], words["count"]]:
 		if line != "":
 			_add_line(box, line, font_size)
@@ -150,12 +152,13 @@ static func _income_lowers(library: Library) -> String:
 
 
 ## The badges of one side. An Order with more than one vote has the number behind it.
-static func _side_row(side: Dictionary, font_size: int) -> Container:
+static func _side_row(library: Library, side: Dictionary, font_size: int) -> Container:
 	var row := HFlowContainer.new()
 	row.add_child(_label(side["words"], font_size))
 	for entry: Dictionary in side["orders"]:
 		var badge: OrderBadge = BadgeScene.instantiate()
 		badge.show_order(entry["order"])
+		badge.say_name(library.name_of(entry["order"]), badge)
 		row.add_child(badge)
 		if entry["votes"] > 1:
 			row.add_child(_label("×%d" % entry["votes"], font_size))

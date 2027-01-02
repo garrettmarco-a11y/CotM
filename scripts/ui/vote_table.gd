@@ -38,7 +38,9 @@ func present(picture: Dictionary) -> void:
 	for given: Dictionary in picture["seats"]:
 		var order: String = given["order"]
 		var lines := _seat(order)
-		lines.get_node("First/Badge").show_order(order)
+		var badge: OrderBadge = lines.get_node("First/Badge")
+		badge.show_order(order)
+		badge.say_name(library.name_of(order), badge)
 		lines.get_node("First/Title").text = _title(library, given)
 		_put(lines.get_node("Side"), _side(given))
 		_put(lines.get_node("Why"), given["why"])

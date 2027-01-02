@@ -4,6 +4,7 @@ extends RefCounted
 
 const PageScene := preload("res://scenes/ui/stance_page.tscn")
 const PanelScene := preload("res://scenes/ui/wizard_panel.tscn")
+const Alone := preload("res://tests/test_ui_agenda_page.gd")
 const Shared := preload("res://tests/test_ui_wizard_panel.gd")
 const WINDOW := Vector2i(1280, 720)
 ## The page's part of the centre, by 2.2.
@@ -130,6 +131,12 @@ func test_tab_reaches_every_button() -> String:
 	var page := await _open(_longest(6))
 	var body: ScrollContainer = page.get_node("Parts/Body")
 	var problem := ""
+	# The badges of the warning come first.
+	var badges := Alone.badges(page)
+	for badge: Control in badges:
+		await Shared.press(KEY_TAB)
+		if Shared.root().gui_get_focus_owner() != badge:
+			problem = "Tab goes to %s, not to a badge" % Shared.root().gui_get_focus_owner()
 	for button in _buttons(page):
 		await Shared.press(KEY_TAB)
 		await Shared.frames(1)
@@ -142,6 +149,8 @@ func test_tab_reaches_every_button() -> String:
 	await Shared.press(KEY_TAB)
 	if body.scroll_vertical != 0:
 		problem = "the warning stays out of sight, at %d" % body.scroll_vertical
+	for badge: Control in badges:
+		await Shared.press(KEY_TAB)
 	await Shared.press(KEY_ENTER)
 	_close(page)
 	if problem != "":

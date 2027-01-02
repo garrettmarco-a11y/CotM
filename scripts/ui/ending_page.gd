@@ -70,7 +70,9 @@ static func _show_rival(block: Node, library: Library, rival: Dictionary,
 		turned_down: String) -> void:
 	var id: String = rival["id"]
 	# A rival's id is also that of their Order.
-	block.get_node("Head/Badge").show_order(id)
+	var badge: OrderBadge = block.get_node("Head/Badge")
+	badge.show_order(id)
+	badge.say_name(library.name_of(id), badge)
 	block.get_node("Head/Name").text = library.rival_name(id)
 	var line := RIVAL_AGENDA % [
 			library.agenda_title(rival["agenda"]), Words.agenda_kind(rival["agenda_kind"]),

@@ -513,7 +513,7 @@ static func unfit(part: Control, width: float) -> String:
 ## Moves the focus with Tab past everything, and names an enabled button it missed.
 static func unreached(part: Node) -> String:
 	var left := Alone.buttons(part).filter(func(button: Button) -> bool: return not button.disabled)
-	for i in Alone.buttons(part).size() + 2:
+	for i in Alone.buttons(part).size() + Alone.badges(part).size() + 2:
 		await Wide.press(KEY_TAB)
 		left.erase(Alone.root().gui_get_focus_owner())
 	return "" if left.is_empty() else "Tab does not reach '%s'" % left[0].text
